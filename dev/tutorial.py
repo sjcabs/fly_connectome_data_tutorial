@@ -112,7 +112,7 @@ list_presets()
 # ```python
 # {"cell_type": "LC4|LPLC2"}                       # two cell types
 # {"cell_type": "PFL.*"}                           # every type starting with PFL
-# {"cell_class": "kenyon_cell", "side": "left"}    # both conditions
+# {"cell_class": "mushroom_body_output_neuron", "side": "left"}    # both conditions
 # ```
 #
 # We will work through `navigation` on screen. **Change `SELECTION` to follow
@@ -330,7 +330,8 @@ predicted.groupby("cell_type")[["neurotransmitter_score", "dcv_density"]].median
 # Run the cell below. It loads the same cell types in the *other* dataset and
 # compares the predicted transmitter. The two flies are the same species and
 # sex, so the biology should agree. Where the datasets disagree, at least one
-# prediction is wrong.
+# prediction is wrong. (Cell types found in only one dataset, such as the
+# nerve cord types that FAFB lacks, are counted separately.)
 #
 # With the `navigation` preset, look at the PFL neurons. The classifier only
 # knows the transmitters it was trained on, and its errors depend on image
@@ -349,9 +350,13 @@ comparison = pd.DataFrame(
         other_dataset: other.groupby("cell_type")["neurotransmitter_predicted"].agg(lambda v: v.mode().iat[0] if v.notna().any() else None),
     }
 )
-comparison["agree"] = comparison[DATASET] == comparison[other_dataset]
-print(f"{comparison['agree'].sum()} of {len(comparison)} cell types agree")
-comparison[~comparison["agree"]].head(20)
+# Only cell types that exist, with a prediction, in both datasets can be compared.
+in_both = comparison.dropna()
+print(f"{len(comparison) - len(in_both)} of {len(comparison)} cell types cannot be compared "
+      f"(not in {other_dataset}, or no prediction)")
+agree = in_both[DATASET] == in_both[other_dataset]
+print(f"{agree.sum()} of {len(in_both)} comparable cell types agree")
+in_both[~agree].head(20)
 
 # %% [markdown]
 # > **Going further.** The reference chapter on predictions covers the

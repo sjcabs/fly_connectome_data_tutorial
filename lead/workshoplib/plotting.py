@@ -87,6 +87,9 @@ def plot_matrix(
 ) -> go.Figure:
     """A heatmap of a matrix; by default a connectivity matrix (rows = pre,
     columns = post)."""
+    if matrix.empty:
+        print("Nothing to plot: these neurons have no connections of this kind.")
+        return go.Figure()
     figure = px.imshow(
         matrix, color_continuous_scale="Viridis", aspect="auto",
         labels={"x": column_label, "y": row_label, "color": colour_label},
@@ -104,6 +107,9 @@ def plot_graph(matrix: pd.DataFrame, minimum: float | None = 0.02, title: str = 
     strongest connections are drawn instead. Groups with no connection drawn
     still appear, unconnected.
     """
+    if matrix.empty:
+        print("Nothing to plot: these neurons do not connect to each other.")
+        return go.Figure()
     between_groups = [
         (pre, post, float(value))
         for pre, row in matrix.iterrows()

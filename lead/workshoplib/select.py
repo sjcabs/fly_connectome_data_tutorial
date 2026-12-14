@@ -4,12 +4,14 @@ A selection is either the name of a preset (see PRESETS) or a filter on the
 metadata table. A filter is a dictionary of {column: pattern}; a neuron is kept
 when every column matches its pattern in full. A pattern is a regular
 expression, so "LC4|LPLC2" means "LC4 or LPLC2" and "PFL.*" means "anything
-starting with PFL". A list of such dictionaries keeps neurons matching any one.
+starting with PFL". A value may also be a list of exact names, such as
+["LC4", "LPLC2"]. A list of such dictionaries keeps neurons matching any one.
 """
 
 from __future__ import annotations
 
 import difflib
+import re
 from dataclasses import dataclass, field
 
 import pandas as pd
@@ -152,11 +154,19 @@ def apply_filters(meta: pd.DataFrame, filters: list[dict]) -> pd.Series:
                 close = difflib.get_close_matches(column, meta.columns, n=3)
                 hint = f" Did you mean {', '.join(close)}?" if close else ""
                 raise ValueError(f"The metadata has no column {column!r}.{hint}")
-            if not isinstance(pattern, str):
-                # A list of exact values is turned into one pattern.
-                pattern = "|".join(str(value) for value in pattern)
-            matches = meta[column].astype("string").str.fullmatch(pattern)
-            matches_all &= matches.fillna(False).astype(bool)
+            values = meta[column].astype("string")
+            if isinstance(pattern, str):
+                # A name that exists exactly as written is taken literally, so
+                # that names such as "VP1m+VP5_ilPN", whose characters mean
+                # something in a pattern, still work. Anything else is a pattern.
+                matches = (values == pattern).fillna(False).astype(bool)
+                if not matches.any():
+                    matches = values.str.fullmatch(pattern).fillna(False).astype(bool)
+            else:
+                # A list holds exact values, not patterns.
+                exact = "|".join(re.escape(str(value)) for value in pattern)
+                matches = values.str.fullmatch(exact).fillna(False).astype(bool)
+            matches_all &= matches
         keep |= matches_all
     return keep
 

@@ -59,15 +59,14 @@ def build_skeletons(out_folder: Path) -> None:
                 {"node_id": "int32", "parent_id": "int32", "label": "int8",
                  "x": "float32", "y": "float32", "z": "float32", "radius": "float32"}
             )
-            skeletons.to_parquet(target, index=False, compression="zstd")
+            write_parquet(skeletons, target)
             report.append(
                 {"dataset": dataset, "preset": preset, "neurons": len(selection),
                  "with_skeleton": len(found), "nodes": len(skeletons),
                  "megabytes": round(target.stat().st_size / 1e6, 1)}
             )
             print(report[-1], flush=True)
-    if report:
-        pd.DataFrame(report).to_csv(folder / "build_report.csv", index=False)
+    add_to_report(folder, report)
 
 
 # The full synapse tables, and how their columns map onto one shared layout.
@@ -151,14 +150,13 @@ def build_synapses(out_folder: Path) -> None:
             part = synapses[synapses["pre"].isin(ids) | synapses["post"].isin(ids)]
             assert len(part) > 0, f"No synapses for {dataset} {preset}"
             target = folder / f"{dataset}_{preset}.parquet"
-            part.to_parquet(target, index=False, compression="zstd")
+            write_parquet(part, target)
             report.append(
                 {"dataset": dataset, "preset": preset, "synapses": len(part),
                  "megabytes": round(target.stat().st_size / 1e6, 1)}
             )
             print(report[-1], flush=True)
-    if report:
-        pd.DataFrame(report).to_csv(folder / "build_report.csv", index=False)
+    add_to_report(folder, report)
 
 
 # Per-neuron DCV tables: Supplemental Data 1 (BANC) and 2 (FAFB) of the DCV
@@ -197,9 +195,32 @@ def build_predictions(out_folder: Path) -> None:
         # from tables that assign each mitochondrion to its host neuron, which
         # are expected in a later version of the DCV deposit.
         target = folder / f"{dataset}_predictions.parquet"
-        table.to_parquet(target, index=False, compression="zstd")
+        write_parquet(table, target)
         print(dataset, len(table), f"{matched:.1%} with DCV row",
               round(target.stat().st_size / 1e6, 1), "MB", flush=True)
+
+
+def write_parquet(table: pd.DataFrame, target: Path) -> None:
+    """Write to a temporary name and rename, so an interrupted build never
+    leaves a half-written file that a later run would skip."""
+    partial = target.with_suffix(".partial")
+    table.to_parquet(partial, index=False, compression="zstd")
+    partial.rename(target)
+
+
+def add_to_report(folder: Path, rows: list[dict]) -> None:
+    """Add this run's rows to the folder's build report."""
+    if not rows:
+        return
+    path = folder / "build_report.csv"
+    new = pd.DataFrame(rows)
+    if path.exists():
+        old = pd.read_csv(path)
+        keys = ["dataset", "preset"]
+        merged = pd.concat([old, new]).drop_duplicates(keys, keep="last")
+        merged.to_csv(path, index=False)
+    else:
+        new.to_csv(path, index=False)
 
 
 STEPS = {

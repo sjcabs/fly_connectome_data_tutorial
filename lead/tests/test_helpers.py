@@ -38,3 +38,57 @@ def test_group_matrix_normalises_by_group_input():
 def test_adjusted_influence_is_floored_at_zero():
     adjusted = influence.adjust(np.array([0.0, np.exp(-24), 1.0]))
     assert np.allclose(adjusted, [0, 0, 24])
+
+
+def test_committed_notebooks_match_their_source():
+    """lead/tutorial*.ipynb must be regenerated whenever dev/tutorial.py changes."""
+    import importlib.util
+    from pathlib import Path
+
+    import nbformat
+
+    repo = Path(__file__).parent.parent.parent
+    spec = importlib.util.spec_from_file_location("make_notebooks", repo / "dev" / "make_notebooks.py")
+    make_notebooks = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(make_notebooks)
+    for name, keep in [("tutorial.ipynb", False), ("tutorial_solutions.ipynb", True)]:
+        committed = nbformat.read(repo / "lead" / name, as_version=4)
+        fresh = make_notebooks.build(keep_solutions=keep)
+        assert [(c.cell_type, c.source) for c in committed.cells] == [
+            (c.cell_type, c.source) for c in fresh.cells
+        ], f"{name} is out of date: run dev/make_notebooks.py"
+
+
+def test_filters_treat_lists_as_exact_names():
+    meta = pd.DataFrame({"id": ["1", "2", "3"], "cell_type": ["A+B", "AAB", "A(1)"]})
+    from workshoplib.select import apply_filters
+
+    assert apply_filters(meta, [{"cell_type": ["A+B", "A(1)"]}]).tolist() == [True, False, True]
+    # A plain string that matches nothing as a pattern is tried as written.
+    assert apply_filters(meta, [{"cell_type": "A+B"}]).tolist() == [True, False, False]
+
+
+def test_empty_matrix_plots_do_not_fail():
+    from workshoplib import plotting
+
+    empty = pd.DataFrame()
+    plotting.plot_matrix(empty)
+    plotting.plot_graph(empty)
+
+
+def test_group_matrix_counts_input_of_neurons_without_selected_partners():
+    # Type Y has two neurons with 100 inputs each, but only one of them hears
+    # from the selected type X. The share must be over all 200 inputs.
+    meta = pd.DataFrame({"id": list("abcd"), "cell_type": ["X", "Z", "Y", "Y"]})
+    edges = pd.DataFrame(
+        {
+            "pre": ["a", "b"],
+            "post": ["c", "d"],
+            "count": [10, 50],
+            "post_total": [100, 100],
+            "pre_selected": [True, False],
+            "post_selected": [True, True],
+        }
+    )
+    matrix = connectivity.group_matrix(edges, meta)
+    assert matrix.loc["X", "Y"] == 10 / 200
