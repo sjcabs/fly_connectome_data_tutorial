@@ -10,3 +10,7 @@ requires-python = ">=3.11"
 
 [tool.setuptools]
 packages = ["workshoplib"]
+
+[tool.pytest.ini_options]
+markers = ["slow: runs the whole notebook; needs the data bundle"]
+addopts = "-m 'not slow'"

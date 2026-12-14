@@ -8,6 +8,35 @@ This tutorial provides foundational skills for loading, analysing, and visualisi
 
 ---
 
+# SJCABs 2027
+
+The materials are being rebuilt for the 2027 school (10 to 23 January 2027). Last year's version is preserved on the [`2026` branch](https://github.com/sjcabs/fly_connectome_data_tutorial/tree/2026).
+
+| Folder | What it is | Status |
+|---|---|---|
+| [`lead/`](lead/) | **The two-hour session.** One Python notebook, [`lead/tutorial.ipynb`](lead/tutorial.ipynb), worked through together. You choose a group of neurons and follow it through six tasks: finding neurons, morphology, direct connectivity, machine-learning predictions, influence, and a second species (*C. elegans*). Answers are in `tutorial_solutions.ipynb`. | Ready for review. Tasks 2 and 4 need the data bundle, which is built but not yet uploaded to the public bucket. |
+| [`python/`](python/), [`R/`](R/) | **The reference tutorial.** Longer chapters in Python and R that go deeper on each task. The lead notebook points to them but does not need them. | Last year's chapters; being refreshed and moved to `reference/` |
+| `skills/` | Instructions that let an AI coding assistant carry out these analyses. | Planned |
+| `slides/` | The introductory slides. | Planned |
+| [`dev/`](dev/) | For maintainers: the notebook source, the script that builds the workshop data bundle, and notes. | |
+
+## Quick start for the lead notebook
+
+On the course virtual machines the environment is already installed. To run it elsewhere you need [Pixi](https://pixi.sh):
+
+```bash
+git clone https://github.com/sjcabs/fly_connectome_data_tutorial
+cd fly_connectome_data_tutorial/lead
+pixi install     # builds the environment from the lockfile
+pixi run lab     # opens the notebook in JupyterLab
+```
+
+No Google account or login is needed: data is downloaded from a public bucket the first time each cell needs it (about 1 GB for a full run on one dataset) and kept in `~/sjcabs_connectome_data`. See [`lead/README.md`](lead/README.md) for the selection presets and details.
+
+The lead notebook offers two datasets, **BANC** (`banc_888`, brain and nerve cord) and **FAFB/FlyWire** (`fafb_783`, brain). The reference tutorial also covers the male CNS, MANC and hemibrain.
+
+---
+
 # This tutorial
 
 This tutorial offers: 
@@ -26,7 +55,8 @@ This tutorial offers:
 - [Guides](#guides) - Neuroglancer and ultrastructure guides
 - [Analysis Tools](#analysis-tools) - Python and R packages with installation guides
 - [Data Organisation](#data-organisation) - Google Storage Bucket structure and file types
-- [Tutorial Path](#tutorial-path) - What you'll learn (2 hours)
+- [SJCABs 2027](#sjcabs-2027) - This year's layout and quick start
+- [Tutorial Path](#tutorial-path) - The reference chapters
 - [Getting Started](#getting-started) - Installation and first steps
 - [Citation](#citation) - How to cite the datasets
 
@@ -355,7 +385,7 @@ gsutil -m cp -r gs://lee-lab_brain-and-nerve-cord-fly-connectome/neuron_skeleton
 
 ## Tutorial Path
 
-This tutorial follows a progressive learning path designed to take about 2 hours for the core content, with optional extensions for deeper exploration.
+These are the chapters of the reference tutorial. In 2027 the two-hour session itself follows the [lead notebook](lead/); the chapters below are for going deeper afterwards. They still describe last year's versions and are being refreshed.
 
 ### Tutorial 01: Data Access (30 minutes)
 **[R version](R/01_data_access.Rmd) | [Python version](python/fly_connectome_01_data_access.ipynb)**
