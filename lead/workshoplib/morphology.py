@@ -13,7 +13,7 @@ import navis
 import pandas as pd
 import requests
 
-from .data import BUCKET_URL, fetch_bundle
+from .data import BUCKET_URL, data_dir, fetch_bundle
 
 SWC_COLUMNS = ["node_id", "label", "x", "y", "z", "radius", "parent_id"]
 
@@ -40,9 +40,13 @@ COMPARTMENT_COLOURS = {
     "unknown": "#C9C9C9",
 }
 
-# For a selection that is not a preset, skeletons are downloaded one by one,
-# so only this many are fetched (spread across the cell types).
+# Without a prepared file, skeletons are downloaded one by one from the public
+# bucket, so only this many are fetched (spread across the cell types).
 MAX_LIVE_SKELETONS = 30
+# Downloaded skeletons are thinned to every 10th node between branch points
+# (branch points, tips and the root are kept), which barely changes their
+# shape or length and keeps plots fast.
+DOWNSAMPLING_FACTOR = 10
 
 
 def read_swc(dataset: str, neuron_id: str) -> pd.DataFrame | None:
@@ -67,30 +71,54 @@ def spread_across_types(meta: pd.DataFrame, how_many: int) -> list[str]:
     return ordered["id"].head(how_many).tolist()
 
 
+def downsample(nodes: pd.DataFrame) -> pd.DataFrame:
+    """Thin one neuron's skeleton while keeping its compartment labels."""
+    neuron_id = nodes["id"].iat[0]
+    neuron = navis.TreeNeuron(nodes[SWC_COLUMNS].reset_index(drop=True), id=neuron_id)
+    thinned = navis.downsample_neuron(neuron, DOWNSAMPLING_FACTOR)
+    table = thinned.nodes[SWC_COLUMNS].copy()
+    table.insert(0, "id", neuron_id)
+    return table
+
+
 def load_skeleton_nodes(selection) -> pd.DataFrame:
     """One table of skeleton nodes for the selection (column `id` = neuron).
 
-    Presets read a prepared file. Other selections download skeletons from the
-    bucket, at most MAX_LIVE_SKELETONS of them.
+    Uses the prepared file for a preset when there is one. Otherwise it
+    downloads skeletons from the public bucket, at most MAX_LIVE_SKELETONS of
+    them, and keeps them on disk so the next run is instant.
     """
     if selection.name != "custom":
         path = fetch_bundle(f"skeletons/{selection.dataset}_{selection.name}.parquet")
-        return pd.read_parquet(path)
+        if path is not None:
+            return pd.read_parquet(path)
 
     ids = selection.ids
     if len(ids) > MAX_LIVE_SKELETONS:
         ids = spread_across_types(selection.meta, MAX_LIVE_SKELETONS)
         print(
-            f"Downloading {len(ids)} of {len(selection)} skeletons, "
+            f"Using {len(ids)} of {len(selection)} skeletons, "
             "spread across the cell types."
         )
-    tables = [read_swc(selection.dataset, neuron_id) for neuron_id in ids]
-    found = [table for table in tables if table is not None]
-    if not found:
+    cache_folder = data_dir() / selection.dataset / "skeletons"
+    cache_folder.mkdir(parents=True, exist_ok=True)
+    tables = []
+    for neuron_id in ids:
+        cached = cache_folder / f"{neuron_id}.parquet"
+        if cached.exists():
+            tables.append(pd.read_parquet(cached))
+            continue
+        nodes = read_swc(selection.dataset, neuron_id)
+        if nodes is None:
+            continue
+        nodes = downsample(nodes)
+        nodes.to_parquet(cached, index=False)
+        tables.append(nodes)
+    if not tables:
         raise FileNotFoundError(
             f"None of these {selection.dataset} neurons has a skeleton file."
         )
-    return pd.concat(found, ignore_index=True)
+    return pd.concat(tables, ignore_index=True)
 
 
 def load_skeletons(selection, nodes: pd.DataFrame | None = None) -> navis.NeuronList:
@@ -105,9 +133,6 @@ def load_skeletons(selection, nodes: pd.DataFrame | None = None) -> navis.Neuron
         )
         neuron.name = str(cell_types.get(neuron_id, "unknown"))
         neurons.append(neuron)
-    missing = len(selection) - len(neurons)
-    if missing and selection.name != "custom":
-        print(f"{missing} of {len(selection)} neurons have no skeleton.")
     return navis.NeuronList(neurons)
 
 
@@ -141,20 +166,26 @@ def compartment_cable(nodes: pd.DataFrame) -> pd.DataFrame:
     )
 
 
-def load_synapses(selection) -> pd.DataFrame:
-    """Every synapse made or received by the selected neurons (presets only).
+def load_synapses(selection) -> pd.DataFrame | None:
+    """Every synapse made or received by the selected neurons, if prepared.
 
     Columns: pre, post (neuron ids), x, y, z (nanometres), neuropil (brain
     region), syn_top_nt (transmitter predicted for this one synapse), and
     pre_label / post_label (the compartment of each neuron at the synapse).
+
+    The full synapse tables are 2 to 20 GB and are not sorted by neuron, so
+    they cannot be queried quickly. This function reads a prepared extract for
+    a preset. When there is none it explains why and returns None.
     """
-    if selection.name == "custom":
-        raise ValueError(
-            "Synapse tables are prepared for the presets only: the full tables "
-            "are 2 to 20 GB. Use a preset here, or see the reference tutorial "
-            "for how to query the full tables."
+    path = None
+    if selection.name != "custom":
+        path = fetch_bundle(f"synapses/{selection.dataset}_{selection.name}.parquet")
+    if path is None:
+        print(
+            "No prepared synapse table for this selection. The full tables are "
+            "2 to 20 GB; the reference tutorial shows how to query them."
         )
-    path = fetch_bundle(f"synapses/{selection.dataset}_{selection.name}.parquet")
+        return None
     return pd.read_parquet(path)
 
 
