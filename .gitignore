@@ -228,3 +228,7 @@ inst/presentations/sensori_motor_control.pptx
 .pixi/
 .workshop_data/
 *.part
+
+# Notebook caches
+.cache/
+__pycache__/

@@ -26,7 +26,7 @@ def query_parquet_lazy(gcs_path, columns=None, filter_column=None, filter_prefix
         gcs_path = gcs_path[5:]
 
     # Setup GCS filesystem
-    fs = gcsfs.GCSFileSystem(token='google_default')
+    fs = gcsfs.GCSFileSystem(token='anon')
 
     print(f"Opening dataset: {gcs_path}")
 

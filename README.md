@@ -15,7 +15,7 @@ The materials are being rebuilt for the 2027 school (10 to 23 January 2027). Las
 | Folder | What it is | Status |
 |---|---|---|
 | [`lead/`](lead/) | **The two-hour session.** One Python notebook, [`lead/tutorial.ipynb`](lead/tutorial.ipynb), worked through together. You choose a group of neurons and follow it through six tasks: finding neurons, morphology, direct connectivity, machine-learning predictions, influence, and a second species (*C. elegans*). Answers are in `tutorial_solutions.ipynb`. | Ready for review. |
-| [`python/`](python/), [`R/`](R/) | **The reference tutorial.** Longer chapters in Python and R that go deeper on each task. The lead notebook points to them but does not need them. | Last year's chapters; being refreshed and moved to `reference/` |
+| [`reference/`](reference/) | **The reference tutorial.** Longer chapters in [Python](reference/python/) and [R](reference/R/) that go deeper on each task. The lead notebook points to them but does not need them. | Last year's chapters, being refreshed; see [`reference/README.md`](reference/README.md) for which ones run today. They read the public bucket without a login. |
 | `skills/` | Instructions that let an AI coding assistant carry out these analyses. | Planned |
 | `slides/` | The introductory slides. | Planned |
 | [`dev/`](dev/) | For maintainers: the notebook source, the script that builds the workshop data bundle, and notes. | |
@@ -388,7 +388,7 @@ gsutil -m cp -r gs://lee-lab_brain-and-nerve-cord-fly-connectome/neuron_skeleton
 These are the chapters of the reference tutorial. In 2027 the two-hour session itself follows the [lead notebook](lead/); the chapters below are for going deeper afterwards. They still describe last year's versions and are being refreshed.
 
 ### Tutorial 01: Data Access (30 minutes)
-**[R version](R/01_data_access.Rmd) | [Python version](python/fly_connectome_01_data_access.ipynb)**
+**[R version](reference/R/01_data_access.Rmd) | [Python version](reference/python/fly_connectome_01_data_access.ipynb)**
 
 **Core Tutorial:**
 - Understanding file formats (Feather vs Parquet)
@@ -402,7 +402,7 @@ These are the chapters of the reference tutorial. In 2027 the two-hour session i
 - Compare biological vs technical differences between datasets
 
 ### Tutorial 02: Neuron Morphology (30 minutes)
-**[R version](R/02_neuron_morphology.Rmd) | [Python version](python/fly_connectome_02_neuron_morphology.ipynb)**
+**[R version](reference/R/02_neuron_morphology.Rmd) | [Python version](reference/python/fly_connectome_02_neuron_morphology.ipynb)**
 
 **Core Tutorial:**
 - Loading and visualizing 3D neuron skeletons (.swc files)
@@ -420,7 +420,7 @@ These are the chapters of the reference tutorial. In 2027 the two-hour session i
   - Available for FAFB, MANC, maleCNS (not yet BANC)
 
 ### Tutorial 03: Connectivity Analyses (40 minutes)
-**[R version](R/03_connectivity_analyses.Rmd) | [Python version](python/fly_connectome_03_connectivity_analyses.ipynb)**
+**[R version](reference/R/03_connectivity_analyses.Rmd) | [Python version](reference/python/fly_connectome_03_connectivity_analyses.ipynb)**
 
 **Core Tutorial:**
 - Loading and querying edgelists (connectivity matrices)
@@ -436,7 +436,7 @@ These are the chapters of the reference tutorial. In 2027 the two-hour session i
 - Morphological analysis of connectivity clusters
 
 ### Tutorial 04: Indirect Connectivity and Influence (20 minutes)
-**[R version](R/04_indirect_connectivity.Rmd) | [Python version](python/fly_connectome_04_indirect_connectivity.ipynb)**
+**[R version](reference/R/04_indirect_connectivity.Rmd) | [Python version](reference/python/fly_connectome_04_indirect_connectivity.ipynb)**
 
 **Core Tutorial:**
 - Understanding influence scores and random walks through connectomes
@@ -467,9 +467,9 @@ If running locally:
      library(fafbseg)
      simple_python()
      ```
-**Note:** For each python tutorial, there is a paired startup `.sh` file to install its dependencies in `python/runtimes` 
+**Note:** In 2027 the reference chapters use one Pixi environment instead of per-notebook startup scripts; see [`reference/README.md`](reference/README.md).
      
-3. **Open the first tutorial** in `tutorials/python/` or `tutorials/R/`
+3. **Open the first tutorial** in `reference/python/` or `reference/R/`
 
 ---
 

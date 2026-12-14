@@ -90,7 +90,7 @@ print("✓ Packages loaded successfully")
 # Helper Functions
 # ==============================================================================
 
-def setup_gcs(token='google_default'):
+def setup_gcs(token='anon'):
     """
     Setup Google Cloud Storage filesystem.
 
@@ -645,6 +645,7 @@ def batch_read_swc_from_gcs(gcs_fs, directory, filenames, show_progress=True):
         List of loaded neurons
     """
     neurons = []
+    missing = []
 
     iterator = tqdm(filenames, desc="Reading neurons") if show_progress else filenames
 
@@ -652,11 +653,20 @@ def batch_read_swc_from_gcs(gcs_fs, directory, filenames, show_progress=True):
         swc_path = f"{directory}/{filename}"
         try:
             neuron = read_swc_from_gcs(gcs_fs, swc_path)
-            neurons.append(neuron)
         except Exception as e:
+            missing.append(filename)
             if show_progress:
                 print(f"Error reading {filename}: {e}")
             continue
+        # Name each neuron after its file, so that a missing file can never
+        # shift the names of the neurons that follow it.
+        neuron_id = str(filename).split("/")[-1].split(".")[0].replace("_split", "")
+        neuron.name = neuron_id
+        neuron.id = neuron_id
+        neurons.append(neuron)
+
+    if missing:
+        print(f"Note: {len(missing)} of {len(filenames)} skeleton files could not be read and were skipped")
 
     return navis.NeuronList(neurons)
 
