@@ -223,3 +223,8 @@ googlecloudstorager-auth-key.json
 inst/presentations/sensori_motor_control.pptx
 inst/presentations/sensori_motor_control.pptx
 *.pptx
+
+# Pixi environments and downloaded workshop data
+.pixi/
+.workshop_data/
+*.part
