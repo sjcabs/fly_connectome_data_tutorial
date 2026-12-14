@@ -26,44 +26,12 @@ import io
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-import navis
 import pandas as pd
 import requests
 
 from workshoplib import DATASETS, PRESETS, select_neurons
 from workshoplib.data import BUCKET_URL
-from workshoplib.morphology import SKELETON_URLS, SWC_COLUMNS
-
-# Keep every 10th node between branch points. Branch points, tips and the root
-# are always kept, so the shape and the cable length barely change.
-DOWNSAMPLING_FACTOR = 10
-
-
-def download_skeleton(dataset: str, neuron_id: str) -> pd.DataFrame | None:
-    """Fetch one SWC file as a node table, or None if the bucket has no file."""
-    url = f"{BUCKET_URL}/{SKELETON_URLS[dataset].format(id=neuron_id)}"
-    response = requests.get(url, timeout=120)
-    if response.status_code == 404:
-        return None
-    response.raise_for_status()
-    nodes = pd.read_csv(
-        io.StringIO(response.text),
-        sep=r"\s+",
-        comment="#",
-        header=None,
-        names=SWC_COLUMNS,
-    )
-    return nodes
-
-
-def downsample(nodes: pd.DataFrame, neuron_id: str) -> pd.DataFrame:
-    """Thin a skeleton while keeping its compartment labels."""
-    neuron = navis.TreeNeuron(nodes, id=neuron_id)
-    thinned = navis.downsample_neuron(neuron, DOWNSAMPLING_FACTOR)
-    table = thinned.nodes[SWC_COLUMNS].copy()
-    table.insert(0, "id", neuron_id)
-    return table
-
+from workshoplib.morphology import downsample, read_swc
 
 def build_skeletons(out_folder: Path) -> None:
     folder = out_folder / "skeletons"
@@ -79,8 +47,8 @@ def build_skeletons(out_folder: Path) -> None:
             selection = select_neurons(dataset, preset, verbose=False)
 
             def one(neuron_id: str) -> pd.DataFrame | None:
-                nodes = download_skeleton(dataset, neuron_id)
-                return None if nodes is None else downsample(nodes, neuron_id)
+                nodes = read_swc(dataset, neuron_id)
+                return None if nodes is None else downsample(nodes)
 
             with ThreadPoolExecutor(max_workers=16) as pool:
                 tables = list(pool.map(one, selection.ids))
@@ -225,11 +193,9 @@ def build_predictions(out_folder: Path) -> None:
             table["neurotransmitter_score"], errors="coerce"
         )
         table["dcv_rich"] = table["dcv_rich"].astype("boolean")
-        # Mitochondria are not included yet. Per-neuron counts need the tables
-        # that assign each mitochondrion to its host neuron
-        # (banc_mito_hosts_v888.parquet, fafb_783_mito_table_all.parquet),
-        # which are in the next version of the DCV deposit. The published BANC
-        # table assigns by centroid, which is wrong for most mitochondria.
+        # Mitochondria are not included yet. Per-neuron counts are best made
+        # from tables that assign each mitochondrion to its host neuron, which
+        # are expected in a later version of the DCV deposit.
         target = folder / f"{dataset}_predictions.parquet"
         table.to_parquet(target, index=False, compression="zstd")
         print(dataset, len(table), f"{matched:.1%} with DCV row",

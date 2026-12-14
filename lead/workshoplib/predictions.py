@@ -15,7 +15,12 @@ from __future__ import annotations
 
 import pandas as pd
 
-from .data import fetch_bundle
+from .data import fetch_bundle, fetch_dcv_table
+
+DCV_COLUMNS = [
+    "dcv_count", "dcv_density", "dcv_rich", "soma_np_share", "known_peptides",
+    "cell_volume", "cable_length_um",
+]
 
 
 def load_predictions(selection) -> pd.DataFrame:
@@ -28,9 +33,24 @@ def load_predictions(selection) -> pd.DataFrame:
     its DCVs that look neuropeptidergic) and known_peptides (peptides reported
     for the cell type in the literature).
     """
-    table = pd.read_parquet(
-        fetch_bundle(f"predictions/{selection.dataset}_predictions.parquet")
-    )
+    path = fetch_bundle(f"predictions/{selection.dataset}_predictions.parquet")
+    if path is not None:
+        table = pd.read_parquet(path)
+    else:
+        # No prepared file: transmitters come from the metadata, and DCVs from
+        # the published per-neuron table (downloaded once, about 40 MB).
+        dcv = pd.read_csv(
+            fetch_dcv_table(selection.dataset),
+            dtype={"root_id": str, "nucleus_id": str},
+            usecols=["root_id"] + DCV_COLUMNS,
+        ).rename(columns={"root_id": "id"})
+        assert dcv["id"].is_unique, "The DCV table repeats neurons"
+        table = selection.meta[
+            ["id", "neurotransmitter_predicted", "neurotransmitter_score"]
+        ].merge(dcv, on="id", how="left")
+        table["neurotransmitter_score"] = pd.to_numeric(
+            table["neurotransmitter_score"], errors="coerce"
+        )
     chosen = selection.meta[["id", "cell_type"]].merge(table, on="id", how="left")
     assert len(chosen) == len(selection), "Predictions repeat or drop neurons"
     return chosen

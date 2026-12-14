@@ -68,19 +68,22 @@ On the course virtual machines this is already done for you. Data is kept in
 ## Data
 
 The full metadata and connectivity tables are read from the public bucket.
-Smaller files prepared for the presets (skeletons, synapses, per-neuron
-predictions) form the "bundle", built by `../dev/build_bundle.py`. Set
-`WORKSHOP_BUNDLE_URL` to read the bundle from another location.
+Everything is read from public sources without a login: the metadata,
+connectivity, skeletons and influence tables from the public bucket, and the
+per-neuron DCV table from Harvard Dataverse.
 
-The bundle (about 360 MB) is not yet uploaded to its public location, so until
-it is, tasks 2 and 4 only run where the bundle has been built locally.
+An optional "bundle" of files prepared for the presets (all skeletons, synapse
+extracts, per-neuron predictions) is built by `../dev/build_bundle.py`. It has
+no public home yet. When it does, set `WORKSHOP_BUNDLE_URL` to its folder.
+Without it, skeletons are downloaded one by one (up to 30 per selection) and
+the synapse check in task 2 is skipped.
 
 ## Tests
 
 - `pixi run -e test test` checks every preset against the real metadata.
 - `pixi run -e test pytest -q tests -m slow` runs the whole solutions notebook
   for every preset in every dataset, and for a hand-written filter (about ten
-  minutes; needs the bundle).
+  minutes; faster with the bundle).
 
 The optional `detect` environment (`pixi install -e detect`) adds PyTorch for
 the feature-detection demo.

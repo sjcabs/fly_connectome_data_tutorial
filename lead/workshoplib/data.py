@@ -47,13 +47,17 @@ DATASETS: dict[str, dict] = {
 }
 
 
-# The bundle: small derived files for the preset selections, built by
-# dev/build_bundle.py. Set WORKSHOP_BUNDLE_URL to read it from somewhere else.
-BUNDLE_URL = os.environ.get(
-    "WORKSHOP_BUNDLE_URL",
-    "https://storage.googleapis.com/"
-    "lee-lab_brain-and-nerve-cord-fly-connectome/sjcabs_2027/bundle",
-)
+# The bundle: optional prepared files for the preset selections (skeletons,
+# synapses, per-neuron predictions), built by dev/build_bundle.py. It has no
+# fixed public home yet. Set WORKSHOP_BUNDLE_URL to the folder that holds it;
+# without it the notebook reads the original sources instead (slower, and
+# without the synapse tables).
+BUNDLE_URL = os.environ.get("WORKSHOP_BUNDLE_URL")
+
+# Per-neuron dense core vesicle tables: Supplemental Data 1 (BANC) and 2 (FAFB)
+# of the DCV deposit on Harvard Dataverse, doi:10.7910/DVN/AJTJKJ, version 1.0.
+DATAVERSE_FILE_URL = "https://dataverse.harvard.edu/api/access/datafile/{file_id}?format=original"
+DCV_TABLE_FILE_IDS = {"banc_888": 14498678, "fafb_783": 14498679}
 
 
 def download(url: str, local_path: Path) -> Path:
@@ -88,10 +92,29 @@ def download(url: str, local_path: Path) -> Path:
     return local_path
 
 
-def fetch_bundle(relative_path: str) -> Path:
-    """Local path of one bundle file, e.g. "skeletons/banc_888_navigation.parquet"."""
+def fetch_bundle(relative_path: str) -> Path | None:
+    """Local path of one bundle file, e.g. "skeletons/banc_888_navigation.parquet".
+
+    Returns None when the file is not on this machine and no bundle location is
+    set, so that callers can fall back to the original sources.
+    """
+    local_path = data_dir() / "bundle" / relative_path
+    if local_path.exists():
+        return local_path
+    if not BUNDLE_URL:
+        return None
+    try:
+        return download(f"{BUNDLE_URL.rstrip('/')}/{relative_path}", local_path)
+    except FileNotFoundError:
+        return None
+
+
+def fetch_dcv_table(dataset: str) -> Path:
+    """Local path of the published per-neuron DCV table for one dataset."""
+    check_dataset(dataset)
     return download(
-        f"{BUNDLE_URL}/{relative_path}", data_dir() / "bundle" / relative_path
+        DATAVERSE_FILE_URL.format(file_id=DCV_TABLE_FILE_IDS[dataset]),
+        data_dir() / dataset / f"{dataset}_neuron_dcv.csv",
     )
 
 

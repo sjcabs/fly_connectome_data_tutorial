@@ -145,8 +145,8 @@ sel.meta["side"].value_counts()
 #
 # A neuron's shape is stored as a **skeleton**: a tree of points, each with a
 # position, a radius and a parent point. Skeletons are small enough to load
-# hundreds at once. (Presets load a prepared file; for your own filter, up to
-# 30 skeletons are downloaded.)
+# hundreds at once. (If no prepared file is available for your selection, up
+# to 30 skeletons are downloaded, which takes about a minute the first time.)
 
 # %%
 nodes = morphology.load_skeleton_nodes(sel)
@@ -190,12 +190,13 @@ cable_by_type
 #
 # A good check is to count synapses. If the split is right, most of a neuron's
 # output synapses should sit on its axon and most of its inputs on its
-# dendrites. (Synapse tables are prepared for the presets. If you chose your
-# own filter, read this part and move on.)
+# dendrites. (The full synapse tables are too large to query live, so this
+# uses an extract prepared for the presets. If there is none for your
+# selection, read on.)
 
 # %%
-if sel.name != "custom":
-    synapses = morphology.load_synapses(sel)
+synapses = morphology.load_synapses(sel)
+if synapses is not None:
     display(morphology.synapse_compartments(sel, synapses))
 
 # %% [markdown]

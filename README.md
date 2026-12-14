@@ -14,7 +14,7 @@ The materials are being rebuilt for the 2027 school (10 to 23 January 2027). Las
 
 | Folder | What it is | Status |
 |---|---|---|
-| [`lead/`](lead/) | **The two-hour session.** One Python notebook, [`lead/tutorial.ipynb`](lead/tutorial.ipynb), worked through together. You choose a group of neurons and follow it through six tasks: finding neurons, morphology, direct connectivity, machine-learning predictions, influence, and a second species (*C. elegans*). Answers are in `tutorial_solutions.ipynb`. | Ready for review. Tasks 2 and 4 need the data bundle, which is built but not yet uploaded to the public bucket. |
+| [`lead/`](lead/) | **The two-hour session.** One Python notebook, [`lead/tutorial.ipynb`](lead/tutorial.ipynb), worked through together. You choose a group of neurons and follow it through six tasks: finding neurons, morphology, direct connectivity, machine-learning predictions, influence, and a second species (*C. elegans*). Answers are in `tutorial_solutions.ipynb`. | Ready for review. |
 | [`python/`](python/), [`R/`](R/) | **The reference tutorial.** Longer chapters in Python and R that go deeper on each task. The lead notebook points to them but does not need them. | Last year's chapters; being refreshed and moved to `reference/` |
 | `skills/` | Instructions that let an AI coding assistant carry out these analyses. | Planned |
 | `slides/` | The introductory slides. | Planned |
