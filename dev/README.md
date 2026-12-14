@@ -13,6 +13,15 @@ slides/      the introductory slides (planned)
 dev/         notebook sources, the data bundle build script and notes
 ```
 
+Files here:
+
+- `tutorial.py`: the source of the lead notebook, a Jupytext script. Lines
+  between `# SOLUTION` and `# END SOLUTION` are blanked in the student version.
+- `make_notebooks.py`: writes `lead/tutorial.ipynb` and
+  `lead/tutorial_solutions.ipynb` from that source (`--run` executes it first).
+- `build_bundle.py`: builds the data bundle (skeletons, synapses and
+  predictions for the presets) from the public bucket and Harvard Dataverse.
+
 Rules of thumb:
 
 - Every dependency goes in a `pixi.toml` with a committed `pixi.lock`. Run

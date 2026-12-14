@@ -1,6 +1,6 @@
 """Helpers for the SJCABs 2027 connectome workshop lead notebook."""
 
-from .data import DATASETS, data_dir, fetch, load_meta
+from .data import DATASETS, data_dir, fetch, fetch_bundle, load_meta
 from .select import PRESETS, Selection, select_neurons
 
 __all__ = [
@@ -9,6 +9,7 @@ __all__ = [
     "Selection",
     "data_dir",
     "fetch",
+    "fetch_bundle",
     "load_meta",
     "select_neurons",
 ]
