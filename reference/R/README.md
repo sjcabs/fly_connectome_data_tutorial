@@ -1,5 +1,7 @@
 # R Tutorials for Fly Connectome Data
 
+> **SJCABs 2027:** setup has changed. Use the Pixi environment described in [`../README.md`](../README.md); the Google Colab, runtime-script and `gcloud` login instructions below are from 2026 and no longer needed, because the data bucket is public.
+
 This directory contains R markdown tutorials for analyzing Drosophila connectome datasets.
 
 ## Quick Links

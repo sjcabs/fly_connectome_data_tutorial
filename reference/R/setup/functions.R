@@ -10,7 +10,7 @@
 #' This is required for accessing data from GCS buckets.
 #'
 #' @param token Authentication method. Use "google_default" for gcloud auth,
-#'   or "anon" for public buckets (default: "google_default")
+#'   or "anon" for public buckets (default: "anon")
 #'
 #' @return A Python gcsfs.GCSFileSystem object
 #'
@@ -24,7 +24,7 @@
 #' }
 #'
 #' @export
-setup_gcs_filesystem <- function(token = "google_default") {
+setup_gcs_filesystem <- function(token = "anon") {
   if (!requireNamespace("reticulate", quietly = TRUE)) {
     stop("Package 'reticulate' is required for GCS access. Install with: install.packages('reticulate')")
   }
