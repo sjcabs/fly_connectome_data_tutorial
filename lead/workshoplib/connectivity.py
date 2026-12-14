@@ -71,18 +71,22 @@ def group_matrix(
     total input that comes from the presynaptic group. Otherwise it is the
     number of synapses.
     """
+    # Total input of each postsynaptic group = the sum, over ALL its neurons
+    # that receive any input, of each neuron's total input. This is taken from
+    # the unfiltered edges: counting only neurons that happen to receive a
+    # connection from within the selection would overstate the shares.
+    posts = edges[edges["post_selected"]] if within_selection else edges
+    post_neurons = annotate_edges(posts.drop_duplicates("post"), meta, columns=(by,))
+    group_input = post_neurons.groupby(f"post_{by}")["post_total"].sum()
+
     if within_selection:
         edges = edges[edges["pre_selected"] & edges["post_selected"]]
     annotated = annotate_edges(edges, meta, columns=(by,))
     counts = annotated.pivot_table(
         index=f"pre_{by}", columns=f"post_{by}", values="count", aggfunc="sum", fill_value=0
     )
-    if not normalise:
+    if not normalise or counts.empty:
         return counts
-    # Total input of each postsynaptic group = the sum, over its neurons, of
-    # each neuron's total input. Each neuron is counted once.
-    post_neurons = annotated.drop_duplicates("post")
-    group_input = post_neurons.groupby(f"post_{by}")["post_total"].sum()
     assert (group_input.reindex(counts.columns) > 0).all(), "A group has no input"
     return counts.div(group_input.reindex(counts.columns), axis="columns")
 

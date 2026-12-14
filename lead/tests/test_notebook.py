@@ -1,5 +1,6 @@
 """Run the solutions notebook for every preset in every dataset it claims,
-and for one hand-written filter. Needs the data bundle.
+and for one hand-written filter. The data bundle is optional: without it the
+notebook reads the public sources, which is slower the first time.
 
 These take about a minute each, so they are marked `slow`:
     pixi run -e test pytest -q tests -m slow

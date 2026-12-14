@@ -2,10 +2,10 @@ name: lead
 
 on:
   pull_request:
-    paths: ["lead/**", ".github/workflows/lead.yml"]
+    paths: ["lead/**", "dev/**", ".github/workflows/lead.yml"]
   push:
     branches: [main]
-    paths: ["lead/**", ".github/workflows/lead.yml"]
+    paths: ["lead/**", "dev/**", ".github/workflows/lead.yml"]
 
 permissions:
   contents: read

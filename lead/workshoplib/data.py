@@ -52,7 +52,11 @@ DATASETS: dict[str, dict] = {
 # fixed public home yet. Set WORKSHOP_BUNDLE_URL to the folder that holds it;
 # without it the notebook reads the original sources instead (slower, and
 # without the synapse tables).
-BUNDLE_URL = os.environ.get("WORKSHOP_BUNDLE_URL")
+BUNDLE_URL = os.environ.get("WORKSHOP_BUNDLE_URL", "").rstrip("/")
+if BUNDLE_URL.startswith("gs://"):
+    # A public bucket folder can be read over https without a login.
+    BUNDLE_URL = "https://storage.googleapis.com/" + BUNDLE_URL[len("gs://"):]
+_warned_about_bundle = False
 
 # Per-neuron dense core vesicle tables: Supplemental Data 1 (BANC) and 2 (FAFB)
 # of the DCV deposit on Harvard Dataverse, doi:10.7910/DVN/AJTJKJ, version 1.0.
@@ -74,7 +78,10 @@ def download(url: str, local_path: Path) -> Path:
         if response.status_code == 404:
             raise FileNotFoundError(f"Nothing to download at {url}")
         response.raise_for_status()
-        total_bytes = int(response.headers.get("content-length", 0))
+        # The size is only checked for plain responses: for a compressed one
+        # the announced length is not the length of the file.
+        compressed = response.headers.get("content-encoding", "identity") != "identity"
+        total_bytes = 0 if compressed else int(response.headers.get("content-length", 0))
         with open(partial_path, "wb") as handle, tqdm(
             total=total_bytes, unit="B", unit_scale=True, desc=local_path.name
         ) as progress:
@@ -104,8 +111,15 @@ def fetch_bundle(relative_path: str) -> Path | None:
     if not BUNDLE_URL:
         return None
     try:
-        return download(f"{BUNDLE_URL.rstrip('/')}/{relative_path}", local_path)
-    except FileNotFoundError:
+        return download(f"{BUNDLE_URL}/{relative_path}", local_path)
+    except (FileNotFoundError, requests.RequestException) as problem:
+        global _warned_about_bundle
+        if not _warned_about_bundle:
+            print(
+                f"Could not read {relative_path} from WORKSHOP_BUNDLE_URL "
+                f"({problem}). Using the original sources instead."
+            )
+            _warned_about_bundle = True
         return None
 
 

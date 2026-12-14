@@ -112,7 +112,11 @@ def load_skeleton_nodes(selection) -> pd.DataFrame:
         if nodes is None:
             continue
         nodes = downsample(nodes)
-        nodes.to_parquet(cached, index=False)
+        # Write under a temporary name first, so an interrupted run never
+        # leaves a broken file that later runs would reuse.
+        partial = cached.with_suffix(".partial")
+        nodes.to_parquet(partial, index=False)
+        partial.rename(cached)
         tables.append(nodes)
     if not tables:
         raise FileNotFoundError(
@@ -161,6 +165,8 @@ def compartment_cable(nodes: pd.DataFrame) -> pd.DataFrame:
         joined.pivot_table(
             index="id", columns="compartment", values="length_um", aggfunc="sum"
         )
+        # Every compartment gets a column, even one that no neuron here has.
+        .reindex(columns=sorted(set(COMPARTMENTS.values())), fill_value=0)
         .fillna(0)
         .round(1)
     )
