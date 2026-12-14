@@ -149,9 +149,8 @@ def construct_path(data_root, dataset, file_type="meta", space_suffix=None):
     - Edgelists are named ``banc_888_edgelist_simple_v3.feather`` and
       ``banc_888_edgelist_split.feather`` (not ``_simple_edgelist`` / ``_split_edgelist``).
     - Synapses are ``banc_888_synapses_v2_enriched.parquet``.
-    - SWC skeletons live at
-      ``gs://lee-lab_brain-and-nerve-cord-fly-connectome/neuron_skeletons/swcs-from-pcg-skel/``,
-      **not** inside ``compiled_data/banc_888/``.
+    - SWC skeletons are in ``compiled_data/banc_888/banc_banc_space_split_swc/``,
+      named ``<id>_split.swc`` and labelled by compartment (axon, dendrite).
 
     Examples
     --------
@@ -163,7 +162,7 @@ def construct_path(data_root, dataset, file_type="meta", space_suffix=None):
     >>> construct_path(
     ...     "gs://lee-lab_brain-and-nerve-cord-fly-connectome/compiled_data",
     ...     "banc_888", "skeletons")
-    'gs://lee-lab_brain-and-nerve-cord-fly-connectome/neuron_skeletons/swcs-from-pcg-skel'
+    'gs://lee-lab_brain-and-nerve-cord-fly-connectome/compiled_data/banc_888/banc_banc_space_split_swc'
     """
     dataset_name = dataset.split("_")[0]
 
@@ -171,9 +170,9 @@ def construct_path(data_root, dataset, file_type="meta", space_suffix=None):
     if file_type == "edgelist":
         file_type = "edgelist_simple"
 
-    # BANC SWC skeletons live at the bucket root, not inside compiled_data/
+    # BANC skeletons with compartment labels
     if file_type == "skeletons" and dataset_name == "banc":
-        return f"{BANC_BUCKET_ROOT}/neuron_skeletons/swcs-from-pcg-skel"
+        return f"{data_root}/{dataset}/banc_banc_space_split_swc"
 
     extensions = {
         "meta": ".feather",
@@ -290,6 +289,29 @@ REGION_SPECS = {
 }
 
 
+def read_neuropil_counts(dataset="banc_888"):
+    """
+    Read the small table of synapse counts per neuron, neuropil and side.
+
+    The table ships with the tutorial in ``reference/data`` (see the README
+    there). It lets us choose neurons by where they make synapses without
+    reading the full synapse table (20 GB for BANC).
+
+    Returns
+    -------
+    pandas.DataFrame
+        Columns ``{dataset}_id``, ``neuropil``, ``side``, ``output_synapses``
+        and ``input_synapses``.
+    """
+    path = Path(__file__).resolve().parent.parent / "data" / f"{dataset}_neuropil_counts.parquet"
+    if not path.exists():
+        raise FileNotFoundError(
+            f"No neuropil count table for {dataset} at {path}. "
+            "One is provided for banc_888; for other datasets pass `synapses` to subset_by_region()."
+        )
+    return pd.read_parquet(path)
+
+
 def region_filter_spec(region):
     """Return the filter spec for a named region. See REGION_SPECS."""
     if region not in REGION_SPECS:
@@ -299,7 +321,7 @@ def region_filter_spec(region):
     return REGION_SPECS[region]
 
 
-def subset_by_region(meta, dataset, region, edgelist=None, synapses=None):
+def subset_by_region(meta, dataset, region, edgelist=None, synapses=None, neuropil_counts=None):
     """
     Reproduce a region cut-out in code.
 
@@ -324,6 +346,10 @@ def subset_by_region(meta, dataset, region, edgelist=None, synapses=None):
         ``front_leg``, ``abdominal_neuromere``). Must contain ``neuropil`` and
         pre/post columns; for BANC these are ``pre_root_id``/``post_root_id``,
         for other datasets ``pre``/``post``.
+
+    neuropil_counts : pandas.DataFrame, optional
+        Alternative to ``synapses`` for synapse-mode regions: the table from
+        :func:`read_neuropil_counts`, with one row per neuron, neuropil and side.
 
     Returns
     -------
@@ -383,10 +409,22 @@ def subset_by_region(meta, dataset, region, edgelist=None, synapses=None):
                 mask &= (meta["side"] == spec["side"])
             meta_subset = meta[mask]
 
+    elif spec["mode"] == "synapse" and neuropil_counts is not None:
+        counts = neuropil_counts[
+            neuropil_counts["neuropil"].astype(str).str.contains(spec["pattern"], regex=True, na=False)
+        ]
+        if spec["side"] is not None:
+            counts = counts[counts["side"] == spec["side"]]
+        assert len(counts) > 0, f"No neuropil in the count table matches region '{region}'"
+        per_neuron = counts.groupby(id_col)[["output_synapses", "input_synapses"]].sum()
+        enough = (per_neuron["output_synapses"] >= spec["min_synapses"]) | (per_neuron["input_synapses"] >= spec["min_synapses"])
+        chosen = set(per_neuron.index[enough].astype(str))
+        meta_subset = meta[meta[id_col].astype(str).isin(chosen)]
+
     elif spec["mode"] == "synapse":
         if synapses is None:
             raise ValueError(
-                f"subset_by_region(region='{region}') requires `synapses`."
+                f"subset_by_region(region='{region}') requires `synapses` or `neuropil_counts`."
             )
         pre_col = "pre_root_id" if "pre_root_id" in synapses.columns else "pre"
         post_col = "post_root_id" if "post_root_id" in synapses.columns else "post"
@@ -498,9 +536,9 @@ def read_feather_gcs(path, gcs_fs=None, cache_dir=".cache", use_cache=True):
         return df
 
 
-def read_parquet_gcs(path, gcs_fs=None, columns=None, cache_dir=".cache", use_cache=True):
+def read_parquet_gcs(path, gcs_fs=None, columns=None, filters=None, cache_dir=".cache", use_cache=True):
     """
-    Read Parquet file from GCS or local path with caching support.
+    Read a Parquet file from GCS or a local path, with a local cache.
 
     Parameters
     ----------
@@ -510,6 +548,10 @@ def read_parquet_gcs(path, gcs_fs=None, columns=None, cache_dir=".cache", use_ca
         GCS filesystem object (required for GCS paths)
     columns : list, optional
         List of columns to load (None = all)
+    filters : list, optional
+        Row filter in pyarrow form, e.g. ``[("neuropil", "==", "AL_R")]``, or a
+        list of such lists to mean "any of these". Rows are dropped while
+        reading, so only the matching rows are held in memory.
     cache_dir : str
         Local directory for caching downloaded files (default: .cache)
     use_cache : bool
@@ -522,79 +564,57 @@ def read_parquet_gcs(path, gcs_fs=None, columns=None, cache_dir=".cache", use_ca
 
     Notes
     -----
-    When use_cache=True and path is a GCS path:
-    - First run: downloads from GCS and saves to cache_dir
-    - Subsequent runs: loads from cache (much faster!)
+    Synapse tables are large (2 GB for FAFB, 20 GB for BANC), so the file is
+    never held whole in memory:
+    - use_cache=True: the file is downloaded once to cache_dir on disk, and
+      later calls read the requested columns and rows from that copy.
+    - use_cache=False: only the requested columns are fetched from GCS.
+    Always pass ``columns`` (and ``filters`` where you can) for synapse tables.
     """
     if path.startswith("gs://"):
         if gcs_fs is None:
             raise ValueError("gcs_fs required for GCS paths")
 
-        # Generate cache filename
-        cache_filename = path.replace("gs://", "").replace("/", "_")
-        cache_path = os.path.join(cache_dir, cache_filename)
-
-        # Check if cached version exists
-        if use_cache and os.path.exists(cache_path):
-            print(f"📦 Loading from cache: {cache_filename}")
-            df = pd.read_parquet(cache_path, columns=columns)
-            print(f"✓ Loaded {len(df):,} rows (cached)")
-            return df
-
-        # Download from GCS with progress
         gcs_path = path.replace("gs://", "")
 
-        print(f"📥 Downloading from GCS: {os.path.basename(gcs_path)}")
+        if not use_cache:
+            print(f"📥 Reading from GCS: {os.path.basename(gcs_path)}")
+            df = pq.read_table(gcs_path, filesystem=gcs_fs, columns=columns, filters=filters).to_pandas()
+            print(f"✓ Loaded {len(df):,} rows from GCS")
+            return df
 
-        # Get file size for progress bar
-        try:
-            file_info = gcs_fs.info(gcs_path)
-            file_size = file_info.get('size', 0)
-            file_size_mb = file_size / (1024 * 1024)
-            print(f"   Size: {file_size_mb:.1f} MB")
-        except:
-            file_size = None
+        cache_filename = gcs_path.replace("/", "_")
+        cache_path = os.path.join(cache_dir, cache_filename)
 
-        # Read with progress indication
-        with gcs_fs.open(gcs_path, 'rb') as f:
-            if file_size:
-                # Wrap file object with tqdm for progress
-                with tqdm(total=file_size, unit='B', unit_scale=True, desc="Downloading") as pbar:
-                    # Read in chunks to show progress
-                    chunks = []
-                    chunk_size = 1024 * 1024  # 1MB chunks
-                    while True:
-                        chunk = f.read(chunk_size)
-                        if not chunk:
-                            break
-                        chunks.append(chunk)
-                        pbar.update(len(chunk))
-
-                    # Combine chunks and parse
-                    content = b''.join(chunks)
-                    df = pq.read_table(io.BytesIO(content), columns=columns).to_pandas()
-            else:
-                # Fallback without progress
-                df = pq.read_table(f, columns=columns).to_pandas()
-
-        print(f"✓ Loaded {len(df):,} rows from GCS")
-
-        # Cache for future use (save full file even if only some columns were requested)
-        if use_cache:
+        if not os.path.exists(cache_path):
             os.makedirs(cache_dir, exist_ok=True)
-            # Re-read full table for caching if columns were specified
-            if columns is not None:
-                with gcs_fs.open(gcs_path, 'rb') as f:
-                    full_df = pq.read_table(f).to_pandas()
-                full_df.to_parquet(cache_path)
-            else:
-                df.to_parquet(cache_path)
+            file_size = gcs_fs.info(gcs_path).get("size", 0)
+            print(f"📥 Downloading from GCS: {os.path.basename(gcs_path)} ({file_size / 1024**2:.1f} MB)")
+            # Write to a temporary name first, so an interrupted download
+            # is never mistaken for a complete file.
+            part_path = cache_path + ".part"
+            with gcs_fs.open(gcs_path, "rb") as source, open(part_path, "wb") as target, \
+                    tqdm(total=file_size, unit="B", unit_scale=True, desc="Downloading") as pbar:
+                while True:
+                    chunk = source.read(8 * 1024 * 1024)
+                    if not chunk:
+                        break
+                    target.write(chunk)
+                    pbar.update(len(chunk))
+            if file_size and os.path.getsize(part_path) != file_size:
+                os.remove(part_path)
+                raise IOError(f"Download of {gcs_path} was incomplete; please run again")
+            os.replace(part_path, cache_path)
             print(f"💾 Cached to: {cache_path}")
+        else:
+            print(f"📦 Loading from cache: {cache_filename}")
 
+        df = pq.read_table(cache_path, columns=columns, filters=filters).to_pandas()
+        print(f"✓ Loaded {len(df):,} rows")
         return df
     else:
         # Local file
-        df = pd.read_parquet(path, columns=columns)
+        df = pq.read_table(os.path.expanduser(path), columns=columns, filters=filters).to_pandas()
         print(f"✓ Loaded {len(df):,} rows")
         return df
 
@@ -650,9 +670,20 @@ def batch_read_swc_from_gcs(gcs_fs, directory, filenames, show_progress=True):
     iterator = tqdm(filenames, desc="Reading neurons") if show_progress else filenames
 
     for filename in iterator:
-        swc_path = f"{directory}/{filename}"
+        # Skeleton folders name their files in slightly different ways:
+        # "<id>.swc", "<id>_split.swc" (with axon/dendrite labels) or "<id>_skeleton.swc".
+        stem = str(filename)[:-4] if str(filename).endswith(".swc") else str(filename)
+        candidates = [f"{stem}.swc", f"{stem}_split.swc", f"{stem}_skeleton.swc"]
         try:
-            neuron = read_swc_from_gcs(gcs_fs, swc_path)
+            neuron = None
+            for candidate in candidates:
+                try:
+                    neuron = read_swc_from_gcs(gcs_fs, f"{directory}/{candidate}")
+                    break
+                except FileNotFoundError:
+                    continue
+            if neuron is None:
+                raise FileNotFoundError(f"{directory}/{stem}*.swc")
         except Exception as e:
             missing.append(filename)
             if show_progress:
@@ -700,6 +731,57 @@ def read_obj_from_gcs(gcs_fs, obj_path):
         os.unlink(tmp_path)
 
     return mesh
+
+
+REGION_OUTLINES = f"{BANC_BUCKET_ROOT}/region_outlines"
+
+
+def read_region_names(gcs_fs=None):
+    """
+    List the region outline meshes available in BANC space.
+
+    The outlines of the BANC brain, nerve cord and their neuropils are stored
+    in Neuroglancer precomputed format at ``region_outlines`` in the public
+    bucket. Each has a number and a name, e.g. ``ITO_midbrain_GNG``.
+
+    Returns
+    -------
+    pandas.Series
+        Region names, indexed by region number.
+    """
+    import json
+    if gcs_fs is None:
+        gcs_fs = gcsfs.GCSFileSystem(token="anon")
+    with gcs_fs.open(REGION_OUTLINES.replace("gs://", "") + "/segment_properties/info") as fh:
+        info = json.load(fh)["inline"]
+    return pd.Series(info["properties"][0]["values"], index=[int(i) for i in info["ids"]], name="region")
+
+
+def read_region_mesh(name, region_names=None):
+    """
+    Read one BANC region outline as a ``navis.Volume``.
+
+    Parameters
+    ----------
+    name : str
+        Exact region name (see :func:`read_region_names`), or the end of one:
+        ``"GNG"`` finds ``ITO_midbrain_GNG``. The name must identify one region.
+    region_names : pandas.Series, optional
+        Result of :func:`read_region_names`, to avoid reading it again.
+    """
+    from cloudvolume import CloudVolume
+    if region_names is None:
+        region_names = read_region_names()
+    matches = region_names[region_names == name]
+    if len(matches) == 0:
+        matches = region_names[region_names.str.endswith("_" + name)]
+    if len(matches) != 1:
+        raise ValueError(f"'{name}' matches {len(matches)} regions: {list(matches.values)[:10]}")
+    region_id = int(matches.index[0])
+    fetched = CloudVolume(REGION_OUTLINES, use_https=True, progress=False).mesh.get(region_id)
+    # Depending on the cloud-volume version this is one mesh or a dict of meshes
+    mesh = fetched[region_id] if isinstance(fetched, dict) else fetched
+    return navis.Volume(mesh.vertices, mesh.faces, name=name)
 
 
 def save_figure(fig, filename, format='png', **kwargs):
@@ -956,12 +1038,13 @@ __all__ = [
     'split_neurons_by_compartment', 'plot3d_split',
 
     # 3D meshes
-    'trimesh', 'read_obj_from_gcs',
+    'trimesh', 'read_obj_from_gcs', 'read_region_names', 'read_region_mesh', 'REGION_OUTLINES',
 
     # Helper functions
     'setup_gcs', 'construct_path', 'construct_obj_path',
     'region_filter_spec', 'subset_by_region', 'REGION_SPECS',
     'BANC_BUCKET_ROOT',
+    'read_neuropil_counts',
     'read_feather_gcs', 'read_parquet_gcs',
     'save_figure', 'save_plot',
 ]
