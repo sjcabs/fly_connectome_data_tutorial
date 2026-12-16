@@ -39,6 +39,11 @@ workshoplib = { path = ".", editable = true }
 pytest = ">=8"
 nbclient = ">=0.10"
 
+[feature.render.pypi-dependencies]
+# Only for writing tutorial_completed.ipynb (dev/make_notebooks.py --render)
+nbclient = ">=0.10"
+kaleido = ">=1.0"
+
 [feature.detect.pypi-dependencies]
 # Optional: only for the feature-detection demo (task 7)
 torch = ">=2.4"
@@ -46,6 +51,7 @@ torch = ">=2.4"
 [environments]
 default = { solve-group = "default" }
 test = { features = ["test"], solve-group = "default" }
+render = { features = ["render"], solve-group = "default" }
 detect = { features = ["detect"], solve-group = "detect" }
 
 [tasks]

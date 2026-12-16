@@ -1,8 +1,9 @@
 # Lead notebook (SJCABs 2027)
 
 The two-hour session is worked through one notebook, `tutorial.ipynb`. You
-choose a group of neurons at the top and carry it through every task. The same
-notebook with the answers filled in is `tutorial_solutions.ipynb`.
+choose a group of neurons at the top and carry it through every task. Answers
+are in `tutorial_solutions.ipynb`. [`tutorial_completed.ipynb`](tutorial_completed.ipynb)
+is a full run with every table and plot, readable on GitHub.
 
 | | Task | Minutes |
 |---|---|---|
@@ -57,9 +58,13 @@ On the course virtual machines this is already done for you. Data is kept in
 
 ## What is in this folder
 
-- `tutorial.ipynb`, `tutorial_solutions.ipynb`: generated from
-  `../dev/tutorial.py` by `../dev/make_notebooks.py`. Edit the source, not the
-  notebooks.
+- `tutorial.ipynb`, `tutorial_solutions.ipynb`, `tutorial_completed.ipynb`:
+  generated from `../dev/tutorial.py` by `../dev/make_notebooks.py`. Edit the
+  source, not the notebooks. The completed version needs the `render`
+  environment (`pixi run -e render python ../dev/make_notebooks.py --render`),
+  which adds kaleido for static plots.
+- `images/`: figures from the fly connectomes primer (Bates, Pettit, Jefferis
+  and Wilson), used in tasks 1, 2 and 5.
 - `workshoplib/`: the helper package the notebook imports. One short module
   per task: `select`, `morphology`, `connectivity`, `predictions`,
   `influence`, `other_species`, plus `data` (downloads) and `plotting`.
@@ -67,10 +72,9 @@ On the course virtual machines this is already done for you. Data is kept in
 
 ## Data
 
-The full metadata and connectivity tables are read from the public bucket.
-Everything is read from public sources without a login: the metadata,
-connectivity, skeletons and influence tables from the public bucket, and the
-per-neuron DCV table from Harvard Dataverse.
+Everything is read without a login: metadata, connectivity, skeletons and
+influence tables from the public bucket, and the per-neuron DCV table from
+Harvard Dataverse.
 
 An optional "bundle" of files prepared for the presets (all skeletons, synapse
 extracts, per-neuron predictions) is built by `../dev/build_bundle.py`. It has
