@@ -76,8 +76,8 @@ edgelist_path  <- construct_path(data_path, dataset, "edgelist_simple")
 synapse_path   <- construct_path(data_path, dataset, "synapses")
 
 # `subset_by_region()` (in setup/functions.R) reproduces the old per-region cut-outs.
-# For synapse-based regions like front_leg, we filter the synapse Parquet by
-# neuropil with predicate pushdown so we only download what we need.
+# For synapse-based regions like front_leg, we use a small table of synapse
+# counts per neuron and neuropil instead of the full synapse table.
 
 cat("Dataset:", dataset, "\n")
 cat("Subset:", subset_name, "\n")
@@ -94,42 +94,20 @@ This is available for BANC, maleCNS and MANC.
 
 Let's read the full meta data, then use `subset_by_region()` to reproduce the old
 `front_leg/` cut-out: neurons with ≥100 synapses in T1 leg neuropils on the right side.
-The synapse-based filter uses Parquet predicate pushdown via `query_parquet_gcs()`
-(GCS) or Arrow lazy evaluation (local), so only the matching neuropils are downloaded.
+Rather than read the 20 GB BANC synapse table, the filter uses a small table of synapse
+counts per neuron and neuropil that ships with the tutorial
+(`reference/data/banc_888_neuropil_counts.parquet`).
 
 ```{r load_meta}
 # Full meta data
 meta_full <- read_feather_smart(meta_path, gcs_filesystem = gcs_fs)
 proofread_ids <- meta_full[[dataset_id]]
 
-# BANC synapse columns differ from other datasets
-syn_pre_col  <- if (grepl("^banc", dataset)) "pre_root_id"  else "pre"
-syn_post_col <- if (grepl("^banc", dataset)) "post_root_id" else "post"
-
-# Pull synapses inside front-leg neuropils only (server-side filter on GCS)
-front_leg_pattern <- "^LegNp\\(T1\\)|T1|^ProNM-T1|^LNp_T1"
-if (use_gcs) {
-  front_leg_syns <- query_parquet_gcs(
-    path = synapse_path,
-    gcs_filesystem = gcs_fs,
-    filters = "neuropil LIKE 'T1%' OR neuropil LIKE 'LegNp(T1)%' OR neuropil LIKE 'ProNM-T1%' OR neuropil LIKE 'LNp_T1%'",
-    columns = c(syn_pre_col, syn_post_col, "neuropil", "side")
-  )
-} else {
-  front_leg_syns <- open_dataset_lazy(synapse_path, format = "parquet") %>%
-    filter(str_detect(neuropil, front_leg_pattern)) %>%
-    select(all_of(c(syn_pre_col, syn_post_col)), neuropil, side) %>%
-    collect()
-}
-front_leg_syns <- front_leg_syns %>%
-  rename(pre = all_of(syn_pre_col), post = all_of(syn_post_col)) %>%
-  filter(side == "right")
-
-# Reproduce the bancpipeline cut-out: neurons with ≥100 syns as pre OR post
-subset_ids <- unique(c(
-  front_leg_syns %>% count(pre)  %>% filter(n >= 100) %>% pull(pre),
-  front_leg_syns %>% count(post) %>% filter(n >= 100) %>% pull(post)
-))
+# Neurons with at least 100 input or output synapses in the right T1 leg neuropil,
+# from the small table of synapse counts per neuron and neuropil
+neuropil_counts <- read_neuropil_counts(dataset)
+subset_ids <- subset_by_region(meta_full, dataset, subset_name,
+                               neuropil_counts = neuropil_counts)$ids
 
 # Filter meta for neurons in this subset
 meta <- meta_full %>%
@@ -735,7 +713,7 @@ if (nrow(vpn_meta) > 0) {
   vpn_ids <- vpn_meta[[dataset_fafb_id]][1:min(3, nrow(vpn_meta))]
 
   # Construct path to fafb skeletons in BANC space (for co-visualization)
-  skeletons_path <- construct_path(data_path, "fafb", "skeletons",
+  skeletons_path <- construct_path(data_path, dataset_fafb, "skeletons",
                                              space_suffix = "fafb_space")
 
   # Read fafb neurons
@@ -784,22 +762,12 @@ if (exists("vpn_ids") && length(vpn_ids) > 0) {
   dataset <- "fafb_783"
   synapses_path <- construct_path(data_path, dataset, "synapses")
 
-  if (use_gcs) {
-    # Filter on pre/post id list; pyarrow handles `in` filters via Parquet pushdown
-    vpn_synapses <- query_parquet_gcs(
-      path = synapses_path,
-      gcs_filesystem = gcs_fs,
-      filters = sprintf("pre IN (%s) OR post IN (%s)",
-                        paste(shQuote(vpn_ids), collapse = ","),
-                        paste(shQuote(vpn_ids), collapse = ",")),
-      columns = c("pre", "post", "x", "y", "z", "pre_label", "post_label", "neuropil")
-    )
-  } else {
-    vpn_synapses <- open_dataset_lazy(synapses_path, format = "parquet") %>%
-      filter(pre %in% vpn_ids | post %in% vpn_ids) %>%
-      select(pre, post, x, y, z, pre_label, post_label, neuropil) %>%
-      collect()
-  }
+  # The synapse table (2 GB) is not sorted by neuron, so a server-side filter
+  # would still read all of it. We download it once to a local cache instead.
+  vpn_synapses <- open_dataset_lazy(cache_gcs_file(synapses_path), format = "parquet") %>%
+    filter(pre %in% vpn_ids | post %in% vpn_ids) %>%
+    select(pre, post, x, y, z, pre_label, post_label, neuropil) %>%
+    collect()
   cat("Found", nrow(vpn_synapses), "synapses for V_l2PN neurons\n")
 
 # Create synapse classification
@@ -896,8 +864,14 @@ For example, we can read each of the EPG neurons from the FAFB project and plot 
 ```{r neuron_meshes}
 library(bancr)
 epg.meta <- meta_full %>% filter(grepl("EPG",cell_type))
-banc.meshes <- banc_read_neuron_meshes(epg.meta$banc_888_id)
-plot3d(banc.meshes, col = rainbow(length(banc.meshes)))
+# Reading meshes from the BANC servers may need a CAVE token
+# (see bancr::banc_set_token()); without one we skip this plot.
+banc.meshes <- tryCatch(banc_read_neuron_meshes(epg.meta$banc_888_id),
+                        error = function(e) {
+                          cat("Could not read BANC meshes (is a CAVE token set?):", conditionMessage(e), "\n")
+                          NULL
+                        })
+if (!is.null(banc.meshes)) plot3d(banc.meshes, col = rainbow(length(banc.meshes)))
 ```
 
 ## Session Information
