@@ -118,26 +118,23 @@ if (use_gcs) {
 meta_path <- construct_path(data_path, dataset, "meta")
 meta <- read_feather_gcs(meta_path, use_gcs = use_gcs)
 
-# Load edgelist
+# Path to the edgelist
 edgelist_path <- construct_path(data_path, dataset, "edgelist_simple")
-edgelist_simple <- read_feather_gcs(edgelist_path, use_gcs = use_gcs)
-
-# Show edgelist structure
-cat("\nEdgelist columns:", paste(colnames(edgelist_simple), collapse = ", "), "\n")
-head(edgelist_simple, 3)
 ```
 
 ## Filter Strong Connections
 
-To speed up influence calculations, we filter out weak connections (fewer than 5 synapses):
+To speed up influence calculations, we filter out weak connections (fewer than 5 synapses).
+
+The full maleCNS edgelist has about 143 million rows (3.4 GB). Loaded whole it needs more memory than most laptops have, so `read_edgelist()` downloads it once and keeps only connections with ≥5 synapses as it reads:
 
 ```{r filter_connections}
-# Filter for connections with at least 5 synapses
-edgelist_filtered <- edgelist_simple %>%
-  filter(count >= 5)
-cat("Original connections:", nrow(edgelist_simple), "\n")
-cat("After filtering (≥5 synapses):", nrow(edgelist_filtered), "\n")
-cat("Retained:", round(100 * nrow(edgelist_filtered) / nrow(edgelist_simple), 1), "%\n")
+# Read connections with at least 5 synapses
+edgelist_filtered <- read_edgelist(edgelist_path, min_count = 5)
+
+# Show edgelist structure
+cat("\nEdgelist columns:", paste(colnames(edgelist_filtered), collapse = ", "), "\n")
+head(edgelist_filtered, 3)
 ```
 
 ## Example 1: Sensory Influence on Dopaminergic Neurons
@@ -166,9 +163,9 @@ sensory_sub_classes <- sensory_neurons %>%
 cat("Sensory sub-classes (n=", length(sensory_sub_classes), "):\n")
 cat(paste(head(sensory_sub_classes, 10), collapse = ", "), "\n\n")
 
-# Target: All mushroom body dopaminergic neurons
+# Target: All mushroom body dopaminergic neurons (PAM and PPL1 types)
 mb_dopamine_neurons <- meta %>%
-  filter(cell_class == "mushroom_body_dopaminergic_neuron") %>%
+  filter(grepl("^PAM|^PPL1", cell_type)) %>%
   distinct(!!sym(dataset_id), cell_sub_class, cell_type)
 cat("Found", nrow(mb_dopamine_neurons), "mushroom body dopamine neurons\n")
 
@@ -221,6 +218,11 @@ if ("pre" %in% edgelist_cols && "post" %in% edgelist_cols) {
 # Prepare metadata with root_id column
 meta_for_ic <- meta %>%
   rename(root_id = !!sym(dataset_id))
+
+# The raw edgelist includes every segmented body, including fragments that are
+# not in the metadata. Keep only edges between annotated neurons.
+edgelist_for_ic <- edgelist_for_ic %>%
+  filter(pre %in% meta_for_ic$root_id, post %in% meta_for_ic$root_id)
 cat("  Edgelist:", nrow(edgelist_for_ic), "connections\n")
 cat("  Metadata:", nrow(meta_for_ic), "neurons\n\n")
 
@@ -481,23 +483,25 @@ dataset1 <- "banc_888"
 dataset_id1 <- "banc_888_id"
 meta_path1 <- construct_path(data_path, dataset1, "meta")
 meta1 <- read_feather_gcs(meta_path1, use_gcs = use_gcs) %>%
+  select(-any_of("root_id")) %>%  # BANC meta has its own root_id column
   rename(root_id = !!sym(dataset_id1))
 edgelist_path1 <- construct_path(data_path, dataset1, "edgelist_simple")
-edgelist_simple1 <- read_feather_gcs(edgelist_path1, use_gcs = use_gcs) %>%
-  filter(norm >= 0.0001)
+edgelist_simple1 <- read_edgelist(edgelist_path1, min_count = 5, min_norm = 0.0001) %>%
+  filter(pre %in% meta1$root_id, post %in% meta1$root_id)
 
 # Data set 2: maleCNS (male)
 dataset2 <- "malecns_09"
 dataset_id2 <- "malecns_09_id"
 meta_path2 <- construct_path(data_path, dataset2, "meta")
 meta2 <- read_feather_gcs(meta_path2, use_gcs = use_gcs) %>%
+  select(-any_of("root_id")) %>%
   rename(root_id = !!sym(dataset_id2))
 edgelist_path2 <- construct_path(data_path, dataset2, "edgelist_simple")
-edgelist_simple2 <- read_feather_gcs(edgelist_path2, use_gcs = use_gcs) %>%
-  filter(norm >= 0.0001)
+edgelist_simple2 <- read_edgelist(edgelist_path2, min_count = 5, min_norm = 0.0001) %>%
+  filter(pre %in% meta2$root_id, post %in% meta2$root_id)
 ```
 
-We can then prime our edgelists for influence score calculation, pruning out weak connections, this time taking `norm>=0.0001`. We think `norm` will be a bit more similar between datasets, `count` may vary more.
+We prime our edgelists for influence score calculation as we read them, pruning out weak connections, this time also requiring `norm>=0.0001`. We think `norm` will be a bit more similar between datasets, `count` may vary more. (We still drop connections with fewer than 5 synapses, so that the maleCNS edgelist fits in memory, and keep only connections between neurons in the metadata.)
 
 ```{r setup_influence_calculators}
 # Initialize influence calculators
@@ -511,7 +515,7 @@ ic_dataset2 <- influence_calculator_py(
 )
 ```
 
-Now let's calculate influence scores from all cell types starting with `^ORN|^THRN|^HRN`, and all cell types which match for `gustatory` in `cell_function`.
+Now let's calculate influence scores from all cell types starting with `^ORN|^THRN|^HRN`, and all cell types whose `cell_class` ends in `gustatory_neuron`.
 
 ```{r calculate_pc1_influence}
 # Dataset 1 (BANC): Find pC1 neurons and sensory neurons
@@ -523,7 +527,7 @@ sens_meta1 <- meta1 %>%
     grepl("sensory",super_class),
     !grepl("^IN|^MN",cell_type),
     grepl("^ORN|^THRN|^HRN|^TRN", cell_type) |
-    grepl("gustatory", cell_function, ignore.case = TRUE)
+    grepl("gustatory_neuron$", cell_class)
   ) %>%
   distinct(cell_type, .keep_all = TRUE)
 
@@ -536,7 +540,7 @@ sens_meta2 <- meta2 %>%
     grepl("sensory",super_class),
     !grepl("^IN|^MN",cell_type),
     grepl("^ORN|^THRN|^HRN|^TRN", cell_type) |
-    grepl("gustatory", cell_function, ignore.case = TRUE)
+    grepl("gustatory_neuron$", cell_class)
   ) %>%
   distinct(cell_type, .keep_all = TRUE)
 
@@ -757,37 +761,18 @@ First, let's look at our abdominal subset, and read the edgelist we have there t
 ```{r define_abdominal_sources}
 # Build the abdominal_neuromere subset in code (no per-region cut-out folder in
 # the new bucket). subset_by_region() reproduces the bancpipeline filter:
-# neuropil matches `^ANm|^ABDNM` and ≥100 synapses per neuron.
+# ≥100 synapses per neuron in neuropils matching `^ANm|^ABDNM|^ADNM`.
 dataset <- "banc_888"
 dataset_id <- "banc_888_id"
 subset_name <- "abdominal_neuromere"
 
-# Read full meta and synapses (predicate-pushdown by neuropil keeps the download small)
-meta_path    <- construct_path(data_path, dataset, "meta")
-synapse_path <- construct_path(data_path, dataset, "synapses")
+# Counting synapses per neuron and neuropil from the 20 GB synapse table is
+# slow and needs a lot of memory, so we use the small pre-computed table of
+# synapse counts per neuron, neuropil and side that ships in reference/data.
+meta_path <- construct_path(data_path, dataset, "meta")
 meta <- read_feather_gcs(meta_path, use_gcs = use_gcs)
-
-if (!exists("gcs_fs")) gcs_fs <- if (use_gcs) setup_gcs_filesystem() else NULL
-syn_pre_col  <- "pre_root_id"
-syn_post_col <- "post_root_id"
-if (use_gcs) {
-  abd_syns <- query_parquet_gcs(
-    path = synapse_path,
-    gcs_filesystem = gcs_fs,
-    filters = NULL,
-    columns = c(syn_pre_col, syn_post_col, "neuropil")
-  ) %>%
-    rename(pre = all_of(syn_pre_col), post = all_of(syn_post_col)) %>%
-    filter(grepl("^ANm|^ABDNM", neuropil))
-} else {
-  abd_syns <- open_dataset_lazy(synapse_path, format = "parquet") %>%
-    select(all_of(c(syn_pre_col, syn_post_col)), neuropil) %>%
-    rename(pre = all_of(syn_pre_col), post = all_of(syn_post_col)) %>%
-    filter(str_detect(neuropil, "^ANm|^ABDNM")) %>%
-    collect()
-}
-
-abd_sub <- subset_by_region(meta, dataset, subset_name, synapses = abd_syns)
+neuropil_counts <- read_neuropil_counts(dataset)
+abd_sub <- subset_by_region(meta, dataset, subset_name, neuropil_counts = neuropil_counts)
 abdominal_ids <- abd_sub$ids
 abdominal_neurons <- abd_sub$meta
 
@@ -810,7 +795,20 @@ effector_ids <- effector_neurons %>%
   pull(!!sym(dataset_id))
 ```
 
-However, we will actually want to use the full edgelist for calculating influence.
+However, we will actually want to use the full BANC edgelist for calculating influence. Let's build an influence calculator for it, as we did for maleCNS:
+
+```{r setup_influence_banc}
+edgelist_path_banc <- construct_path(data_path, dataset, "edgelist_simple")
+meta_for_ic_banc <- meta %>%
+  select(-any_of("root_id")) %>%  # BANC meta has its own root_id column
+  rename(root_id = !!sym(dataset_id))
+edgelist_banc <- read_edgelist(edgelist_path_banc, min_count = 5) %>%
+  filter(pre %in% meta_for_ic_banc$root_id, post %in% meta_for_ic_banc$root_id)
+ic_dataset_banc <- influence_calculator_py(
+  edgelist_simple = edgelist_banc,
+  meta = meta_for_ic_banc
+)
+```
 
 Let's now calculate influence from each source neuron, to every effector neuron.
 
@@ -834,7 +832,7 @@ for (i in seq_along(abdominal_source_cts)) {
 
   # Calculate influence from this individual abdominal neuron
   suppressMessages({
-    influence_scores <- calculate_influence_py(ic_dataset, source_ids) %>%
+    influence_scores <- calculate_influence_py(ic_dataset_banc, source_ids) %>%
       filter(id %in% effector_ids) %>%
       mutate(source = source_ct) %>%
       left_join(
@@ -924,7 +922,10 @@ p_abdominal_heatmap
 Perfect, now let' enrich this with influence from sensory sub classes. Here's how to calculate that, very similar to in Example 1.
 
 ```{r sensory_abdominal_influence}
-# Get sensory neurons by sub-class (from Example 1)
+# Get BANC sensory neurons by sub-class (as in Example 1, but for BANC)
+sensory_neurons <- meta %>%
+  filter(flow == "afferent") %>%
+  distinct(!!sym(dataset_id), cell_sub_class, cell_type)
 sensory_sub_classes <- sensory_neurons %>%
   pull(cell_sub_class) %>%
   unique() %>%
@@ -941,7 +942,7 @@ for (sensory_sub_class in sensory_sub_classes) {
   if (length(sensory_ids) == 0) next
 
   # Calculate influence
-  influence_scores <- calculate_influence_py(ic_dataset, sensory_ids) %>%
+  influence_scores <- calculate_influence_py(ic_dataset_banc, sensory_ids) %>%
     filter(id %in% abdominal_source_ids) %>%
     left_join(
       abdominal_source_neurons %>%
