@@ -15,7 +15,7 @@ is a full run with every table and plot, readable on GitHub.
 | 4 | Predictions: transmitters and dense core vesicles | 13 |
 | 5 | Influence | 20 |
 | 6 | Another animal: *C. elegans* | 10 |
-| 7 | Detecting features in EM images (demo, to come) and wrap-up | 10 |
+| 7 | Train a DCV detector on hand-painted EM, and wrap-up | 10 |
 
 The selection is made in two lines:
 
@@ -89,5 +89,7 @@ the synapse check in task 2 is skipped.
   for every preset in every dataset, and for a hand-written filter (about ten
   minutes; faster with the bundle).
 
-The optional `detect` environment (`pixi install -e detect`) adds PyTorch for
-the feature-detection demo.
+Task 7 needs the optional `detect` environment (`pixi install -e detect`),
+which adds PyTorch and zarr. Without it the task's cells are skipped. Its
+ground truth (76 MB of hand-painted FAFB cutouts) comes from the DCV deposit on
+Harvard Dataverse.
