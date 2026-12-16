@@ -88,7 +88,7 @@ s.addText("working with connectome data", { placeholder: "title" });
 s.addText("SJCABs 2027 · Alexander Bates and Sven Dorkenwald", { placeholder: "body" });
 s.addNotes("Two hours, one notebook: lead/tutorial.ipynb. Every student picks a group of neurons and carries it through six tasks.");
 
-s = content("Introduction", "today", "one group of neurons, six questions");
+s = content("Introduction", "today", "one group of neurons, seven questions");
 const tasks = [
   ["1", "choose your neurons", "what is in the dataset, and where are my cells?"],
   ["2", "morphology", "what do they look like; where are inputs and outputs?"],
@@ -96,10 +96,11 @@ const tasks = [
   ["4", "predictions", "what do transmitter and vesicle calls say, and when are they wrong?"],
   ["5", "influence", "what do they reach beyond their partners?"],
   ["6", "another animal", "does the same code work on a worm?"],
+  ["7", "find features yourself", "can you train a detector from painted examples?"],
 ];
 tasks.forEach(([n, t, q], i) => {
   const col = i % 2, row = Math.floor(i / 2);
-  const x = M + col * 6.1, y = 1.9 + row * 1.6;
+  const x = M + col * 6.1, y = 1.8 + row * 1.25;
   s.addShape(pres.shapes.OVAL, { x, y: y + 0.1, w: 0.7, h: 0.7, fill: { color: C.accent1 }, line: { color: C.accent1 }, objectName: `task${n}-dot` });
   s.addText(n, { x, y: y + 0.1, w: 0.7, h: 0.7, fontSize: 24, bold: true, color: C.background1, align: "center", valign: "middle", margin: 0, isTextBox: true, objectName: `task${n}-num` });
   s.addText([{ text: t, options: { fontSize: 20, bold: true, color: C.text1, breakLine: true } }, { text: q, options: { fontSize: 15, color: "555555" } }],
@@ -199,6 +200,17 @@ points(s, [
   "Sensory → interneuron → motor → muscle, as in the fly",
   "The skills cover the larval fly, Platynereis and MICrONS",
 ], { x: M, y: 3.9, w: 5.2, h: 2.8 });
+
+s = content("Tasks", "task 7 · find features yourself", "every prediction started as painted examples");
+fitImage(s, "dcv_detect.png", { x: 7.4, y: 1.7, w: 5.3, h: 5.1 }, "DCV detection on a held-out cell");
+points(s, [
+  "8 FAFB cells with every dense core vesicle painted by hand in WEBKNOSSOS",
+  "Train a small U-Net on 5 cells for about a minute; test on a cell it has not seen",
+  "Score objects: found, missed, invented; precision, recall, F1",
+  "Ground truth is a human prediction too",
+], { x: M, y: 1.9, w: 6.4, h: 3.6 });
+stat(s, "F1 ≈ 0.6", "best threshold, after one minute of training on a CPU", { x: M, y: 5.3, w: 6.4, h: 1.5 });
+s.addText("yellow: painted · blue: predicted", { x: 7.4, y: 6.85, w: 5.3, h: 0.3, fontSize: 12, color: "555555", margin: 0, isTextBox: true, objectName: "detect key" });
 
 pres.addSection({ title: "Next" });
 s = pres.addSlide({ masterName: "SECTION", sectionTitle: "Next" });

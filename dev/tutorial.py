@@ -523,7 +523,7 @@ if detect is not None:
 # We train a small U-Net, a network that takes an image and returns a
 # "DCV or not" score for every pixel, on five cutouts, and keep the last one,
 # `fafbdcvsyn008`, aside for testing. 300 training steps take about a minute
-# on a laptop CPU and a few seconds on a GPU.
+# on a CPU and seconds on a GPU.
 
 # %%
 if detect is not None:
