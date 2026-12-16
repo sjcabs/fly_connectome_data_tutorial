@@ -211,8 +211,9 @@ googlecloudstorager-auth-key.json
 *.Trashes
 *ehthumbs.db
 *Thumbs.db
-# Claude Code files
-.claude/
+# Claude Code files (the skills link is shared)
+.claude/*
+!.claude/skills
 CLAUDE.md
 # R data
 *.RDataTmp
