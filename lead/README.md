@@ -7,7 +7,7 @@ is a full run with every table and plot, readable on GitHub.
 
 | | Task | Minutes |
 |---|---|---|
-| | Slides: what a connectome is and how it is made | 12 |
+| | Slides ([`../slides/`](../slides/)): what a connectome is and how it is made | 12 |
 | 1 | Choose your neurons | 18 |
 | 2 | Morphology, axons and dendrites | 14 |
 | 3 | Direct connectivity: normalising, heatmap, network | 18 |
