@@ -1248,3 +1248,30 @@ cosine_similarity_sparse <- function(X) {
   
   return(sim_matrix)
 }
+
+#' Download a File from the Public Bucket Once and Return the Local Copy
+#'
+#' Large tables that cannot be filtered on the server (for example the FAFB
+#' synapse table, 2 GB, or the maleCNS edgelist, 3.4 GB) are downloaded once
+#' into a cache folder outside the tutorial, then read locally with Arrow.
+#' Local paths are returned unchanged.
+#'
+#' @param path A gs:// path in the public bucket, or a local path.
+#' @param cache_dir Where to keep downloads (default: the R user cache folder).
+#'
+#' @return The local path to the file.
+#'
+#' @export
+cache_gcs_file <- function(path, cache_dir = tools::R_user_dir("sjcabs", "cache")) {
+  if (!grepl("^gs://", path)) return(path)
+  local <- file.path(cache_dir, sub("^gs://", "", path))
+  if (!file.exists(local)) {
+    dir.create(dirname(local), recursive = TRUE, showWarnings = FALSE)
+    url <- sub("^gs://", "https://storage.googleapis.com/", path)
+    cat("Downloading", basename(path), "to", dirname(local), "(once)...\n")
+    tmp <- paste0(local, ".part")
+    curl::curl_download(url, tmp, quiet = TRUE)
+    file.rename(tmp, local)
+  }
+  local
+}
