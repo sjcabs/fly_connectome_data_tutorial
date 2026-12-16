@@ -350,42 +350,55 @@ Let's extract MB calyx synapses using [regex](https://stringr.tidyverse.org/arti
 
 For more details on mushroom body organization and function, see [Li et al. 2020](https://pubmed.ncbi.nlm.nih.gov/33315010/) and [Aso et al. 2014](https://pubmed.ncbi.nlm.nih.gov/25535793/).
 
-The BANC synapse Parquet (`banc_888_synapses_v2_enriched.parquet`) uses the
-column names `pre_root_id` / `post_root_id` and stores `neuropil`, `region`,
-and `side`. We pull only the rows whose `neuropil` starts with `MB_CA` (mushroom
-body calyx).
+The BANC synapse Parquet (`banc_888_synapses_v2_enriched.parquet`) is about
+20 GB and is not sorted by `neuropil`, so a filter on `neuropil` still has to
+read the whole file. For BANC we therefore use a small table that ships with the
+tutorial, `reference/data/banc_888_neuropil_counts.parquet`, which gives each
+neuron's number of output and input synapses in each neuropil and side. For other
+datasets we pull the rows whose `neuropil` starts with `MB_CA` (mushroom body
+calyx) from the synapse Parquet.
 
 ```{r mb_synapses}
-# Path to the full BANC synapse Parquet (no per-region cut-out file in the new bucket)
-synapse_path <- construct_path(data_path, dataset, "synapses")
-
-# BANC synapse columns: pre_root_id / post_root_id (other datasets use pre / post)
-syn_pre_col  <- if (grepl("^banc", dataset)) "pre_root_id"  else "pre"
-syn_post_col <- if (grepl("^banc", dataset)) "post_root_id" else "post"
-
-if (use_gcs) {
-  # GCS path: server-side filter via DuckDB / pyarrow predicate pushdown
-  mb_synapses <- query_parquet_gcs(
-    path = synapse_path,
-    gcs_filesystem = gcs_fs,
-    filters = "neuropil LIKE 'MB_CA%' AND side = 'right'",
-    columns = c("id", syn_pre_col, syn_post_col, "neuropil", "side")
-  )
-} else {
-  # Local path: Arrow lazy filtering
-  mb_synapses <- open_dataset_lazy(synapse_path, format = "parquet") %>%
+use_counts <- grepl("^banc", dataset)
+if (use_counts) {
+  # Synapse counts per neuron in the right MB calyx, from the small counts table
+  mb_counts <- read_neuropil_counts(dataset) %>%
     filter(str_detect(neuropil, "^MB_CA"), side == "right") %>%
-    select(id, all_of(c(syn_pre_col, syn_post_col)), neuropil, side) %>%
-    collect()
+    group_by(id = .data[[dataset_id]]) %>%
+    summarise(n_outputs = sum(output_synapses), n_inputs = sum(input_synapses))
+  cat("Neurons with synapses in the right MB calyx:", nrow(mb_counts), "\n")
+} else {
+  # Path to the full synapse Parquet (no per-region cut-out file in the new bucket)
+  synapse_path <- construct_path(data_path, dataset, "synapses")
+
+  # BANC synapse columns: pre_root_id / post_root_id (other datasets use pre / post)
+  syn_pre_col  <- if (grepl("^banc", dataset)) "pre_root_id"  else "pre"
+  syn_post_col <- if (grepl("^banc", dataset)) "post_root_id" else "post"
+
+  if (use_gcs) {
+    # GCS path: server-side filter via DuckDB / pyarrow predicate pushdown
+    mb_synapses <- query_parquet_gcs(
+      path = synapse_path,
+      gcs_filesystem = gcs_fs,
+      filters = "neuropil LIKE 'MB_CA%' AND side = 'right'",
+      columns = c("id", syn_pre_col, syn_post_col, "neuropil", "side")
+    )
+  } else {
+    # Local path: Arrow lazy filtering
+    mb_synapses <- open_dataset_lazy(synapse_path, format = "parquet") %>%
+      filter(str_detect(neuropil, "^MB_CA"), side == "right") %>%
+      select(id, all_of(c(syn_pre_col, syn_post_col)), neuropil, side) %>%
+      collect()
+  }
+
+  # Normalise column names so downstream code can use `pre` / `post`
+  mb_synapses <- mb_synapses %>%
+    rename(pre = all_of(syn_pre_col), post = all_of(syn_post_col)) %>%
+    filter(pre %in% proofread_ids | post %in% proofread_ids)
+
+  cat("Unique presynaptic neurons/fragments:", n_distinct(mb_synapses$pre), "\n")
+  cat("Unique postsynaptic neurons/fragments:", n_distinct(mb_synapses$post), "\n")
 }
-
-# Normalise column names so downstream code can use `pre` / `post`
-mb_synapses <- mb_synapses %>%
-  rename(pre = all_of(syn_pre_col), post = all_of(syn_post_col)) %>%
-  filter(pre %in% proofread_ids | post %in% proofread_ids)
-
-cat("Unique presynaptic neurons/fragments:", n_distinct(mb_synapses$pre), "\n")
-cat("Unique postsynaptic neurons/fragments:", n_distinct(mb_synapses$post), "\n")
 ```
 
 ### Identify Mushroom Body Calyx Neurons
@@ -394,26 +407,34 @@ Define MB calyx neurons as those with ≥100 synapses (inputs or outputs) within
 
 As noted before, neuropils are just guides: the real way to define Calyx neurons, is as neurons that input the dendrites of Kenyon cells. So we will add that filter as well.
 
+(The counts table for BANC does not record partners, so for BANC this second filter is skipped.)
+
 ```{r mb_neurons}
 # Get kenyon cell ids
 kc_ids <- meta %>%
   filter(cell_class == "kenyon_cell") %>%
   pull(.data[[paste0(dataset, "_id")]])
 
-# Count outputs per neuron
-mb_outputs <- mb_synapses %>%
-  filter(pre %in% proofread_ids & (pre %in% kc_ids | post %in% kc_ids)) %>%
-  count(pre, name = "n_outputs") %>%
-  filter(n_outputs >= 100)
+if (use_counts) {
+  mb_neurons <- mb_counts %>%
+    filter(n_outputs >= 100 | n_inputs >= 100) %>%
+    pull(id)
+} else {
+  # Count outputs per neuron
+  mb_outputs <- mb_synapses %>%
+    filter(pre %in% proofread_ids & (pre %in% kc_ids | post %in% kc_ids)) %>%
+    count(pre, name = "n_outputs") %>%
+    filter(n_outputs >= 100)
 
-# Count inputs per neuron
-mb_inputs <- mb_synapses %>%
-  filter(post %in% proofread_ids & (pre %in% kc_ids | post %in% kc_ids)) %>%
-  count(post, name = "n_inputs") %>%
-  filter(n_inputs >= 100)
+  # Count inputs per neuron
+  mb_inputs <- mb_synapses %>%
+    filter(post %in% proofread_ids & (pre %in% kc_ids | post %in% kc_ids)) %>%
+    count(post, name = "n_inputs") %>%
+    filter(n_inputs >= 100)
 
-# Combine to get all MB neurons
-mb_neurons <- unique(c(mb_outputs$pre, mb_inputs$post))
+  # Combine to get all MB neurons
+  mb_neurons <- unique(c(mb_outputs$pre, mb_inputs$post))
+}
 cat("Neurons with ≥100 synapses in MB:", length(mb_neurons), "\n")
 
 # Check how many are Kenyon cells
