@@ -47,11 +47,12 @@ kaleido = ">=1.0"
 [feature.detect.pypi-dependencies]
 # Optional: only for the feature-detection demo (task 7)
 torch = ">=2.4"
+zarr = ">=2.18"
 
 [environments]
 default = { solve-group = "default" }
 test = { features = ["test"], solve-group = "default" }
-render = { features = ["render"], solve-group = "default" }
+render = { features = ["render", "detect"], solve-group = "detect" }
 detect = { features = ["detect"], solve-group = "detect" }
 
 [tasks]

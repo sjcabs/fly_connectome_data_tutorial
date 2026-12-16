@@ -92,3 +92,17 @@ def test_group_matrix_counts_input_of_neurons_without_selected_partners():
     )
     matrix = connectivity.group_matrix(edges, meta)
     assert matrix.loc["X", "Y"] == 10 / 200
+
+
+def test_detection_score_counts_found_missed_and_invented():
+    from workshoplib import detect
+
+    painted = np.zeros((1, 40, 40), dtype=bool)
+    painted[0, 5:9, 5:9] = True      # found
+    painted[0, 20:24, 20:24] = True  # missed
+    predicted = np.zeros_like(painted)
+    predicted[0, 5:9, 6:10] = True   # one pixel off: still a match
+    predicted[0, 30:34, 5:9] = True  # invented
+    score = detect.score(predicted, painted)
+    assert (score["found"], score["missed"], score["invented"]) == (1, 1, 1)
+    assert score["F1"] == 0.5

@@ -13,7 +13,7 @@
 #
 # A connectome is a synapse-level wiring diagram of a nervous system,
 # reconstructed from electron microscope (EM) images. Over two hours you pick
-# a group of neurons and follow it through six common questions:
+# a group of neurons and follow it through seven common questions:
 #
 # | | Task | Question |
 # |---|---|---|
@@ -23,6 +23,7 @@
 # | 4 | Predictions | What can machine learning tell us about them, and when is it wrong? |
 # | 5 | Influence | What do they affect beyond their direct partners? |
 # | 6 | Another animal | Does the same code work on a worm? |
+# | 7 | Find features yourself | Can you train a detector from painted examples? |
 #
 # **How to use this notebook.** Run cells in order (Shift+Enter). Replace the
 # `...` in each **Your turn** cell. Answers are in `tutorial_solutions.ipynb`.
@@ -485,6 +486,87 @@ plotting.plot_matrix(worm_matrix, title="C. elegans: share of each group's input
 #
 # > **Going further.** Skill: `connectome-other-species` (larval fly,
 # > *Platynereis*, mouse visual cortex from MICrONS, and where to get each).
+
+# %% [markdown]
+# ## Task 7 · Find features in the images yourself
+#
+# Every prediction in task 4 came from a network trained on examples that
+# people painted by hand. Here you do the same, at small scale: detect dense
+# core vesicles (DCVs) in FAFB images.
+#
+# The examples are 8 EM cutouts of whole cells from the DCV deposit on
+# Harvard Dataverse. In each, every DCV was painted in WEBKNOSSOS, a browser
+# tool for annotating EM. Pixels are 8 nm across; sections are 40 nm thick.
+#
+# This task needs the `detect` environment (`pixi install -e detect`, which
+# adds PyTorch). Without it the cells below are skipped.
+
+# %%
+import importlib.util
+
+if importlib.util.find_spec("torch") and importlib.util.find_spec("zarr"):
+    from workshoplib import detect
+else:
+    detect = None
+    print("PyTorch is not installed: run `pixi install -e detect`, then restart the kernel.")
+
+if detect is not None:
+    cutouts = detect.load_ground_truth("fafb_783")
+    example = cutouts["fafbdcvsyn008"]
+    print({name: cutout["em"].shape for name, cutout in cutouts.items()})
+    display(detect.show(example["em"][50], example["dcv"][50], title="Painted DCVs, one section"))
+
+# %% [markdown]
+# DCVs are the large dark vesicles, about 80 nm across, among the smaller
+# clear synaptic vesicles. They fill about 1% of the image.
+#
+# We train a small U-Net, a network that takes an image and returns a
+# "DCV or not" score for every pixel, on five cutouts, and keep the last one,
+# `fafbdcvsyn008`, aside for testing. 300 training steps take about a minute
+# on a laptop CPU and a few seconds on a GPU.
+
+# %%
+if detect is not None:
+    train_em, train_dcv = detect.sections(
+        cutouts, ["fafbdcvsyn001", "fafbdcvsyn002", "fafbdcvsyn003", "fafbdcvsyn004", "fafbdcvsyn005"]
+    )
+    model = detect.unet()
+    losses = detect.train(model, train_em, train_dcv, steps=300)
+    losses.rolling(20).mean().plot(xlabel="training step", ylabel="loss (smoothed)", figsize=(6, 3))
+
+# %%
+if detect is not None:
+    test_em, test_dcv = example["em"][::5], example["dcv"][::5]   # every fifth section
+    probability = detect.predict(model, test_em)
+    test_dcv = test_dcv[:, : probability.shape[1], : probability.shape[2]]
+    display(detect.show(test_em[10], test_dcv[10], probability[10] > 0.5,
+                        names=("painted", "predicted"), title="Held-out cell"))
+    display(detect.score(probability > 0.5, test_dcv))
+
+# %% [markdown]
+# `score` matches predicted DCVs to painted ones. **Precision** is the share
+# of predictions that match a painted DCV; **recall** is the share of painted
+# DCVs that were found; F1 combines the two.
+#
+# **Your turn.** The network outputs a probability; we called everything
+# above 0.5 a DCV. Score thresholds from 0.5 to 0.98. Which gives the best F1,
+# and what do you trade as the threshold rises?
+
+# %%
+# SOLUTION
+if detect is not None:
+    display(pd.DataFrame({t: detect.score(probability > t, test_dcv) for t in [0.5, 0.8, 0.9, 0.95, 0.98]}).T)
+# END SOLUTION
+
+# %% [markdown]
+# **Discuss.** Look at the blue outlines with no yellow partner. Are they all
+# mistakes? Painted objects under 50 nm across were dropped from this ground
+# truth, and anyone painting thousands of vesicles misses some. Ground truth
+# is a human prediction, with its own error rate.
+#
+# > **Going further.** The published detector was trained the same way, on
+# > about 50 painted cutouts per dataset, and run over both brains; its output
+# > is the `dcv_density` column from task 4. Skill: `dcv-data`.
 
 # %% [markdown]
 # ## What next

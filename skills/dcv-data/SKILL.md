@@ -26,6 +26,24 @@ pred[["cell_type", "dcv_density", "dcv_rich", "soma_np_share", "known_peptides"]
 
 `load_predictions` downloads the per-neuron table once.
 
+## Ground truth and training a detector
+
+The deposit also holds the hand-painted cutouts the detector learned from (`dcv_data/ground_truth/`): Zarr volumes with EM at `volumes/em` and paint at `volumes/dcv_annot`, indexed (z, y, x). FAFB whole cells (8 cutouts, 76 MB, Dataverse file 14482830) are 8 x 8 x 40 nm; BANC whole cells (4 cutouts, 58 MB, file 14482831). The soma sets are larger (0.4 and 1.4 GB). Painted objects under about 50 nm were dropped.
+
+`workshoplib.detect` (lead environment `detect`) loads them, trains a small 2D U-Net and scores it by object F1 (centres matched within 4 pixels):
+
+```python
+from workshoplib import detect
+cutouts = detect.load_ground_truth("fafb_783")
+em, dcv = detect.sections(cutouts, ["fafbdcvsyn001", "fafbdcvsyn002", "fafbdcvsyn003"])
+model = detect.unet(); detect.train(model, em, dcv, steps=300)
+test = cutouts["fafbdcvsyn008"]
+p = detect.predict(model, test["em"])
+detect.score(p > 0.9, test["dcv"][:, :p.shape[1], :p.shape[2]])
+```
+
+Hold out whole cutouts for testing, never sections of a training cutout: neighbouring sections are near copies.
+
 ## Rules
 
 1. **Read ids as text.** They are 64-bit; a float conversion breaks joins silently.
