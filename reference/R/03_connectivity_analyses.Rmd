@@ -167,11 +167,10 @@ We will choose our dataset and optionally a pre-prepared subset. By defauly, let
 
 ```{r setup_paths}
 # Pre-computed cut-out folders no longer ship with the bucket. We always read
-# the dataset-level meta + edgelist + synapses, and (if a subset is requested)
+# the dataset-level meta + edgelist, and (if a subset is requested)
 # build the subset in code via subset_by_region().
 meta_path     <- construct_path(data_path, dataset, "meta")
 edgelist_path <- construct_path(data_path, dataset, "edgelist_simple")
-synapse_path  <- construct_path(data_path, dataset, "synapses")
 ```
 
 Now read in the dataset-level edgelist and meta, then optionally subset:
@@ -186,38 +185,16 @@ meta_full <- read_feather_smart(meta_path, gcs_filesystem = gcs_fs)
 if (!is.null(subset_name)) {
   cat("Building subset in code:", subset_name, "\n")
 
-  # For synapse-based subsets we need synapses in the relevant neuropils.
-  # Use Parquet predicate pushdown for speed.
+  # Some regions are defined by where a neuron makes its synapses (at least
+  # 100 input or output synapses in the region's neuropils). The full synapse
+  # table is 20 GB, so we use a small table of synapse counts per neuron and
+  # neuropil that ships with the tutorial (see reference/data/README.md).
   spec <- region_filter_spec(subset_name)
-  syns_for_subset <- NULL
-  if (spec$mode == "synapse") {
-    syn_pre_col  <- if (grepl("^banc", dataset)) "pre_root_id"  else "pre"
-    syn_post_col <- if (grepl("^banc", dataset)) "post_root_id" else "post"
-    if (use_gcs) {
-      # SQL doesn't support regex; pull all neuropils starting with the alternation prefixes
-      pattern <- spec$pattern
-      syns_for_subset <- query_parquet_gcs(
-        path = synapse_path,
-        gcs_filesystem = gcs_fs,
-        # Pull all rows once and filter in R; efficient because the synapse table
-        # is much smaller after we keep only the required columns.
-        filters = NULL,
-        columns = c(syn_pre_col, syn_post_col, "neuropil", "side")
-      ) %>%
-        rename(pre = all_of(syn_pre_col), post = all_of(syn_post_col)) %>%
-        filter(grepl(pattern, neuropil))
-    } else {
-      syns_for_subset <- open_dataset_lazy(synapse_path, format = "parquet") %>%
-        select(all_of(c(syn_pre_col, syn_post_col)), neuropil, side) %>%
-        rename(pre = all_of(syn_pre_col), post = all_of(syn_post_col)) %>%
-        filter(str_detect(neuropil, spec$pattern)) %>%
-        collect()
-    }
-  }
+  neuropil_counts <- if (spec$mode == "synapse") read_neuropil_counts(dataset) else NULL
 
   sub <- subset_by_region(meta_full, dataset, subset_name,
                           edgelist = edgelist_full,
-                          synapses = syns_for_subset)
+                          neuropil_counts = neuropil_counts)
   edgelist <- edgelist_full %>% filter(pre %in% sub$ids & post %in% sub$ids)
   cat("Subset:", length(sub$ids), "neurons,",
       nrow(edgelist), "connections\n")
@@ -558,65 +535,38 @@ If we are interested in defining local neurons of the SEZ, we can use `dplyr` to
 as neurons with 95% of their input AND output synapses inside a SEZ neuropil.
 
 ```{r sez_local}
-# Read synapses feather file for SEZ subset
-dataset_base <- sub("_[0-9]+$", "", dataset)
-synapses_path <- file.path(data_path, dataset_base, subset_name,
-                           paste0(dataset, "_", subset_name, "_synapses.feather"))
-cat("Reading synapses from:", synapses_path, "\n")
-synapses <- read_feather_smart(synapses_path, gcs_filesystem = gcs_fs)
-
-cat("Total synapses:", nrow(synapses), "\n")
+# Synapse counts per neuron and neuropil (a small table that ships with the
+# tutorial; it stands in for the 20 GB synapse table)
+neuropil_counts <- read_neuropil_counts(dataset)
+cat("Neuropil count table:", nrow(neuropil_counts), "rows\n")
 
 # Define SEZ neuropils (matching the meshes we visualised earlier)
-sez_neuropils <- c("GNG", "FLA_L", "FLA_R", "SAD", "PRW", "AMMC_L", "AMMC_R", "AMMC", "FLA")
+sez_neuropils <- c("GNG", "FLA", "SAD", "PRW", "AMMC")
 cat("SEZ neuropils:", paste(sez_neuropils, collapse = ", "), "\n")
 
-# Mark synapses as in SEZ or not
-synapses <- synapses %>%
+# Keep the neurons of our SEZ subset
+sez_neuron_complete_ids <- meta[[dataset_id]]
+counts_sez <- neuropil_counts %>%
+  filter(.data[[dataset_id]] %in% sez_neuron_complete_ids) %>%
   mutate(in_sez = neuropil %in% sez_neuropils)
+cat("Neurons in SEZ subset with synapse counts:", n_distinct(counts_sez[[dataset_id]]), "\n")
 
-# Work out % of synapses for each neuron in the SEZ
-# Only look at IDs in the SEZ meta file
-sez_neuron_ids <- unique(c(edgelist$pre, edgelist$post))
-sez_neuron_complete_ids <- meta[[dataset_id1]]
-cat("Neurons in SEZ:", length(sez_neuron_ids), "\n")
-
-# Filter synapses to only those involving SEZ neurons
-synapses_sez <- synapses %>%
-  filter(pre %in% sez_neuron_ids | post %in% sez_neuron_ids)
-
-cat("Synapses involving SEZ neurons:", nrow(synapses_sez), "\n")
-
-# Calculate presynaptic (output) synapse percentages
-pre_summary <- synapses_sez %>%
-  filter(pre %in% sez_neuron_complete_ids) %>%
-  group_by(pre) %>%
+# For each neuron: how many of its output (pre) and input (post) synapses
+# are inside the SEZ neuropils, out of all its synapses anywhere?
+# A neuron with no synapses of one kind gets 0% for that kind.
+neuron_sez_pct <- counts_sez %>%
+  group_by(neuron_id = .data[[dataset_id]]) %>%
   summarise(
-    n_pre_total = n(),
-    n_pre_in_sez = sum(in_sez),
-    pct_pre_in_sez = 100 * n_pre_in_sez / n_pre_total,
+    n_pre_total = sum(output_synapses),
+    n_pre_in_sez = sum(output_synapses[in_sez]),
+    n_post_total = sum(input_synapses),
+    n_post_in_sez = sum(input_synapses[in_sez]),
     .groups = "drop"
   ) %>%
-  rename(neuron_id = pre)
-
-# Calculate postsynaptic (input) synapse percentages
-post_summary <- synapses_sez %>%
-  filter(post %in% sez_neuron_complete_ids) %>%
-  group_by(post) %>%
-  summarise(
-    n_post_total = n(),
-    n_post_in_sez = sum(in_sez),
-    pct_post_in_sez = 100 * n_post_in_sez / n_post_total,
-    .groups = "drop"
-  ) %>%
-  rename(neuron_id = post)
-
-# Combine pre and post summaries
-neuron_sez_pct <- full_join(pre_summary, post_summary, by = "neuron_id") %>%
-  replace_na(list(
-    n_pre_total = 0, n_pre_in_sez = 0, pct_pre_in_sez = 0,
-    n_post_total = 0, n_post_in_sez = 0, pct_post_in_sez = 0
-  ))
+  mutate(
+    pct_pre_in_sez = ifelse(n_pre_total > 0, 100 * n_pre_in_sez / n_pre_total, 0),
+    pct_post_in_sez = ifelse(n_post_total > 0, 100 * n_post_in_sez / n_post_total, 0)
+  )
 
 # Add cell type information first (needed for classification)
 neuron_sez_pct <- neuron_sez_pct %>%
@@ -1464,9 +1414,8 @@ g_cluster_tidy <- as_tbl_graph(g_cluster) %>%
   activate(nodes) %>%
   mutate(degree = centrality_degree(mode = "total"))
 
-# Create layout with increased repulsion (larger area for better spacing)
-layout_cluster <- create_layout(g_cluster_tidy, layout = "fr", niter = 1000,
-                                area = vcount(g_cluster_tidy)^2.5)
+# Create a force-directed layout (igraph no longer accepts an `area` argument)
+layout_cluster <- create_layout(g_cluster_tidy, layout = "fr", niter = 1000)
 
 # Create node color mapping: use cluster colors for clusters, fixed colors for sensory/effector
 layout_cluster <- layout_cluster %>%
@@ -1541,29 +1490,20 @@ cluster_samples <- umap_df %>%
   slice_sample(n = neurons_per_cluster) %>%
   ungroup()
 
-# Download skeletons
-swc_path <- file.path(data_path, dataset_base, "obj", "skeletons")
-
-# Create temporary directory for SWC files
-temp_swc_dir <- tempdir()
-
-# Read neurons for each cluster
+# Read skeletons for each cluster (as in tutorial 02)
+skeletons_path <- construct_path(data_path, dataset, "skeletons")
 neurons_by_cluster <- list()
 for (cl in 1:max_clusters_to_viz) {
   cluster_ids <- cluster_samples %>%
     filter(cluster == cl) %>%
     pull(id)
-  neurons_list <- list()
-  for (nid in cluster_ids) {
-    neuron <- read_swc_neuron(nid, swc_path, temp_swc_dir)
-    if (!is.null(neuron)) {
-      neurons_list[[as.character(nid)]] <- neuron
-    }
-  }
-  if (length(neurons_list) > 0) {
-    neurons_by_cluster[[cl]] <- as.neuronlist(neurons_list)
-  }
+  neurons_by_cluster[[cl]] <- read_neurons_dir(
+    dir_path = skeletons_path,
+    neuron_ids = cluster_ids,
+    gcs_filesystem = gcs_fs
+  )
 }
+names(neurons_by_cluster) <- seq_along(neurons_by_cluster)
 ```
 
 Now let's visualize each cluster's morphologies:
