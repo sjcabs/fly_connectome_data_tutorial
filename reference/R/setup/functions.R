@@ -1275,3 +1275,40 @@ cache_gcs_file <- function(path, cache_dir = tools::R_user_dir("sjcabs", "cache"
   }
   local
 }
+
+#' Read a Simple Edgelist and Filter It While Reading
+#'
+#' Whole-CNS edgelists are large (maleCNS v0.9: 143 million rows, 3.4 GB).
+#' Loading one whole into R needs more memory than most laptops have. This
+#' downloads the file once (see [cache_gcs_file()]), reads it with Arrow one batch at a time and
+#' keeps only rows with `count >= min_count` and/or `norm >= min_norm` before
+#' anything is loaded into R.
+#'
+#' @param path Local or gs:// path to a Feather (Arrow IPC) edgelist.
+#' @param min_count Keep edges with at least this many synapses (optional).
+#' @param min_norm Keep edges whose normalised weight is at least this (optional).
+#'
+#' @return A tibble with the filtered edges.
+#'
+#' @export
+read_edgelist <- function(path, min_count = NULL, min_norm = NULL) {
+  # Read one record batch at a time (arrow::open_dataset() can clash with a
+  # pyarrow already loaded through reticulate)
+  file <- arrow::ReadableFile$create(cache_gcs_file(path))
+  on.exit(file$close())
+  reader <- arrow::RecordBatchFileReader$create(file)
+  kept <- list()
+  n_total <- 0
+  for (i in seq_len(reader$num_record_batches) - 1) {
+    batch <- reader$get_batch(i)
+    n_total <- n_total + batch$num_rows
+    keep <- rep(TRUE, batch$num_rows)
+    if (!is.null(min_count)) keep <- keep & as.vector(batch$count) >= min_count
+    if (!is.null(min_norm))  keep <- keep & as.vector(batch$norm) >= min_norm
+    kept[[length(kept) + 1]] <- as.data.frame(batch[which(keep), ])
+  }
+  edges <- tibble::as_tibble(dplyr::bind_rows(kept))
+  cat("✓ Kept", format(nrow(edges), big.mark = ","), "of",
+      format(n_total, big.mark = ","), "edges\n")
+  edges
+}
