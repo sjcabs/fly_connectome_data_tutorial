@@ -536,6 +536,92 @@ def read_feather_gcs(path, gcs_fs=None, cache_dir=".cache", use_cache=True):
         return df
 
 
+def download_gcs(path, gcs_fs, cache_dir=".cache"):
+    """
+    Download a GCS file to the local cache, streaming to disk, and return the
+    local path. Big files never pass through memory whole.
+    """
+    if not path.startswith("gs://"):
+        return path
+    cache_path = os.path.join(cache_dir, path.replace("gs://", "").replace("/", "_"))
+    if os.path.exists(cache_path):
+        return cache_path
+    os.makedirs(cache_dir, exist_ok=True)
+    gcs_path = path.replace("gs://", "")
+    size = gcs_fs.info(gcs_path).get("size", None)
+    print(f"📥 Downloading {os.path.basename(gcs_path)} to {cache_dir}/")
+    tmp = cache_path + ".part"
+    with gcs_fs.open(gcs_path, "rb") as src, open(tmp, "wb") as dst, \
+            tqdm(total=size, unit="B", unit_scale=True, desc="Downloading") as pbar:
+        while True:
+            chunk = src.read(8 * 1024 * 1024)
+            if not chunk:
+                break
+            dst.write(chunk)
+            pbar.update(len(chunk))
+    os.replace(tmp, cache_path)
+    return cache_path
+
+
+def read_edgelist(path, gcs_fs=None, min_count=None, min_norm=None,
+                  ids_as_int=True, cache_dir=".cache"):
+    """
+    Read a simple edgelist (pre, post, count, norm, ...) and filter it while
+    reading.
+
+    Whole-CNS edgelists are large (maleCNS v0.9: 143 million rows, 3.4 GB on
+    disk, with neuron IDs stored as text). Loading one whole into pandas needs
+    more than 15 GB of memory. This reads the file one Arrow record batch at a
+    time, keeps only rows with ``count >= min_count`` and/or
+    ``norm >= min_norm``, and converts the IDs to 64-bit integers, so memory
+    stays at the size of the filtered table.
+
+    Parameters
+    ----------
+    path : str
+        Local or ``gs://`` path to a Feather (Arrow IPC) edgelist.
+    gcs_fs : gcsfs.GCSFileSystem, optional
+        Needed for ``gs://`` paths. The file is cached in ``cache_dir``.
+    min_count : int, optional
+        Keep edges with at least this many synapses.
+    min_norm : float, optional
+        Keep edges whose normalised weight is at least this.
+    ids_as_int : bool
+        Convert ``pre`` and ``post`` to int64 (default True).
+
+    Returns
+    -------
+    pd.DataFrame
+    """
+    import pyarrow as pa
+    import pyarrow.ipc as ipc
+    import pyarrow.compute as pc
+
+    local = download_gcs(path, gcs_fs, cache_dir) if path.startswith("gs://") else path
+    reader = ipc.open_file(pa.memory_map(local, "r"))
+    kept, n_total = [], 0
+    for i in range(reader.num_record_batches):
+        batch = reader.get_batch(i)
+        n_total += batch.num_rows
+        mask = None
+        if min_count is not None:
+            mask = pc.greater_equal(batch["count"], min_count)
+        if min_norm is not None:
+            m = pc.greater_equal(batch["norm"], min_norm)
+            mask = m if mask is None else pc.and_(mask, m)
+        if mask is not None:
+            batch = batch.filter(mask)
+        if ids_as_int:
+            cols = {name: batch[name] for name in batch.schema.names}
+            for c in ("pre", "post"):
+                cols[c] = pc.cast(cols[c], pa.int64())
+            batch = pa.RecordBatch.from_pydict(cols)
+        kept.append(batch)
+    df = pa.Table.from_batches(kept).to_pandas()
+    print(f"✓ Kept {len(df):,} of {n_total:,} edges")
+    return df
+
+
 def read_parquet_gcs(path, gcs_fs=None, columns=None, filters=None, cache_dir=".cache", use_cache=True):
     """
     Read a Parquet file from GCS or a local path, with a local cache.

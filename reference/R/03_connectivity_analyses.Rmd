@@ -626,7 +626,7 @@ neuron_sez_pct <- neuron_sez_pct %>%
   )
 
 # Enumerate SEZ neuron classes
-# Sensor: sensory neurons (cell_class contains "sensory")
+# Sensor: sensory neurons (flow == "afferent")
 # Effector: efferent/motor neurons (flow == "efferent")
 # Local: ≥95% of both pre AND post synapses in SEZ
 # Input: brings information into SEZ (outputs mostly in SEZ, inputs mostly outside)
@@ -637,7 +637,7 @@ neuron_sez_pct <- neuron_sez_pct %>%
   mutate(
     sez_class = case_when(
       # Check for sensory neurons first
-      grepl("sensory", cell_class, ignore.case = TRUE) ~ "sensor",
+      flow == "afferent" ~ "sensor",
       # Check for effector neurons
       flow == "efferent" ~ "effector",
       # Then apply synapse-based classification
