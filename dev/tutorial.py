@@ -11,10 +11,9 @@
 #
 # **SJCABs 2027 · Alexander Bates and Sven Dorkenwald**
 #
-# A connectome is a wiring diagram of a nervous system at the level of single
-# synapses, reconstructed from electron microscope (EM) images. In the next two
-# hours you will pick a group of neurons that interests you and follow it
-# through the questions people most often ask of a connectome:
+# A connectome is a synapse-level wiring diagram of a nervous system,
+# reconstructed from electron microscope (EM) images. Over two hours you pick
+# a group of neurons and follow it through six common questions:
 #
 # | | Task | Question |
 # |---|---|---|
@@ -25,14 +24,13 @@
 # | 5 | Influence | What do they affect beyond their direct partners? |
 # | 6 | Another animal | Does the same code work on a worm? |
 #
-# **How to use this notebook.** Run the cells in order (Shift+Enter). Cells
-# marked **Your turn** have a `...` for you to replace. If you get stuck, the
-# same notebook with answers is `tutorial_solutions.ipynb`. Each task ends with
-# a pointer to the longer reference tutorial, which you do not need today.
+# **How to use this notebook.** Run cells in order (Shift+Enter). Replace the
+# `...` in each **Your turn** cell. Answers are in `tutorial_solutions.ipynb`.
+# Each task ends with pointers to the reference tutorial (`../reference/`) and
+# to an AI skill (`../skills/`). You need neither today.
 #
-# The functions come from `workshoplib`, a small package in this folder. They
-# are short and commented: open the files when you want to see how something
-# is done.
+# The functions come from `workshoplib`, a small package in this folder. Each
+# is short and commented; open the source to see how it works.
 
 # %%
 import pandas as pd
@@ -48,23 +46,25 @@ pd.set_option("display.max_rows", 30)
 #
 # ### Where the data came from
 #
-# We use two connectomes of the adult female fruit fly, *Drosophila melanogaster*:
+# Two connectomes of the adult female fruit fly, *Drosophila melanogaster*:
 #
-# - **FAFB / FlyWire** (`fafb_783`): a whole brain, about 140,000 neurons.
-# - **BANC** (`banc_888`): a brain *and* ventral nerve cord (the fly's spinal
-#   cord), about 160,000 neurons, so it also contains the motor system.
+# - **FAFB / FlyWire** (`fafb_783`): the brain, about 140,000 neurons.
+# - **BANC** (`banc_888`): brain *and* ventral nerve cord (the fly's spinal
+#   cord), about 160,000 neurons, motor system included.
 #
-# Both were made the same way: a fly's nervous system was cut into thousands of
-# ultra-thin sections and imaged by electron microscopy; a neural network
-# segmented the images into cells and detected synapses; hundreds of people
-# then corrected ("proofread") the automatic segmentation and named the cell
-# types. Every number you see today is the output of that pipeline, so it
-# carries the pipeline's errors. We come back to this in task 4.
+# Both came from the same pipeline. The nervous system is cut into thousands
+# of thin sections and imaged by EM. Neural networks segment the images into
+# cells and detect synapses. Hundreds of people then correct ("proofread") the
+# segmentation and annotate cell types. Every number below inherits that
+# pipeline's errors; task 4 returns to this.
+#
+# ![EM pipeline and dataset coverage](images/primer_pipeline_coverage.png)
+#
+# *Figure: Bates, Pettit, Jefferis & Wilson, "The fly connectomes" primer.*
 #
 # ### The metadata table
 #
-# The first table to open in any connectome is the metadata: one row per
-# neuron, one column per annotation.
+# Start with the metadata: one row per neuron, one column per annotation.
 
 # %%
 DATASET = "banc_888"        # or "fafb_783"
@@ -75,10 +75,14 @@ meta[["id", "side", "region", "super_class", "cell_class", "cell_sub_class", "ce
       "neurotransmitter_predicted"]].sample(5, random_state=1)
 
 # %% [markdown]
-# The annotations form a hierarchy, from coarse to fine:
+# Annotations form a hierarchy, coarse to fine:
 # `super_class` → `cell_class` → `cell_sub_class` → `cell_type`.
-# A cell type is the smallest group of neurons that look and connect alike;
-# most types have one to a few neurons per side of the brain.
+# A cell type is the smallest group of neurons that look and connect alike.
+# Most types have one to a few neurons per side.
+#
+# ![Annotation hierarchy and metadata](images/primer_metadata.png)
+#
+# *Figure: Bates, Pettit, Jefferis & Wilson, "The fly connectomes" primer.*
 
 # %%
 meta["super_class"].value_counts(dropna=False)
@@ -96,15 +100,15 @@ meta["cell_type"].value_counts().head(5)
 # %% [markdown]
 # ### Pick a selection
 #
-# You now choose the neurons you will study for the rest of the session.
-# Start from a question that interests you:
+# Choose the neurons you will follow for the rest of the session. Start from
+# a question you care about:
 
 # %%
 list_presets()
 
 # %% [markdown]
-# `select_neurons` takes a dataset and either a preset name or your own filter.
-# It checks that the selection is usable and prints what it found.
+# `select_neurons` takes a dataset and a preset or your own filter. It checks
+# the selection and prints a summary.
 #
 # A filter is a dictionary of `{column: pattern}`. A neuron is kept when the
 # column matches the pattern in full. `|` means "or" and `.*` means "anything":
@@ -115,8 +119,9 @@ list_presets()
 # {"cell_class": "mushroom_body_output_neuron", "side": "left"}    # both conditions
 # ```
 #
-# We will work through `navigation` on screen. **Change `SELECTION` to follow
-# your own interest**: every later cell works on whatever you choose here.
+# On screen we follow `navigation` (EPG, PEN and PFL neurons of the central
+# complex). **Change `SELECTION` to follow your own interest.** Every later
+# cell uses it.
 
 # %%
 SELECTION = "navigation"
@@ -136,17 +141,18 @@ sel.meta["side"].value_counts()
 # END SOLUTION
 
 # %% [markdown]
-# > **Going further.** Reference tutorial 01 (data access) explains every
-# > metadata column, the other fly datasets (male CNS, MANC, hemibrain) and how
-# > to query the live annotation servers.
+# > **Going further.** Reference chapter 01 (data access) covers every
+# > metadata column and the other fly datasets (male CNS, MANC, hemibrain).
+# > Skills: `connectome-data-access`, `connectome-choose-dataset`,
+# > `connectome-select-neurons`.
 
 # %% [markdown]
 # ## Task 2 · Morphology
 #
 # A neuron's shape is stored as a **skeleton**: a tree of points, each with a
-# position, a radius and a parent point. Skeletons are small enough to load
-# hundreds at once. (If no prepared file is available for your selection, up
-# to 30 skeletons are downloaded, which takes about a minute the first time.)
+# position, radius and parent. Skeletons are small, so hundreds load at once.
+# Without a prepared file for your selection, up to 30 are downloaded (about a
+# minute the first time).
 
 # %%
 nodes = morphology.load_skeleton_nodes(sel)
@@ -158,10 +164,13 @@ plotting.plot_neurons(sel, nodes, colour_by="cell_type")
 # %% [markdown]
 # ### Axons and dendrites
 #
-# Information flows through most neurons in one direction: in through the
-# **dendrites**, out through the **axon**. The skeletons here were split into
-# these compartments by an algorithm that looks at where each neuron's input
-# and output synapses are. The `label` column holds the result.
+# Signals enter most neurons at the **dendrites** and leave from the **axon**.
+# An algorithm split these skeletons into compartments from where each
+# neuron's input and output synapses lie. The `label` column holds the result.
+#
+# ![Axon and dendrite of DNa16](images/primer_axon_dendrite.png)
+#
+# *Figure: Bates, Pettit, Jefferis & Wilson, "The fly connectomes" primer.*
 
 # %%
 plotting.plot_neurons(sel, nodes, colour_by="compartment")
@@ -186,13 +195,12 @@ cable_by_type
 # END SOLUTION
 
 # %% [markdown]
-# ### Is the split believable?
+# ### Can we trust the split?
 #
-# A good check is to count synapses. If the split is right, most of a neuron's
-# output synapses should sit on its axon and most of its inputs on its
-# dendrites. (The full synapse tables are too large to query live, so this
-# uses an extract prepared for the presets. If there is none for your
-# selection, read on.)
+# Count synapses. If the split is right, most outputs fall on the axon and
+# most inputs on the dendrite. The full synapse tables are too large to query
+# live, so this uses an extract prepared for the presets (none for a custom
+# selection; read on).
 
 # %%
 synapses = morphology.load_synapses(sel)
@@ -200,18 +208,19 @@ if synapses is not None:
     display(morphology.synapse_compartments(sel, synapses))
 
 # %% [markdown]
-# Fly neurons are less strictly polarised than textbook neurons: many have
-# output synapses on their dendrites and inputs on their axons. Keep this in
-# mind whenever a figure draws a neuron as a simple arrow.
+# Fly neurons are less polarised than textbook neurons. Many have outputs on
+# their dendrites and inputs on their axons. A neuron drawn as an arrow hides
+# this.
 #
-# > **Going further.** Reference tutorial 02 (neuron morphology) covers
-# > meshes, NBLAST shape comparison and how the axon-dendrite split is computed.
+# > **Going further.** Reference chapter 02 (morphology) covers meshes, NBLAST
+# > and the split algorithm. Skills: `neuroanatomy-plot`,
+# > `connectome-axon-dendrite`, `neuroanatomy-nblast`.
 
 # %% [markdown]
 # ## Task 3 · Direct connectivity
 #
-# Connectivity is stored as an **edgelist**: one row per connected pair of
-# neurons, with the number of synapses between them.
+# Connectivity is stored as an **edgelist**: one row per connected pair, with
+# its synapse count.
 
 # %%
 edges = connectivity.load_edges(sel)
@@ -221,11 +230,10 @@ edges.head()
 # %% [markdown]
 # ### Why we normalise
 #
-# `count` is the number of synapses from `pre` to `post`. On its own it is hard
-# to interpret: 20 synapses matter a lot to a small neuron with 200 inputs and
-# little to a large one with 20,000. So we usually divide by the total input of
-# the postsynaptic neuron (`post_total`). The result, `norm`, reads as "the
-# share of the target's input that comes from this partner".
+# `count` is the number of synapses from `pre` to `post`. Raw counts mislead:
+# 20 synapses matter to a neuron with 200 inputs and barely register on one
+# with 20,000. So we divide by the target's total input (`post_total`). The
+# result, `norm`, is the share of the target's input from this partner.
 #
 # **Your turn.** Compute it yourself and check it against the `norm` column.
 
@@ -238,19 +246,19 @@ print("largest difference from the norm column:", (my_norm - edges["norm"]).abs(
 # %% [markdown]
 # ### Connections within your selection
 #
-# Neuron-to-neuron matrices are large and noisy. Because neurons of one cell
-# type connect alike, we group by cell type. Rows are the presynaptic (sending)
-# types and columns the postsynaptic (receiving) types.
+# Neuron-to-neuron matrices are large and noisy. Neurons of one type connect
+# alike, so we group by cell type. Rows send (presynaptic); columns receive
+# (postsynaptic).
 
 # %%
 matrix = connectivity.group_matrix(edges, meta, by="cell_type")
 plotting.plot_matrix(matrix, title=f"{sel.name}: share of each type's input")
 
 # %% [markdown]
-# The same matrix as a network. Only connections that provide at least
-# `minimum` of a type's input are drawn (2% here). Try changing it. If your
-# types barely connect to each other, the strongest connections are shown
-# instead: that is a finding too.
+# The same matrix as a network. Only connections that supply at least
+# `minimum` of a type's input are drawn (2% here); try other values. If your
+# types barely connect, the strongest links are drawn instead. That is a
+# result too.
 
 # %%
 plotting.plot_graph(matrix, minimum=0.02, title=sel.name)
@@ -258,8 +266,7 @@ plotting.plot_graph(matrix, minimum=0.02, title=sel.name)
 # %% [markdown]
 # ### Partners outside your selection
 #
-# Your neurons are part of a larger circuit. Who drives them, and whom do they
-# drive?
+# Who drives your neurons, and whom do they drive?
 
 # %%
 connectivity.top_partners(edges, meta, direction="inputs", how_many=10)
@@ -275,33 +282,32 @@ connectivity.top_partners(edges, meta, direction="outputs", by="super_class")
 # END SOLUTION
 
 # %% [markdown]
-# **Discuss with your neighbour.** A connection of one or two synapses may be a
-# segmentation error rather than biology. Where would you set a threshold, and
-# how would you check that your conclusion does not depend on it?
+# **Discuss with your neighbour.** One or two synapses may be segmentation
+# error, not biology. Where would you set a threshold, and how would you show
+# your conclusion survives a different one?
 #
-# > **Going further.** Reference tutorial 03 (connectivity analyses) covers
-# > thresholds, clustering neurons by connectivity and comparing datasets.
+# > **Going further.** Reference chapter 03 (connectivity) covers thresholds,
+# > clustering by connectivity and comparing datasets. Skills:
+# > `connectome-connectivity`, `viz-heatmap`, `viz-network`.
 
 # %% [markdown]
 # ## Break
 #
-# Five minutes. If you are ahead, change `SELECTION` in task 1 and run the
-# notebook again from the top (Run → Run All Cells).
+# Five minutes. Ahead? Change `SELECTION` in task 1 and rerun from the top
+# (Run → Run All Cells).
 
 # %% [markdown]
 # ## Task 4 · Predictions from the images
 #
-# EM images hold more than wiring. Neural networks have been trained to read
-# other features from them, and their output comes as extra columns:
+# EM images hold more than wiring. Neural networks read other features from
+# them, delivered as extra columns:
 #
-# - **Transmitter.** The look of a synapse predicts which fast-acting
-#   transmitter it releases. Predictions are made per synapse, then a neuron
-#   takes the majority vote (`neurotransmitter_predicted`) with a confidence
-#   (`neurotransmitter_score`).
+# - **Transmitter.** A synapse's appearance predicts its fast transmitter.
+#   Each synapse gets a prediction; each neuron takes the majority vote
+#   (`neurotransmitter_predicted`) with a confidence (`neurotransmitter_score`).
 # - **Dense core vesicles (DCVs).** Large vesicles that carry neuropeptides and
-#   monoamines. A detector finds them in the images; `dcv_density` is the share
-#   of the cell's volume they take up and `dcv_rich` marks cell types above a
-#   threshold.
+#   monoamines. A detector finds them; `dcv_density` is the share of the cell's
+#   volume they fill, and `dcv_rich` flags types above a threshold.
 
 # %%
 predicted = predictions.load_predictions(sel)
@@ -311,8 +317,8 @@ predicted.head()
 predictions.transmitter_by_type(predicted)
 
 # %% [markdown]
-# Neurons of one cell type should release the same transmitter. A type that is
-# split between two, or that has a low score, is a warning.
+# Neurons of one type should share a transmitter. A type split between two,
+# or with a low score, is a warning.
 #
 # **Your turn.** For each cell type, find the median `neurotransmitter_score`
 # and the median `dcv_density`. Which types would you trust least?
@@ -327,16 +333,15 @@ predicted.groupby("cell_type")[["neurotransmitter_score", "dcv_density"]].median
 # %% [markdown]
 # ### A prediction is not a measurement
 #
-# Run the cell below. It loads the same cell types in the *other* dataset and
-# compares the predicted transmitter. The two flies are the same species and
-# sex, so the biology should agree. Where the datasets disagree, at least one
-# prediction is wrong. (Cell types found in only one dataset, such as the
-# nerve cord types that FAFB lacks, are counted separately.)
+# The next cell loads your cell types in the *other* dataset and compares
+# predicted transmitters. Same species, same sex: the biology should agree.
+# Where the datasets disagree, at least one prediction is wrong. Types present
+# in one dataset only (nerve cord types, absent from FAFB) are counted apart.
 #
-# With the `navigation` preset, look at the PFL neurons. The classifier only
-# knows the transmitters it was trained on, and its errors depend on image
-# quality and on how well each transmitter was represented in training. Before
-# you build a model on a predicted transmitter, look for experimental evidence.
+# With `navigation`, look at PFL1-3: acetylcholine in FAFB, tyramine or
+# dopamine in BANC. The classifier knows only the transmitters it was trained
+# on, and its errors track image quality and training balance. Check for
+# experimental evidence before building a model on a predicted transmitter.
 
 # %%
 other_dataset = "fafb_783" if DATASET == "banc_888" else "banc_888"
@@ -359,26 +364,24 @@ print(f"{agree.sum()} of {len(in_both)} comparable cell types agree")
 in_both[~agree].head(20)
 
 # %% [markdown]
-# > **Going further.** The reference chapter on predictions covers the
-# > transmitter classifier, DCV and mitochondria detection, and how each was
-# > validated.
+# > **Going further.** Skills: `cell-neurotransmitter` (transmitter
+# > predictions and their validation) and `dcv-data` (DCV and mitochondria
+# > tables).
 
 # %% [markdown]
 # ## Task 5 · Influence
 #
-# Direct connectivity looks one synapse ahead. But a signal keeps travelling:
-# your neurons' partners have partners of their own. **Influence** estimates how
-# strongly activity in a set of "seed" neurons reaches every other neuron
-# through all paths of any length.
+# Direct connectivity looks one synapse ahead, but signals travel further.
+# **Influence** estimates how strongly activity in a set of "seed" neurons
+# reaches every other neuron, over paths of any length.
 #
-# The model is deliberately simple. Each neuron's activity is the weighted sum
-# of the activity of its inputs (weights = `norm` from task 3), and the seed
-# neurons are driven with a constant input. We solve for the activity every
-# neuron settles at. It ignores whether synapses excite or inhibit, and it is
-# linear, so read it as "how much wiring connects A to B", not as a prediction
-# of firing rates.
+# The model is simple. Each neuron's activity is the weighted sum of its
+# inputs (weights = `norm` from task 3); the seeds get a constant drive; we
+# solve for the steady state. It ignores sign and is linear. Read it as "how
+# much wiring links A to B", not as a firing-rate prediction.
 #
-# Building the network takes a few seconds; after that each calculation is fast.
+# Building the network takes a few seconds; each calculation after that is
+# fast.
 
 # %%
 network = influence.InfluenceNetwork(DATASET)
@@ -391,8 +394,8 @@ scores.sort_values(ascending=False).head()
 # %% [markdown]
 # Raw scores span many orders of magnitude, so we use
 # `adjusted influence = log(score) + 24`. A difference of 1 is a factor of
-# about 2.7 in raw influence. Which cell types does your selection reach most
-# strongly, apart from itself?
+# about 2.7. Which cell types, other than its own, does your selection reach
+# most strongly?
 
 # %%
 downstream = scores[~scores.index.isin(sel.ids)]
@@ -410,11 +413,14 @@ influence.influence_by_group(downstream, meta, by="super_class")
 # %% [markdown]
 # ### From senses to your neurons, and from your neurons to muscles
 #
-# BANC includes the nerve cord, so it has both ends of the nervous system:
-# sensory neurons coming in and motor neurons going out. The BANC paper
-# published influence from every kind of sensory neuron to every neuron, and
-# from every neuron to every kind of effector. (BANC only: this cell is skipped
-# for FAFB.)
+# BANC includes the nerve cord, so it holds both ends of the nervous system:
+# sensory neurons in, motor neurons out. The BANC paper published influence
+# from every kind of sensory neuron to every neuron, and from every neuron to
+# every kind of effector. BANC only; FAFB skips these cells.
+#
+# ![Haltere circuit across five datasets](images/primer_haltere_circuit.png)
+#
+# *Figure: Bates, Pettit, Jefferis & Wilson, "The fly connectomes" primer.*
 
 # %%
 if DATASET == "banc_888":
@@ -433,19 +439,20 @@ if DATASET == "banc_888":
                                  title="Which muscles and organs do your neurons reach?"))
 
 # %% [markdown]
-# **Discuss.** Does the picture fit what is known about your neurons? What
+# **Discuss.** Does this fit what is known about your neurons? What
 # experiment would test the strongest link you did not expect?
 #
-# > **Going further.** Reference tutorial 04 (indirect connectivity) derives
-# > the influence model and compares it with path counting and graph traversal.
+# > **Going further.** Reference chapter 04 (indirect connectivity) runs
+# > influence across whole sensory systems and onto effectors. Skill:
+# > `signal-influence-score`.
 
 # %% [markdown]
 # ## Task 6 · Another animal
 #
-# The nematode *C. elegans* was the first animal with a connectome (White et
-# al. 1986); the version here is the adult hermaphrodite from Cook et al.
-# (2019). It has 302 neurons, each with its own name. We load it into the same
-# two tables you have used all session, so the same functions work.
+# The nematode *C. elegans* had the first connectome (White et al. 1986).
+# Here we use the adult hermaphrodite from Cook et al. (2019): 302 neurons,
+# each individually identified. It loads into the same two tables, so the
+# same functions work.
 
 # %%
 worm_meta, worm_edges = other_species.load_celegans()
@@ -453,9 +460,9 @@ print(f"{len(worm_meta)} cells, {len(worm_edges):,} connections")
 worm_meta["super_class"].value_counts()
 
 # %% [markdown]
-# **Your turn.** The command interneuron AVAL drives backward movement. List
-# its ten strongest output partners (rows of `worm_edges` where `pre` is
-# `"AVAL"`, sorted by `count`). What kind of cell are they? Use `worm_meta`.
+# **Your turn.** Command interneuron AVAL drives backward crawling. List its
+# ten strongest output partners (`worm_edges` rows with `pre == "AVAL"`,
+# sorted by `count`). What kind of cell are they? Use `worm_meta`.
 
 # %%
 # SOLUTION
@@ -464,7 +471,7 @@ avals.merge(worm_meta, left_on="post", right_on="id")[["post", "count", "norm", 
 # END SOLUTION
 
 # %% [markdown]
-# The worm's whole nervous system fits in one heatmap. Grouped by kind of cell:
+# The worm's whole nervous system fits in one heatmap, grouped by kind of cell:
 
 # %%
 worm_edges["pre_selected"] = True
@@ -473,23 +480,23 @@ worm_matrix = connectivity.group_matrix(worm_edges, worm_meta, by="super_class")
 plotting.plot_matrix(worm_matrix, title="C. elegans: share of each group's input")
 
 # %% [markdown]
-# Signals enter at sensory neurons, pass through interneurons, and leave
-# through motor neurons to muscle: the same layout as the fly, with five
-# hundred times fewer neurons.
+# Sensory neurons feed interneurons, which feed motor neurons and muscle.
+# Same layout as the fly, with 500 times fewer neurons.
 #
-# > **Going further.** The reference chapter on other species covers the
-# > larval fly, *Platynereis*, *Ciona*, the larval zebrafish and the mouse
-# > visual cortex (MICrONS), and where to download each.
+# > **Going further.** Skill: `connectome-other-species` (larval fly,
+# > *Platynereis*, mouse visual cortex from MICrONS, and where to get each).
 
 # %% [markdown]
 # ## What next
 #
-# You have selected neurons, looked at their shape, measured their direct and
-# indirect connections and questioned the predictions attached to them. For
-# your project in week two:
+# You selected neurons, examined their shape, measured direct and indirect
+# connections and tested the predictions attached to them. For your week-two
+# project:
 #
-# - Change `DATASET` and `SELECTION` at the top and run everything again.
-# - `workshoplib` is yours to copy from.
-# - The reference tutorial goes deeper on every task, in Python and R.
-# - The `skills/` folder holds instructions that let an AI coding assistant
-#   carry out these analyses with you. Check its work as you would check your own.
+# - Change `DATASET` and `SELECTION` at the top and rerun.
+# - Copy freely from `workshoplib`.
+# - The reference tutorial goes deeper on each task, in Python and R.
+# - `skills/` holds instructions that let an AI coding assistant run these
+#   analyses with you. Check its work as you would your own.
+# - Cite the datasets you use: the `connectome-citation` skill has the
+#   references.

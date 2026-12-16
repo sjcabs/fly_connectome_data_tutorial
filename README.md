@@ -1,64 +1,34 @@
-# Fly Connectome Data Tutorial
+# Fly connectome data tutorial
 
-Tutorial materials for working with Drosophila connectome datasets at the [San Juan Winter School on Connectomics and Brain Simulation (SJCABS)](https://sjcabs.com/). We will work with all the major, dense connectome datasets for the fruit fly.
+Materials for the connectome data session at the [San Juan Winter School on Connectomics and Brain Simulation (SJCABs)](https://sjcabs.com/), 10 to 23 January 2027. You learn to load, query, plot and question synapse-level wiring diagrams of the fruit fly, then try the same code on a worm.
 
-**Instructors:** [Sven Dorkenwald](https://scholar.google.com/citations?user=sGHphbYAAAAJ&hl=en) & [Alexander Bates](https://scholar.google.com/citations?user=BOVTiXIAAAAJ&hl=en)
+**Instructors:** [Sven Dorkenwald](https://scholar.google.com/citations?user=sGHphbYAAAAJ&hl=en) and [Alexander Bates](https://scholar.google.com/citations?user=BOVTiXIAAAAJ&hl=en). Tools and data curation draw on work by [Philipp Schlegel](https://scholar.google.com/citations?user=_JMLZbcAAAAJ&hl=en) and [Greg Jefferis](https://scholar.google.com/citations?user=cuXoCA8AAAAJ&hl=en). Last year's materials are on the [`2026` branch](https://github.com/sjcabs/fly_connectome_data_tutorial/tree/2026).
 
-This tutorial provides foundational skills for loading, analysing, and visualising connectome data that will be used throughout the workshop. You'll learn to work with neuronal morphologies, synaptic connectivity, and network analysis across multiple fly brain and nerve cord datasets. Key contributors to the tools used in, and to prepare, this workshop include [Philipp Schlegel](https://scholar.google.com/citations?user=_JMLZbcAAAAJ&hl=en) and [Greg Jefferis](https://scholar.google.com/citations?user=cuXoCA8AAAAJ&hl=en).
+## What is in this repository
 
----
+| Folder | Contents |
+|---|---|
+| [`lead/`](lead/) | **The two-hour session.** One Python notebook, [`tutorial.ipynb`](lead/tutorial.ipynb). Pick a group of neurons and follow it through six tasks: selection, morphology, direct connectivity, predicted transmitters and vesicles, influence, and *C. elegans*. Answers in `tutorial_solutions.ipynb`; a run with every plot in [`tutorial_completed.ipynb`](lead/tutorial_completed.ipynb). Helper code in `workshoplib/`. |
+| [`reference/`](reference/) | **The reference tutorial.** Longer chapters in [Python](reference/python/) and [R](reference/R/) on data access, morphology, connectivity and influence, plus contributed chapters on transcriptomics and network models. [`reference/README.md`](reference/README.md) lists which run today. |
+| [`skills/`](skills/) | Fifteen instruction files that let an AI coding assistant (Claude Code, Codex and similar) run these analyses with you: data access, choosing a dataset, selecting neurons, connectivity, axon-dendrite splits, plotting, transmitters, DCVs, influence, NBLAST, other species and citations. |
+| [`dev/`](dev/) | For maintainers: the notebook source (`tutorial.py`), the script that builds the notebooks, the data-bundle builder and notes. |
+| [`data/`](data/) | Documentation of the harmonised metadata columns. |
+| [`inst/`](inst/) | Images and last year's presentations and setup scripts. |
 
-# SJCABs 2027
+## Quick start
 
-The materials are being rebuilt for the 2027 school (10 to 23 January 2027). Last year's version is preserved on the [`2026` branch](https://github.com/sjcabs/fly_connectome_data_tutorial/tree/2026).
-
-| Folder | What it is | Status |
-|---|---|---|
-| [`lead/`](lead/) | **The two-hour session.** One Python notebook, [`lead/tutorial.ipynb`](lead/tutorial.ipynb), worked through together. You choose a group of neurons and follow it through six tasks: finding neurons, morphology, direct connectivity, machine-learning predictions, influence, and a second species (*C. elegans*). Answers are in `tutorial_solutions.ipynb`. | Ready for review. |
-| [`reference/`](reference/) | **The reference tutorial.** Longer chapters in [Python](reference/python/) and [R](reference/R/) that go deeper on each task. The lead notebook points to them but does not need them. | Last year's chapters, being refreshed; see [`reference/README.md`](reference/README.md) for which ones run today. They read the public bucket without a login. |
-| `skills/` | Instructions that let an AI coding assistant carry out these analyses. | Planned |
-| `slides/` | The introductory slides. | Planned |
-| [`dev/`](dev/) | For maintainers: the notebook source, the script that builds the workshop data bundle, and notes. | |
-
-## Quick start for the lead notebook
-
-On the course virtual machines the environment is already installed. To run it elsewhere you need [Pixi](https://pixi.sh):
+On the course virtual machines everything is installed. Elsewhere you need [Pixi](https://pixi.sh):
 
 ```bash
 git clone https://github.com/sjcabs/fly_connectome_data_tutorial
 cd fly_connectome_data_tutorial/lead
-pixi install     # builds the environment from the lockfile
+pixi install     # environment from the lockfile
 pixi run lab     # opens the notebook in JupyterLab
 ```
 
-No Google account or login is needed: data is downloaded from a public bucket the first time each cell needs it (about 1 GB for a full run on one dataset) and kept in `~/sjcabs_connectome_data`. See [`lead/README.md`](lead/README.md) for the selection presets and details.
+No login needed. Data download from a public bucket the first time a cell needs them (about 1 GB per dataset) and are kept in `~/sjcabs_connectome_data`. The reference tutorial has its own environment; see [`reference/README.md`](reference/README.md).
 
-The lead notebook offers two datasets, **BANC** (`banc_888`, brain and nerve cord) and **FAFB/FlyWire** (`fafb_783`, brain). The reference tutorial also covers the male CNS, MANC and hemibrain.
-
----
-
-# This tutorial
-
-This tutorial offers: 
-
-1. curated data for connectomic analyses.
-
-2. concise Python and R code for simple but effective analyses of connectome data. 
-
-3. guides you through some general principles of exploratory connectomics analysis that should be useful. 
-
----
-
-## Quick Links
-
-- [Connectome Datasets](#connectome-datasets) - BANC, Male CNS, FAFB, MANC, Hemibrain
-- [Guides](#guides) - Neuroglancer and ultrastructure guides
-- [Analysis Tools](#analysis-tools) - Python and R packages with installation guides
-- [Data Organisation](#data-organisation) - Google Storage Bucket structure and file types
-- [SJCABs 2027](#sjcabs-2027) - This year's layout and quick start
-- [Tutorial Path](#tutorial-path) - The reference chapters
-- [Getting Started](#getting-started) - Installation and first steps
-- [Citation](#citation) - How to cite the datasets
+The lead notebook uses two datasets: **BANC** (`banc_888`, brain and nerve cord) and **FAFB/FlyWire** (`fafb_783`, brain). The reference tutorial adds the male CNS, MANC and hemibrain.
 
 ---
 
@@ -68,9 +38,9 @@ This tutorial offers:
 
 ## Connectome Datasets
 
-We focus primarily on two FlyWire datasets—**BANC** and **FAFB**—while also providing access to MANC, Hemibrain, and Male CNS. All datasets have been harmonized to use the unified metadata schema we used in the **BANC** project, enabling cross-dataset comparisons. Possible metadata entries given here: [data/meta_data_entries](data/meta_data_entries.csv). 
+We focus primarily on two FlyWire datasets, **BANC** and **FAFB**, while also providing access to MANC, Hemibrain, and Male CNS. All datasets have been harmonized to use the unified metadata schema we used in the **BANC** project, enabling cross-dataset comparisons. Possible metadata entries given here: [data/meta_data_entries](data/meta_data_entries.csv). 
 
-**Importantly**, You can see renderings of neuronal meshes from the BANC, FAFB, MANC and HemiBrain datasets in neuroglancer [here](https://ngl.banc.community/view).
+Renderings of neuronal meshes from the BANC, FAFB, MANC and HemiBrain datasets are in [neuroglancer](https://ngl.banc.community/view).
 
 <p align="center">
   <img src="inst/images/banc.png" alt="BANC connectome" width="40%">
@@ -271,7 +241,7 @@ See individual dataset documentation files in [`data/dataset_documentation/`](da
 
 The previous release shipped pre-computed subset folders (`mushroom_body/`, `antennal_lobe/`,
 `central_complex/`, `optic/`, `suboesophageal_zone/`, `front_leg/`, `abdominal_neuromere/`)
-inside each dataset directory. **These subset folders no longer exist** — the tutorials now
+inside each dataset directory. **These subset folders no longer exist**,  the tutorials now
 build the equivalent subsets in code, mirroring the original logic from
 [`bancpipeline/banc/share/banc-sjcabs.R`](https://github.com/flyconnectome/bancpipeline).
 
@@ -371,7 +341,7 @@ Skeletons and region meshes for BANC are at the bucket root:
 # Small file - metadata (recommended to start)
 gsutil cp gs://lee-lab_brain-and-nerve-cord-fly-connectome/compiled_data/banc_888/banc_888_meta.feather .
 
-# Whole dataset folder (big — check sizes first!)
+# Whole dataset folder (big: check sizes first!)
 gsutil -m cp -r gs://lee-lab_brain-and-nerve-cord-fly-connectome/compiled_data/banc_888 .
 
 # Large file - check size first
@@ -417,7 +387,7 @@ These are the chapters of the reference tutorial. In 2027 the two-hour session i
 - Extension 2: Axon-dendrite splits using flow centrality
   - Compartment labels from graph-theoretic algorithm ([Schneider-Mizell et al. 2016](https://elifesciences.org/articles/12059))
   - Synapse classification by compartment
-  - Available for FAFB, MANC, maleCNS (not yet BANC)
+  - Available for BANC, FAFB, MANC and maleCNS
 
 ### Tutorial 03: Connectivity Analyses (40 minutes)
 **[R version](reference/R/03_connectivity_analyses.Rmd) | [Python version](reference/python/fly_connectome_03_connectivity_analyses.ipynb)**
@@ -453,23 +423,14 @@ These are the chapters of the reference tutorial. In 2027 the two-hour session i
 
 ## Getting Started
 
-If running locally:
+Each part has its own [Pixi](https://pixi.sh) environment with a lockfile:
 
-1. **Download data** from the [Google Cloud Storage bucket](https://console.cloud.google.com/storage/browser/lee-lab_brain-and-nerve-cord-fly-connectome/compiled_data) for the dataset(s) you want to work with
-2. **Install analysis tools:**
-   - **Python:** `pip install navis fafbseg`
-   - **R:**
-     ```r
-     install.packages("natmanager")
-     natmanager::install(pkgs = "core")
+```bash
+cd lead && pixi install && pixi run lab                               # the session notebook
+cd reference && pixi install && pixi run r-extra && pixi run lab      # the reference chapters
+```
 
-     # Install Python dependencies for fafbseg
-     library(fafbseg)
-     simple_python()
-     ```
-**Note:** In 2027 the reference chapters use one Pixi environment instead of per-notebook startup scripts; see [`reference/README.md`](reference/README.md).
-     
-3. **Open the first tutorial** in `reference/python/` or `reference/R/`
+To fetch raw files yourself, see [Data Organisation](#data-organisation).
 
 ---
 
@@ -483,7 +444,7 @@ More generally, if you use these datasets in your work, please cite the original
 
 **FAFB:** Schlegel, P., Yin, Y., Bates, A.S., Dorkenwald, S., Eichler, K., Brooks, P., Han, D.S., et al. (2024). Whole-brain annotation and multi-connectome cell typing of Drosophila. *Nature*, 634(8032), 139-152. https://doi.org/10.1038/s41586-024-07686-5
 
-**FAFB:** Dorkenwald, S., Matsliah, A., Sterling, A.R., Schlegel, P., ... Bates, A.S., ... et al. (2024). Neuronal wiring diagram of an adult brain. *Nature*, 634(8032), 124-138. https://doi.org/10.1038/s41586-024-07686-5
+**FAFB:** Dorkenwald, S., Matsliah, A., Sterling, A.R., Schlegel, P., ... Bates, A.S., ... et al. (2024). Neuronal wiring diagram of an adult brain. *Nature*, 634(8032), 124-138. https://doi.org/10.1038/s41586-024-07558-y
 
 **MANC:** Takemura, S., et al. (2024). A Connectome of the Male Drosophila Ventral Nerve Cord. *eLife*. https://doi.org/10.7554/eLife.97769
 
@@ -504,7 +465,7 @@ More generally, if you use these datasets in your work, please cite the original
 ---
 
 **Workshop:** [SJCABS Winter School](https://sjcabs.com/)
-**Year:** 2025
+**Year:** 2027
 
 <p align="center">
   <img src="inst/images/flywire_sterling_gallery_dm4.png" alt="FlyWire visualization" width="45%">
@@ -518,4 +479,4 @@ Institute (HHMI). Per HHMI's open-access policy, the associated manuscript
 Harvard Dataverse data deposit are released under the
 [Creative Commons Attribution 4.0 International License (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
 This source code remains under its existing OSI-approved open-source license
-— see [`LICENSE`](LICENSE).
+,  see [`LICENSE`](LICENSE).
