@@ -559,6 +559,8 @@ region_filter_spec <- function(region) {
 #'   partners; ignored otherwise).
 #' @param synapses Optional synapse data frame (required for synapse-mode regions).
 #'   Must contain `neuropil`, `side` (optional), and pre/post columns.
+#' @param neuropil_counts Optional per-neuron synapse counts by neuropil, from
+#'   [read_neuropil_counts()]. Used instead of `synapses` for synapse-mode regions.
 #'
 #' @return A list with `ids` (vector of neuron IDs in the subset) and
 #'   `meta` (meta filtered to those IDs).
@@ -573,7 +575,8 @@ region_filter_spec <- function(region) {
 #'
 #' @export
 subset_by_region <- function(meta, dataset, region,
-                             edgelist = NULL, synapses = NULL) {
+                             edgelist = NULL, synapses = NULL,
+                             neuropil_counts = NULL) {
   spec <- region_filter_spec(region)
   id_col <- paste0(dataset, "_id")
   if (!id_col %in% colnames(meta)) {
@@ -631,10 +634,28 @@ subset_by_region <- function(meta, dataset, region,
         )
     }
 
+  } else if (spec$mode == "synapse" && !is.null(neuropil_counts)) {
+    counts <- neuropil_counts %>% dplyr::filter(grepl(spec$pattern, neuropil))
+    if (!is.na(spec$side)) {
+      counts <- counts %>% dplyr::filter(side == spec$side)
+    }
+    if (nrow(counts) == 0) {
+      stop("No neuropil in the count table matches region '", region, "'")
+    }
+    chosen_ids <- counts %>%
+      dplyr::group_by(.data[[id_col]]) %>%
+      dplyr::summarise(output_synapses = sum(output_synapses),
+                       input_synapses = sum(input_synapses)) %>%
+      dplyr::filter(output_synapses >= spec$min_synapses |
+                    input_synapses >= spec$min_synapses) %>%
+      dplyr::pull(.data[[id_col]])
+    meta_subset <- meta %>%
+      dplyr::filter(as.character(.data[[id_col]]) %in% as.character(chosen_ids))
+
   } else if (spec$mode == "synapse") {
     if (is.null(synapses)) {
       stop("subset_by_region(region = '", region,
-           "') requires `synapses` (filter by neuropil).")
+           "') requires `synapses` or `neuropil_counts` (filter by neuropil).")
     }
     pre_col  <- if ("pre_root_id"  %in% colnames(synapses)) "pre_root_id"  else "pre"
     post_col <- if ("post_root_id" %in% colnames(synapses)) "post_root_id" else "post"
@@ -658,6 +679,27 @@ subset_by_region <- function(meta, dataset, region,
 
   ids <- na.omit(unique(meta_subset[[id_col]]))
   list(ids = ids, meta = meta_subset)
+}
+
+#' Read Synapse Counts per Neuron, Neuropil and Side
+#'
+#' Reads the small table that ships with the tutorial in `reference/data`
+#' (see the README there). It lets us choose neurons by where they make
+#' synapses without reading the full synapse table (20 GB for BANC).
+#'
+#' @param dataset Dataset name with version (default "banc_888").
+#'
+#' @return A tibble with columns `{dataset}_id`, `neuropil`, `side`,
+#'   `output_synapses` and `input_synapses`.
+#'
+#' @export
+read_neuropil_counts <- function(dataset = "banc_888") {
+  path <- file.path("..", "data", paste0(dataset, "_neuropil_counts.parquet"))
+  if (!file.exists(path)) {
+    stop("No neuropil count table for ", dataset, " at ", path,
+         ". One is provided for banc_888; for other datasets pass `synapses` to subset_by_region().")
+  }
+  arrow::read_parquet(path)
 }
 
 #' List SWC Files in Directory or ZIP Archive
