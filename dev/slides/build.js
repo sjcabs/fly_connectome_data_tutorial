@@ -81,12 +81,25 @@ function content(section, kicker, title) {
   return s;
 }
 
+// Two short groups per slide: the idea, then what to do about it.
+function idea(slide, concept, practice, box) {
+  const runs = [];
+  const group = (label, lines, last) => {
+    runs.push({ text: label, options: { fontSize: 13, bold: true, color: C.accent1, breakLine: true, paraSpaceAfter: 4 } });
+    lines.forEach((t, i) => runs.push({ text: t, options: { fontSize: 17, color: C.text1, bullet: true, breakLine: !(last && i === lines.length - 1), paraSpaceAfter: 8 } }));
+  };
+  group("idea", concept, false);
+  runs.push({ text: " ", options: { fontSize: 8, breakLine: true } });
+  group("in practice", practice, true);
+  slide.addText(runs, { x: box.x, y: box.y, w: box.w, h: box.h, valign: "top", margin: 0, isTextBox: true, objectName: "idea and practice" });
+}
+
 // ---------- slides ----------
 pres.addSection({ title: "Introduction" });
 let s = pres.addSlide({ masterName: "TITLE", sectionTitle: "Introduction" });
 s.addText("working with connectome data", { placeholder: "title" });
 s.addText("SJCABs 2027 · Alexander Bates and Sven Dorkenwald", { placeholder: "body" });
-s.addNotes("Two hours, one notebook: lead/tutorial.ipynb. Every student picks a group of neurons and carries it through six tasks.");
+s.addNotes("Two hours, one notebook (lead/tutorial.ipynb). Pick a group of neurons; carry it through seven tasks.");
 
 s = content("Introduction", "today", "one group of neurons, seven questions");
 const tasks = [
@@ -104,118 +117,116 @@ tasks.forEach(([n, t, q], i) => {
   s.addShape(pres.shapes.OVAL, { x, y: y + 0.1, w: 0.7, h: 0.7, fill: { color: C.accent1 }, line: { color: C.accent1 }, objectName: `task${n}-dot` });
   s.addText(n, { x, y: y + 0.1, w: 0.7, h: 0.7, fontSize: 24, bold: true, color: C.background1, align: "center", valign: "middle", margin: 0, isTextBox: true, objectName: `task${n}-num` });
   s.addText([{ text: t, options: { fontSize: 20, bold: true, color: C.text1, breakLine: true } }, { text: q, options: { fontSize: 15, color: "555555" } }],
-    { x: x + 0.9, y, w: 5.0, h: 1.2, valign: "top", margin: 0, isTextBox: true, objectName: `task${n}-text` });
+    { x: x + 0.9, y, w: 5.0, h: 1.1, valign: "top", margin: 0, isTextBox: true, objectName: `task${n}-text` });
 });
-s.addNotes("Change SELECTION at the top and every later cell follows. Default: navigation (EPG, PEN, PFL). Answers in tutorial_solutions.ipynb.");
+s.addNotes("Change SELECTION and every later cell follows. Default: navigation (EPG, PEN, PFL). Answers in tutorial_solutions.ipynb.");
+
+s = content("Introduction", "why bother", "a shared reference, not a brain to boot up");
+idea(s,
+  ["Like a genome: results from many labs land on one map", "Each new constraint narrows what a circuit could be doing"],
+  ["Use it to make a hypothesis; test it in the fly", "Synapse count predicts functional strength, roughly"],
+  { x: M, y: 1.9, w: 5.8, h: 4.8 });
+fitImage(s, "neurons_type.png", { x: 6.7, y: 1.8, w: 6.0, h: 4.8 }, "navigation neurons coloured by type");
+s.addNotes("Primer framing: more than an anatomical curiosity, not a brain ready to boot up. The haltere circuit was derived from the connectome plus labels the wet lab had already pinned to it.");
 
 pres.addSection({ title: "Where the data come from" });
 s = pres.addSlide({ masterName: "SECTION", sectionTitle: "Where the data come from" });
 s.addText("where the data come from", { placeholder: "title" });
 s.addText("every number today is the output of a pipeline, errors included", { placeholder: "body" });
 
-s = content("Where the data come from", "provenance", "image, segment, proofread, annotate");
-fitImage(s, "primer_pipeline_coverage.png", { x: M, y: 1.75, w: W - 2 * M, h: 3.6 }, "pipeline figure");
-points(s, [
-  "Thousands of thin sections imaged by electron microscopy (EM)",
-  "Neural networks segment cells and detect synapses; people correct (“proofread”) and annotate",
-], { x: M, y: 5.5, w: W - 2 * M, h: 1.2 });
+s = content("Where the data come from", "provenance", "stain, section, align, segment, proofread, type");
+fitImage(s, "primer_pipeline_coverage.png", { x: M, y: 1.7, w: W - 2 * M, h: 3.3 }, "pipeline figure");
+idea(s,
+  ["FAFB: 7,062 sections at 40 nm, 1.5 years on one microscope", "Proofreading dominates the cost: ~20 edits per neuron"],
+  ["Inputs are traced worse than outputs (fine twigs): check completion per dataset"],
+  { x: M, y: 5.1, w: W - 2 * M, h: 1.9 });
 credit(s);
-s.addNotes("Segmentation merges and splits, missed synapses and false synapses all survive into the tables. Proofreading fixes most of the large errors, not the small ones.");
+s.addNotes("Synapses attached to an identified neuron, pre / post: FAFB 94% / 45%, maleCNS 94% / 42%, hemibrain 91% / 37%, MANC 90% / 45%, BANC 74% / 23%.");
 
 s = content("Where the data come from", "today's datasets", "two adult female flies");
 fitImage(s, "banner.png", { x: 6.6, y: 1.7, w: 6.1, h: 5.0 }, "dataset renderings");
-stat(s, "~140,000", "neurons in FAFB / FlyWire (fafb_783): the brain", { x: M, y: 2.0, w: 5.6, h: 1.4 });
-stat(s, "~160,000", "neurons in BANC (banc_888): brain and ventral nerve cord, motor system included", { x: M, y: 3.7, w: 5.6, h: 1.6 });
-s.addText("The reference tutorial adds the male CNS, MANC and hemibrain.", { x: M, y: 5.6, w: 5.6, h: 0.6, fontSize: 15, color: "555555", margin: 0, isTextBox: true, objectName: "more datasets" });
+stat(s, "~140,000", "neurons in the brain: FAFB / FlyWire (fafb_783)", { x: M, y: 1.9, w: 5.6, h: 1.3 });
+stat(s, "+ ~20,000", "in the nerve cord: BANC (banc_888) has both, motor system included", { x: M, y: 3.4, w: 5.6, h: 1.5 });
+s.addText([
+  { text: "in practice", options: { fontSize: 13, bold: true, color: C.accent1, breakLine: true } },
+  { text: "Choose a dataset for completion, coverage, stage and sex", options: { fontSize: 17, color: C.text1 } },
+], { x: M, y: 5.2, w: 5.6, h: 1.2, valign: "top", margin: 0, isTextBox: true, objectName: "dataset practice" });
 
 pres.addSection({ title: "Tasks" });
-s = content("Tasks", "task 1 · choose your neurons", "start with the metadata");
-fitImage(s, "primer_metadata.png", { x: 5.2, y: 1.7, w: 7.5, h: 5.0 }, "metadata figure");
-points(s, [
-  "One row per neuron, one column per annotation",
-  "super_class → cell_class → cell_sub_class → cell_type",
-  "A cell type is the smallest group that looks and connects alike",
-  "Presets: navigation, learning, vision, olfaction, neuropeptides, flight, walking",
-], { x: M, y: 1.9, w: 4.4, h: 4.6 });
+s = content("Tasks", "task 1 · choose your neurons", "think in cell types");
+fitImage(s, "primer_metadata.png", { x: 6.0, y: 1.7, w: 6.7, h: 5.0 }, "metadata figure");
+idea(s,
+  ["Cell type: same shape, same partners, found again in the next animal", "~12,000 types; ~160 neurons per type in the optic lobe, ~5 elsewhere"],
+  ["Start from the metadata", "Aggregate by type; some questions need single neurons"],
+  { x: M, y: 1.9, w: 5.2, h: 4.8 });
 credit(s);
 
 s = content("Tasks", "task 2 · morphology", "fly neurons are not arrows");
-fitImage(s, "primer_axon_dendrite.png", { x: M, y: 1.7, w: 3.8, h: 5.0 }, "axon dendrite figure");
-fitImage(s, "neurons_compartment.png", { x: 4.6, y: 1.7, w: 4.9, h: 4.3 }, "navigation neurons by compartment");
-s.addText([{ text: "axon", options: { color: "EF553B", bold: true } }, { text: " · ", options: { color: "8A8A8A" } }, { text: "dendrite", options: { color: "00A8B5", bold: true } }, { text: "   navigation neurons, BANC", options: { color: "555555" } }],
-  { x: 4.8, y: 6.1, w: 4.6, h: 0.35, fontSize: 14, margin: 0, isTextBox: true, objectName: "compartment key" });
-stat(s, "28%", "of EPG output synapses lie on its axon (BANC)", { x: 9.8, y: 2.0, w: 3.0, h: 1.6 });
-stat(s, "97%", "for PFL2: a textbook neuron", { x: 9.8, y: 3.9, w: 3.0, h: 1.4 });
-credit(s, CREDIT + "; right: tutorial_completed.ipynb");
-s.addNotes("Skeletons are trees of points. The split comes from where inputs and outputs lie (flow centrality). Students check it by counting synapses per compartment.");
+fitImage(s, "primer_axon_dendrite.png", { x: M, y: 1.7, w: 3.3, h: 4.9 }, "axon dendrite figure");
+fitImage(s, "neurons_compartment.png", { x: 4.0, y: 1.7, w: 4.3, h: 4.2 }, "navigation neurons by compartment");
+s.addText([{ text: "axon", options: { color: "EF553B", bold: true } }, { text: " · ", options: { color: "8A8A8A" } }, { text: "dendrite", options: { color: "00A8B5", bold: true } }],
+  { x: 4.2, y: 6.0, w: 4.0, h: 0.35, fontSize: 14, margin: 0, isTextBox: true, objectName: "compartment key" });
+idea(s,
+  ["~14% of connections are axo-axonic", "Axonal inputs tune release more than firing"],
+  ["Ask where on a neuron a connection lands", "EPG: 28% of outputs on its axon; PFL2: 97%"],
+  { x: 8.6, y: 1.9, w: 4.1, h: 4.8 });
+credit(s, CREDIT + "; centre: tutorial_completed.ipynb");
 
-s = content("Tasks", "task 3 · direct connectivity", "normalise by what the target receives");
-s.addText([
-  { text: "norm = count / post_total", options: { fontSize: 26, bold: true, color: C.accent2, breakLine: true } },
-  { text: "20 synapses matter to a neuron with 200 inputs and barely register on one with 20,000.", options: { fontSize: 16, color: C.text1 } },
-], { x: M, y: 1.9, w: 4.6, h: 1.9, valign: "top", margin: 0, isTextBox: true, objectName: "norm formula" });
-points(s, [
-  "Group by cell type: neurons of one type connect alike",
-  "Rows send, columns receive",
-  "One or two synapses may be segmentation error",
-], { x: M, y: 4.1, w: 4.6, h: 2.6 });
-fitImage(s, "matrix.png", { x: 5.5, y: 1.7, w: 7.2, h: 5.1 }, "navigation connectivity matrix");
+s = content("Tasks", "task 3 · direct connectivity", "count synapses, then normalise");
+idea(s,
+  ["Synapse count roughly predicts strength", "~1% of a target's input can have clear effects"],
+  ["norm = count / post_total (breaks on incomplete neurons)", "Threshold with care: weak edges recur least between animals"],
+  { x: M, y: 1.9, w: 5.0, h: 4.8 });
+fitImage(s, "matrix.png", { x: 5.8, y: 1.7, w: 6.9, h: 5.1 }, "navigation connectivity matrix");
+s.addNotes("Haltere example: 23 synapses onto wing motor neuron b1 is 0.9% of its ~5,000 inputs. Type-to-type edges over 10 synapses recur in the other hemisphere and a second brain >90% of the time: 16% of edges, 79% of synapses.");
 
 s = content("Tasks", "task 4 · predictions", "a prediction is not a measurement");
-stat(s, "4 of 7", "navigation cell types get the same predicted transmitter in BANC and FAFB", { x: M, y: 1.9, w: 5.4, h: 1.8 });
-points(s, [
-  "Transmitter: each synapse classified from its appearance; neuron takes the majority vote",
-  "PFL1–3: acetylcholine in FAFB, tyramine or dopamine in BANC",
-  "Dense core vesicles (DCVs) mark neuropeptide and monoamine release",
-], { x: M, y: 4.0, w: 5.6, h: 2.8 });
-s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 6.8, y: 1.9, w: 5.9, h: 4.6, fill: { color: C.background2 }, line: { color: C.background2 }, rectRadius: 0.15, objectName: "question card" });
-s.addText([
-  { text: "Same species, same sex.", options: { fontSize: 22, bold: true, color: C.text1, breakLine: true } },
-  { text: "Where the datasets disagree, at least one prediction is wrong.", options: { fontSize: 20, color: C.text1, breakLine: true } },
-  { text: " ", options: { fontSize: 12, breakLine: true } },
-  { text: "Check for experimental evidence before building a model on a predicted transmitter.", options: { fontSize: 18, italic: true, color: C.accent1 } },
-], { x: 7.2, y: 2.2, w: 5.1, h: 4.0, valign: "top", margin: 0, isTextBox: true, objectName: "question text" });
-s.addNotes("The classifier knows only the transmitters it was trained on. Errors track image quality and training balance. Eckstein et al. 2024.");
+stat(s, "4 of 7", "navigation types get the same predicted transmitter in BANC and FAFB", { x: M, y: 1.9, w: 5.6, h: 1.7 });
+idea(s,
+  ["EM images also predict transmitter, DCVs, mitochondria", "~18% of fly neurons are glutamatergic: excite or inhibit"],
+  ["Assign signs only where evidence allows", "PFL1–3: acetylcholine in FAFB, tyramine or dopamine in BANC"],
+  { x: 6.8, y: 1.9, w: 5.9, h: 4.8 });
+s.addText("Same species, same sex. Where datasets disagree, one prediction is wrong.", { x: M, y: 4.0, w: 5.6, h: 1.2, fontSize: 18, italic: true, color: C.accent1, margin: 0, isTextBox: true, objectName: "disagreement" });
+s.addNotes("~50 neuropeptide genes; which one a neuron uses is hard to tell, but the DCVs that carry them can be detected. Transmitter classifier: Eckstein et al. 2024.");
 
 s = content("Tasks", "task 5 · influence", "how much wiring links A to B");
-fitImage(s, "influence_score.png", { x: M, y: 1.7, w: W - 2 * M, h: 2.2 }, "influence model");
-points(s, [
-  "Each neuron's activity = weighted sum of its inputs (weights = norm); seeds get a constant drive",
-  "Solve for the steady state; report log(score) + 24",
-  "Linear and unsigned: not a firing-rate prediction",
-], { x: M, y: 4.2, w: 6.3, h: 2.6 });
-fitImage(s, "senses.png", { x: 7.1, y: 4.0, w: 5.6, h: 2.9 }, "senses reaching navigation neurons");
-s.addNotes("Model from Ajabi, Drugowitsch and colleagues, used in the BANC paper. BANC holds both ends: sensory neurons in, motor neurons out.");
+fitImage(s, "influence_score.png", { x: M, y: 1.7, w: W - 2 * M, h: 2.0 }, "influence model");
+idea(s,
+  ["Linear model: hold activity at the seeds, read the steady state", "Unsigned: how much, not which direction"],
+  ["Fewer than 5 hops separate any two neurons: look beyond partners", "Sensors and effectors are the clearest labels"],
+  { x: M, y: 3.9, w: 6.4, h: 3.0 });
+fitImage(s, "senses.png", { x: 7.2, y: 3.8, w: 5.5, h: 3.1 }, "senses reaching navigation neurons");
+s.addNotes("About half of shortest paths between neuron pairs include a glutamatergic link of unknown sign, which is why signed influence is hard. Shortest-path and max-flow methods suit a chosen source and target.");
 
-s = content("Tasks", "task 5 · influence", "BANC holds both ends of the nervous system");
+s = content("Tasks", "task 5 · influence", "BANC holds both ends");
 fitImage(s, "primer_haltere_circuit.png", { x: M, y: 1.7, w: 7.4, h: 4.9 }, "haltere circuit figure");
 fitImage(s, "effectors.png", { x: 8.2, y: 1.7, w: 4.5, h: 4.9 }, "effectors reached by navigation neurons");
 credit(s, CREDIT + "; right: tutorial_completed.ipynb");
+s.addNotes("Haltere afferents reach wing and neck motor neurons in one synapse, and the compass through an ascending neuron. PFL2 and PFL3 supply ~5% of DNa03 and DNb01 input in BANC and the male CNS.");
 
 s = content("Tasks", "task 6 · another animal", "same tables, same code");
 fitImage(s, "worm.png", { x: 6.0, y: 1.7, w: 6.7, h: 5.1 }, "C. elegans connectivity by class");
-stat(s, "302", "neurons in C. elegans (Cook et al. 2019), each individually identified", { x: M, y: 1.9, w: 5.0, h: 1.6 });
-points(s, [
-  "Load into one metadata table and one edgelist",
-  "Sensory → interneuron → motor → muscle, as in the fly",
-  "The skills cover the larval fly, Platynereis and MICrONS",
-], { x: M, y: 3.9, w: 5.2, h: 2.8 });
+stat(s, "302", "neurons in C. elegans (Cook et al. 2019)", { x: M, y: 1.9, w: 5.0, h: 1.3 });
+idea(s,
+  ["Input shares vary less between animals than raw counts"],
+  ["One connectome is n = 2: check both hemispheres", "Compare animals by share, not count"],
+  { x: M, y: 3.5, w: 5.2, h: 3.3 });
+s.addNotes("Haltere afferents make 3x as many synapses onto wing motor neurons in MANC as in BANC, but a similar share of input (1.5% and 1.3%).");
 
 s = content("Tasks", "task 7 · find features yourself", "every prediction started as painted examples");
 fitImage(s, "dcv_detect.png", { x: 7.4, y: 1.7, w: 5.3, h: 5.1 }, "DCV detection on a held-out cell");
-points(s, [
-  "8 FAFB cells with every dense core vesicle painted by hand in WEBKNOSSOS",
-  "Train a small U-Net on 5 cells for about a minute; test on a cell it has not seen",
-  "Score objects: found, missed, invented; precision, recall, F1",
-  "Ground truth is a human prediction too",
-], { x: M, y: 1.9, w: 6.4, h: 3.6 });
-stat(s, "F1 ≈ 0.6", "best threshold, after one minute of training on a CPU", { x: M, y: 5.3, w: 6.4, h: 1.5 });
+idea(s,
+  ["DCVs carry neuropeptides; a network can find them", "Ground truth is a human prediction too"],
+  ["Paint every DCV in 3 sections of one cell", "Train, then predict on a cell you never painted", "Score objects: found, missed, invented"],
+  { x: M, y: 1.9, w: 6.4, h: 3.6 });
+stat(s, "~70 DCVs", "in 3 sections can match a detector trained on 5 expert cells", { x: M, y: 5.4, w: 6.4, h: 1.4 });
+s.addNotes("Students paint in the notebook (workshoplib/paint.py), train a small U-Net for a minute, predict on fafbdcvsyn008 and score against the expert. With the expert's paint for the same 3 sections (about 70 DCVs), F1 at threshold 0.5 was 0.53, against 0.46 for a network trained on 5 expert cutouts and 0.59 for that network fine-tuned on the 3 sections. Published detector: about 50 painted cutouts per dataset.");
 s.addText("yellow: painted · blue: predicted", { x: 7.4, y: 6.85, w: 5.3, h: 0.3, fontSize: 12, color: "555555", margin: 0, isTextBox: true, objectName: "detect key" });
 
 pres.addSection({ title: "Next" });
 s = pres.addSlide({ masterName: "SECTION", sectionTitle: "Next" });
 s.addText("for your project", { placeholder: "title" });
-s.addText("change DATASET and SELECTION, rerun · reference/ goes deeper in Python and R · skills/ lets an AI assistant run these analyses with you · cite the datasets you use", { placeholder: "body" });
+s.addText("change DATASET and SELECTION, rerun · reference/ goes deeper · skills/ for an AI assistant · check results hold on both sides · cite the datasets", { placeholder: "body" });
 
 (async () => {
   await pres.writeFile({ fileName: OUT });
