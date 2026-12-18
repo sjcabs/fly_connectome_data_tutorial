@@ -48,6 +48,7 @@ kaleido = ">=1.0"
 # Optional: only for the feature-detection demo (task 7)
 torch = ">=2.4"
 zarr = ">=2.18"
+anywidget = ">=0.9"
 
 [environments]
 default = { solve-group = "default" }

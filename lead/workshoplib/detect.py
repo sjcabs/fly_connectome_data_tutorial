@@ -122,19 +122,25 @@ def device():
 
 
 def train(model, em: np.ndarray, dcv: np.ndarray, steps: int = 400, patch: int = 128,
-          batch: int = 16, seed: int = 0) -> pd.Series:
+          batch: int = 16, seed: int = 0, learning_rate: float = 1e-3) -> pd.Series:
     """Train on random patches of the sections; return the loss at each step.
 
     DCVs cover about 1% of the image, so DCV pixels are weighted up (5 times)
     in the loss; otherwise the network learns to say "no DCV" everywhere. A
     larger weight finds more DCVs but invents many more.
+
+    Training an already trained model again on new examples, with a lower
+    `learning_rate`, fine-tunes it.
     """
     import torch
 
     rng = np.random.default_rng(seed)
     torch.manual_seed(seed)
     model = model.to(device()).train()
-    optimiser = torch.optim.Adam(model.parameters(), lr=1e-3)
+    optimiser = torch.optim.Adam(model.parameters(), lr=learning_rate)
+    if not dcv.any():
+        raise ValueError("Nothing is painted: paint some DCVs first.")
+    patch = min(patch, (min(em.shape[1:]) - 1) // 4 * 4)
     weight = torch.tensor([(1 - dcv.mean()) / dcv.mean()], device=device()).clamp(max=5)
     loss_function = torch.nn.BCEWithLogitsLoss(pos_weight=weight)
     losses = []

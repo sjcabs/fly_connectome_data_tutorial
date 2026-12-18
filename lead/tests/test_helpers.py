@@ -1,6 +1,7 @@
 """Checks of the helper functions that need no downloaded data."""
 
 import numpy as np
+import pytest
 import pandas as pd
 
 from workshoplib import connectivity, influence, other_species
@@ -106,3 +107,18 @@ def test_detection_score_counts_found_missed_and_invented():
     score = detect.score(predicted, painted)
     assert (score["found"], score["missed"], score["invented"]) == (1, 1, 1)
     assert score["F1"] == 0.5
+
+
+def test_painter_returns_what_it_was_given():
+    pytest.importorskip("anywidget")
+    from workshoplib.paint import Painter
+
+    em = np.zeros((2, 6, 8), dtype=np.uint8)
+    start = np.zeros(em.shape, dtype=bool)
+    start[1, 2:4, 3] = True
+    painter = Painter(em, labels=start)
+    assert painter.labels.shape == (2, 6, 8)
+    assert (painter.labels == start).all()
+    # What the browser sends back arrives as a memoryview.
+    painter.set_state({"mask": memoryview(np.ones(em.size, dtype=np.uint8).tobytes())})
+    assert painter.labels.all()

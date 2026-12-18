@@ -23,7 +23,7 @@
 # | 4 | Predictions | What can machine learning tell us about them, and when is it wrong? |
 # | 5 | Influence | What do they affect beyond their direct partners? |
 # | 6 | Another animal | Does the same code work on a worm? |
-# | 7 | Find features yourself | Can you train a detector from painted examples? |
+# | 7 | Find features yourself | Can you paint examples and train a detector on them? |
 #
 # **How to use this notebook.** Run cells in order (Shift+Enter). Replace the
 # `...` in each **Your turn** cell. Answers are in `tutorial_solutions.ipynb`.
@@ -491,12 +491,13 @@ plotting.plot_matrix(worm_matrix, title="C. elegans: share of each group's input
 # ## Task 7 · Find features in the images yourself
 #
 # Every prediction in task 4 came from a network trained on examples that
-# people painted by hand. Here you do the same, at small scale: detect dense
-# core vesicles (DCVs) in FAFB images.
+# people painted by hand. Here you paint the examples, train a network on
+# them and run it on a cell it has never seen: dense core vesicles (DCVs)
+# in FAFB.
 #
-# The examples are 8 EM cutouts of whole cells from the DCV deposit on
-# Harvard Dataverse. In each, every DCV was painted in WEBKNOSSOS, a browser
-# tool for annotating EM. Pixels are 8 nm across; sections are 40 nm thick.
+# The images are 8 EM cutouts of whole cells from the DCV deposit on Harvard
+# Dataverse. An expert painted every DCV in each, in WEBKNOSSOS. Pixels are
+# 8 nm across; sections are 40 nm thick.
 #
 # This task needs the `detect` environment (`pixi install -e detect`, which
 # adds PyTorch). Without it the cells below are skipped.
@@ -506,67 +507,119 @@ import importlib.util
 
 if importlib.util.find_spec("torch") and importlib.util.find_spec("zarr"):
     from workshoplib import detect
+    from workshoplib.paint import Painter
 else:
     detect = None
     print("PyTorch is not installed: run `pixi install -e detect`, then restart the kernel.")
 
 if detect is not None:
     cutouts = detect.load_ground_truth("fafb_783")
-    example = cutouts["fafbdcvsyn008"]
     print({name: cutout["em"].shape for name, cutout in cutouts.items()})
-    display(detect.show(example["em"][50], example["dcv"][50], title="Painted DCVs, one section"))
+    example = cutouts["fafbdcvsyn008"]
+    display(detect.show(example["em"][50], example["dcv"][50], title="The expert's DCVs, one section"))
 
 # %% [markdown]
-# DCVs are the large dark vesicles, about 80 nm across, among the smaller
-# clear synaptic vesicles. They fill about 1% of the image.
+# DCVs are the large dark vesicles, about 80 nm across (10 pixels), among
+# the smaller clear synaptic vesicles.
 #
-# We train a small U-Net, a network that takes an image and returns a
-# "DCV or not" score for every pixel, on five cutouts, and keep the last one,
-# `fafbdcvsyn008`, aside for testing. 300 training steps take about a minute
-# on a CPU and seconds on a GPU.
+# **Paint.** Below are three sections of one cell, `fafbdcvsyn006`. Paint
+# every DCV you can find in each: drag to paint, switch to "erase" to fix
+# mistakes, ◀ ▶ to change section. Missed DCVs teach the network that DCVs
+# are background, so be thorough. About ten minutes.
+
+# %%
+PAINT_CELL = "fafbdcvsyn006"
+PAINT_SECTIONS = [0, 5, 10]
+
+if detect is not None:
+    paint_em = cutouts[PAINT_CELL]["em"][PAINT_SECTIONS]
+    expert_dcv = cutouts[PAINT_CELL]["dcv"][PAINT_SECTIONS]
+    painter = Painter(paint_em, scale=2)
+    display(painter)
+
+# %% [markdown]
+# When you are done, run the next cell. It reads your painting and compares
+# it with the expert's. (If you painted nothing, it uses the expert's.)
 
 # %%
 if detect is not None:
-    train_em, train_dcv = detect.sections(
-        cutouts, ["fafbdcvsyn001", "fafbdcvsyn002", "fafbdcvsyn003", "fafbdcvsyn004", "fafbdcvsyn005"]
-    )
-    model = detect.unet()
-    losses = detect.train(model, train_em, train_dcv, steps=300)
+    my_dcv = painter.labels
+    if not my_dcv.any():
+        print("Nothing painted: using the expert's painting instead.")
+        my_dcv = expert_dcv
+    print("Your painting, scored against the expert's:")
+    display(detect.score(my_dcv, expert_dcv))
+
+# %% [markdown]
+# **Train.** A U-Net takes an image and returns a "DCV or not" score for
+# every pixel. Train one from scratch on your three sections: 300 steps,
+# about a minute on a CPU.
+
+# %%
+if detect is not None:
+    mine = detect.unet()
+    losses = detect.train(mine, paint_em, my_dcv, steps=300)
     losses.rolling(20).mean().plot(xlabel="training step", ylabel="loss (smoothed)", figsize=(6, 3))
+
+# %% [markdown]
+# **Predict** on a different cell, `fafbdcvsyn008`, and score the result
+# against the expert. A predicted DCV counts as found if it lies within
+# 4 pixels of a painted one. **Precision** is the share of predictions that
+# match; **recall** is the share of painted DCVs found; F1 combines the two.
 
 # %%
 if detect is not None:
     test_em, test_dcv = example["em"][::5], example["dcv"][::5]   # every fifth section
-    probability = detect.predict(model, test_em)
+    probability = detect.predict(mine, test_em)
     test_dcv = test_dcv[:, : probability.shape[1], : probability.shape[2]]
     display(detect.show(test_em[10], test_dcv[10], probability[10] > 0.5,
-                        names=("painted", "predicted"), title="Held-out cell"))
+                        names=("expert", "your network"), title="A cell your network has not seen"))
     display(detect.score(probability > 0.5, test_dcv))
 
 # %% [markdown]
-# `score` matches predicted DCVs to painted ones. **Precision** is the share
-# of predictions that match a painted DCV; **recall** is the share of painted
-# DCVs that were found; F1 combines the two.
-#
-# **Your turn.** The network outputs a probability; we called everything
-# above 0.5 a DCV. Score thresholds from 0.5 to 0.98. Which gives the best F1,
-# and what do you trade as the threshold rises?
+# **Fine-tune.** Three sections is little to learn from. The published
+# detector learned from about 50 painted cutouts. Here a network trained on
+# five of the expert's cutouts stands in for it. Score it, then fine-tune it
+# on your painting (fewer steps, smaller learning rate) and score again.
+
+# %%
+if detect is not None:
+    import copy
+
+    train_em, train_dcv = detect.sections(
+        cutouts, ["fafbdcvsyn001", "fafbdcvsyn002", "fafbdcvsyn003", "fafbdcvsyn004", "fafbdcvsyn005"]
+    )
+    expert_model = detect.unet()
+    detect.train(expert_model, train_em, train_dcv, steps=300)
+    tuned = copy.deepcopy(expert_model)
+    detect.train(tuned, paint_em, my_dcv, steps=100, learning_rate=3e-4)
+
+    models = {"your paint only": mine, "expert cutouts": expert_model, "expert, then your paint": tuned}
+    probabilities = {name: detect.predict(model, test_em) for name, model in models.items()}
+    display(pd.DataFrame({name: detect.score(p > 0.5, test_dcv) for name, p in probabilities.items()}).T)
+
+# %% [markdown]
+# **Your turn.** Each network outputs a probability; we called everything
+# above 0.5 a DCV. For the fine-tuned network, score thresholds from 0.5 to
+# 0.98. Which gives the best F1, and what do you trade as it rises?
 
 # %%
 # SOLUTION
 if detect is not None:
-    display(pd.DataFrame({t: detect.score(probability > t, test_dcv) for t in [0.5, 0.8, 0.9, 0.95, 0.98]}).T)
+    tuned_p = probabilities["expert, then your paint"]
+    display(pd.DataFrame({t: detect.score(tuned_p > t, test_dcv) for t in [0.5, 0.8, 0.9, 0.95, 0.98]}).T)
 # END SOLUTION
 
 # %% [markdown]
-# **Discuss.** Look at the blue outlines with no yellow partner. Are they all
-# mistakes? Painted objects under 50 nm across were dropped from this ground
-# truth, and anyone painting thousands of vesicles misses some. Ground truth
-# is a human prediction, with its own error rate.
+# **Discuss.** Where did you and the expert disagree, and who was right?
+# Look at the blue outlines with no yellow partner: are they all mistakes?
+# Objects under 50 nm were dropped from the expert's ground truth, and anyone
+# painting thousands of vesicles misses some. Ground truth is a human
+# prediction, with its own error rate.
 #
-# > **Going further.** The published detector was trained the same way, on
-# > about 50 painted cutouts per dataset, and run over both brains; its output
-# > is the `dcv_density` column from task 4. Skill: `dcv-data`.
+# > **Going further.** Paint a second cell (change `PAINT_CELL`) and train
+# > on both. The published detector was run over both brains; its output is
+# > the `dcv_density` column from task 4. Skill: `dcv-data`.
 
 # %% [markdown]
 # ## What next
