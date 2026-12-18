@@ -8,14 +8,14 @@ is a full run with every table and plot, readable on GitHub.
 | | Task | Minutes |
 |---|---|---|
 | | Slides ([`../slides/`](../slides/)): what a connectome is and how it is made | 12 |
-| 1 | Choose your neurons | 18 |
+| 1 | Choose your neurons | 15 |
 | 2 | Morphology, axons and dendrites | 14 |
-| 3 | Direct connectivity: normalising, heatmap, network | 18 |
+| 3 | Direct connectivity: normalising, heatmap, network | 15 |
 | | Break | 5 |
 | 4 | Predictions: transmitters and dense core vesicles | 13 |
-| 5 | Influence | 20 |
+| 5 | Influence | 16 |
 | 6 | Another animal: *C. elegans* | 10 |
-| 7 | Train a DCV detector on hand-painted EM, and wrap-up | 10 |
+| 7 | Paint DCVs in EM, train a detector on your painting, run it on another cell; wrap-up | 20 |
 
 The selection is made in two lines:
 
@@ -90,6 +90,8 @@ the synapse check in task 2 is skipped.
   minutes; faster with the bundle).
 
 Task 7 needs the optional `detect` environment (`pixi install -e detect`),
-which adds PyTorch and zarr. Without it the task's cells are skipped. Its
-ground truth (76 MB of hand-painted FAFB cutouts) comes from the DCV deposit on
-Harvard Dataverse.
+which adds PyTorch, zarr and anywidget. Without it the task's cells are
+skipped. Students paint in the notebook with a small widget
+(`workshoplib/paint.py`) that works in JupyterLab, VS Code and Colab. The
+expert ground truth (76 MB of hand-painted FAFB cutouts) comes from the DCV
+deposit on Harvard Dataverse.
