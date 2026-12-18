@@ -25,6 +25,6 @@ All data are read from the public bucket `gs://lee-lab_brain-and-nerve-cord-fly-
 | 04 Indirect connectivity | Runs end to end in about 30 minutes, 20 of them in example 2's loop over 863 abdominal cell types. Edgelists are streamed and filtered to 5 or more synapses, so peak memory stays under 4 GB. Extension 1 selects the pC1 neurons and their sensory inputs; the influence step is left to the reader. | Knits end to end (about 11 minutes; the first run also downloads the 3.4 GB maleCNS edgelist). Needs the Python influence calculator: `influencer::install_python_influence_calculator()`. |
 | 05 Transcriptomics | Kept as it is; needs expression tables that are not public yet | Not yet re-run |
 | 06 LIF model | Contributed notebook from 2026; runs on Google Colab with Brian2 and its own data, not in this environment | |
-| 07 Weighted linear model | Runs up to the validation section, which needs the Frechter et al. (2019) and DoOR response tables; these are not in the public bucket yet | |
+| 07 Weighted linear model | Runs end to end. The validation section reads odour response tables built from the lhns package (Frechter et al. 2019) and DoOR, in `data/behaviour/` | |
 
 The setup sections of [`python/README.md`](python/README.md) and [`R/README.md`](R/README.md) still describe last year's Google Colab and `gcloud` login route. Ignore those parts; the steps above replace them.
