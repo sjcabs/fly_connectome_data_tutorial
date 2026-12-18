@@ -217,9 +217,10 @@ s = content("Tasks", "task 7 · find features yourself", "every prediction start
 fitImage(s, "dcv_detect.png", { x: 7.4, y: 1.7, w: 5.3, h: 5.1 }, "DCV detection on a held-out cell");
 idea(s,
   ["DCVs carry neuropeptides; a network can find them", "Ground truth is a human prediction too"],
-  ["8 FAFB cells painted in WEBKNOSSOS; train on 5, test on one unseen", "Score objects: found, missed, invented"],
+  ["Paint every DCV in 3 sections of one cell", "Train, then predict on a cell you never painted", "Score objects: found, missed, invented"],
   { x: M, y: 1.9, w: 6.4, h: 3.6 });
-stat(s, "F1 ≈ 0.6", "best threshold, after one minute of training on a CPU", { x: M, y: 5.4, w: 6.4, h: 1.4 });
+stat(s, "~70 DCVs", "in 3 sections can match a detector trained on 5 expert cells", { x: M, y: 5.4, w: 6.4, h: 1.4 });
+s.addNotes("Students paint in the notebook (workshoplib/paint.py), train a small U-Net for a minute, predict on fafbdcvsyn008 and score against the expert. With the expert's paint for the same 3 sections (about 70 DCVs), F1 at threshold 0.5 was 0.53, against 0.46 for a network trained on 5 expert cutouts and 0.59 for that network fine-tuned on the 3 sections. Published detector: about 50 painted cutouts per dataset.");
 s.addText("yellow: painted · blue: predicted", { x: 7.4, y: 6.85, w: 5.3, h: 0.3, fontSize: 12, color: "555555", margin: 0, isTextBox: true, objectName: "detect key" });
 
 pres.addSection({ title: "Next" });
