@@ -116,8 +116,9 @@ def test_painter_returns_what_it_was_given():
     em = np.zeros((2, 6, 8), dtype=np.uint8)
     start = np.zeros(em.shape, dtype=bool)
     start[1, 2:4, 3] = True
-    painter = Painter(em, labels=start)
+    painter = Painter(em, labels=start, region=np.ones(em.shape, dtype=bool))
     assert painter.labels.shape == (2, 6, 8)
+    assert len(painter.region) == em.size
     assert (painter.labels == start).all()
     # What the browser sends back arrives as a memoryview.
     painter.set_state({"mask": memoryview(np.ones(em.size, dtype=np.uint8).tobytes())})

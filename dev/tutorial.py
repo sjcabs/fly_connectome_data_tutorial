@@ -492,12 +492,13 @@ plotting.plot_matrix(worm_matrix, title="C. elegans: share of each group's input
 #
 # Every prediction in task 4 came from a network trained on examples that
 # people painted by hand. Here you paint the examples, train a network on
-# them and run it on a cell it has never seen: dense core vesicles (DCVs)
-# in FAFB.
+# them and run it on cell bodies it has never seen: dense core vesicles
+# (DCVs) in FAFB.
 #
-# The images are 8 EM cutouts of whole cells from the DCV deposit on Harvard
-# Dataverse. An expert painted every DCV in each, in WEBKNOSSOS. Pixels are
-# 8 nm across; sections are 40 nm thick.
+# The images are 46 FAFB cell bodies (somata) from the DCV deposit on Harvard
+# Dataverse, 6 sections each. An expert painted every DCV inside each soma,
+# in WEBKNOSSOS. Pixels are 8 nm across; sections are 40 nm thick. The first
+# run downloads 383 MB.
 #
 # This task needs the `detect` environment (`pixi install -e detect`, which
 # adds PyTorch). Without it the cells below are skipped.
@@ -513,28 +514,30 @@ else:
     print("PyTorch is not installed: run `pixi install -e detect`, then restart the kernel.")
 
 if detect is not None:
-    cutouts = detect.load_ground_truth("fafb_783")
-    print({name: cutout["em"].shape for name, cutout in cutouts.items()})
-    example = cutouts["fafbdcvsyn008"]
-    display(detect.show(example["em"][50], example["dcv"][50], title="The expert's DCVs, one section"))
+    somata = detect.load_ground_truth("fafb_783")   # {name: {"em", "dcv", "cell"}}
+    example = somata["dcvsoma2"]
+    display(detect.show(example["em"][2], example["dcv"][2], example["cell"][2],
+                        names=("expert's DCVs", "soma"), title="One section of one cell body"))
 
 # %% [markdown]
-# DCVs are the large dark vesicles, about 80 nm across (10 pixels), among
-# the smaller clear synaptic vesicles.
+# DCVs are the large dark vesicles, about 80 nm across (10 pixels). Only
+# vesicles inside the soma (red outline) were painted, so training and scoring
+# look only there.
 #
-# **Paint.** Below are three sections of one cell, `fafbdcvsyn006`. Paint
-# every DCV you can find in each: drag to paint, switch to "erase" to fix
+# **Paint.** Below are three sections of another soma, `dcvsoma285`. Paint
+# every DCV inside the cyan line: drag to paint, switch to "erase" to fix
 # mistakes, ◀ ▶ to change section. Missed DCVs teach the network that DCVs
-# are background, so be thorough. About ten minutes.
+# are background, so be thorough. About 80 DCVs; ten minutes.
 
 # %%
-PAINT_CELL = "fafbdcvsyn006"
-PAINT_SECTIONS = [0, 5, 10]
+PAINT_SOMA = "dcvsoma285"
+PAINT_SECTIONS = [0, 2, 4]
 
 if detect is not None:
-    paint_em = cutouts[PAINT_CELL]["em"][PAINT_SECTIONS]
-    expert_dcv = cutouts[PAINT_CELL]["dcv"][PAINT_SECTIONS]
-    painter = Painter(paint_em, scale=2)
+    soma = somata[PAINT_SOMA]
+    paint_em, paint_cell = soma["em"][PAINT_SECTIONS], soma["cell"][PAINT_SECTIONS]
+    expert_dcv = soma["dcv"][PAINT_SECTIONS]
+    painter = Painter(paint_em, region=paint_cell)
     display(painter)
 
 # %% [markdown]
@@ -543,83 +546,88 @@ if detect is not None:
 
 # %%
 if detect is not None:
-    my_dcv = painter.labels
+    my_dcv = painter.labels & paint_cell
     if not my_dcv.any():
         print("Nothing painted: using the expert's painting instead.")
         my_dcv = expert_dcv
     print("Your painting, scored against the expert's:")
     display(detect.score(my_dcv, expert_dcv))
+    mine = (paint_em, my_dcv, paint_cell)
 
 # %% [markdown]
 # **Train.** A U-Net takes an image and returns a "DCV or not" score for
 # every pixel. Train one from scratch on your three sections: 300 steps,
-# about a minute on a CPU.
+# about two minutes on a CPU, seconds on a GPU.
 
 # %%
 if detect is not None:
-    mine = detect.unet()
-    losses = detect.train(mine, paint_em, my_dcv, steps=300)
+    yours = detect.unet()
+    losses = detect.train(yours, *mine, steps=300)
     losses.rolling(20).mean().plot(xlabel="training step", ylabel="loss (smoothed)", figsize=(6, 3))
 
 # %% [markdown]
-# **Predict** on a different cell, `fafbdcvsyn008`, and score the result
-# against the expert. A predicted DCV counts as found if it lies within
-# 4 pixels of a painted one. **Precision** is the share of predictions that
-# match; **recall** is the share of painted DCVs found; F1 combines the two.
+# **Predict** on four somata you have not seen, and score against the
+# expert. A predicted DCV counts as found if it lies within 4 pixels of a
+# painted one. **Precision** is the share of predictions that match;
+# **recall** is the share of painted DCVs found; F1 combines the two.
 
 # %%
+TEST_SOMATA = ["dcvsoma2", "dcvsoma279", "dcvsoma155", "dcvsoma162"]
+
 if detect is not None:
-    test_em, test_dcv = example["em"][::5], example["dcv"][::5]   # every fifth section
-    probability = detect.predict(mine, test_em)
-    test_dcv = test_dcv[:, : probability.shape[1], : probability.shape[2]]
-    display(detect.show(test_em[10], test_dcv[10], probability[10] > 0.5,
-                        names=("expert", "your network"), title="A cell your network has not seen"))
-    display(detect.score(probability > 0.5, test_dcv))
+    probability = detect.predict(yours, example["em"])
+    display(detect.show(example["em"][2], example["dcv"][2], (probability[2] > 0.5) & example["cell"][2],
+                        names=("expert", "your network"), title="A cell body your network has not seen"))
+    display(detect.evaluate(yours, somata, TEST_SOMATA))
 
 # %% [markdown]
-# **Fine-tune.** Three sections is little to learn from. The published
-# detector learned from about 50 painted cutouts. Here a network trained on
-# five of the expert's cutouts stands in for it. Score it, then fine-tune it
-# on your painting (fewer steps, smaller learning rate) and score again.
+# **Add your painting to an expert's.** Three sections is little to learn
+# from; the published detector learned from 54 painted cutouts. Train a
+# network on eight of the expert's somata, then train it a little more on
+# the expert's examples with yours added. (Training on yours alone makes a
+# network forget what it learned before.)
 
 # %%
+EXPERT_SOMATA = ["dcvsoma338", "dcvsoma346", "dcvsoma307", "dcvsoma341",
+                 "dcvsoma303", "dcvsoma99", "dcvsoma363", "dcvsoma216"]
+
 if detect is not None:
     import copy
 
-    train_em, train_dcv = detect.sections(
-        cutouts, ["fafbdcvsyn001", "fafbdcvsyn002", "fafbdcvsyn003", "fafbdcvsyn004", "fafbdcvsyn005"]
-    )
+    expert = detect.sections(somata, EXPERT_SOMATA)
     expert_model = detect.unet()
-    detect.train(expert_model, train_em, train_dcv, steps=300)
+    detect.train(expert_model, *expert, steps=300)
     tuned = copy.deepcopy(expert_model)
-    detect.train(tuned, paint_em, my_dcv, steps=100, learning_rate=3e-4)
+    detect.train(tuned, *detect.combine(expert, mine), steps=100, learning_rate=3e-4)
 
-    models = {"your paint only": mine, "expert cutouts": expert_model, "expert, then your paint": tuned}
-    probabilities = {name: detect.predict(model, test_em) for name, model in models.items()}
-    display(pd.DataFrame({name: detect.score(p > 0.5, test_dcv) for name, p in probabilities.items()}).T)
+    models = {"your painting only": yours, "expert's somata": expert_model,
+              "expert's, plus yours": tuned}
+    display(pd.DataFrame({name: detect.evaluate(m, somata, TEST_SOMATA) for name, m in models.items()}).T)
 
 # %% [markdown]
 # **Your turn.** Each network outputs a probability; we called everything
-# above 0.5 a DCV. For the fine-tuned network, score thresholds from 0.5 to
-# 0.98. Which gives the best F1, and what do you trade as it rises?
+# above 0.5 a DCV. For each network, find the threshold (0.5 to 0.95) with
+# the best F1. Does adding your painting still help at the best threshold?
 
 # %%
 # SOLUTION
 if detect is not None:
-    tuned_p = probabilities["expert, then your paint"]
-    display(pd.DataFrame({t: detect.score(tuned_p > t, test_dcv) for t in [0.5, 0.8, 0.9, 0.95, 0.98]}).T)
+    best = {}
+    for name, model in models.items():
+        scores = pd.DataFrame({t: detect.evaluate(model, somata, TEST_SOMATA, t) for t in [0.5, 0.7, 0.8, 0.9, 0.95]}).T
+        best[name] = scores["F1"].astype(float).idxmax(), scores["F1"].max()
+    display(pd.DataFrame(best, index=["best threshold", "F1"]).T)
 # END SOLUTION
 
 # %% [markdown]
 # **Discuss.** Where did you and the expert disagree, and who was right?
-# Look at the blue outlines with no yellow partner: are they all mistakes?
-# Objects under 50 nm were dropped from the expert's ground truth, and anyone
-# painting thousands of vesicles misses some. Ground truth is a human
-# prediction, with its own error rate.
+# Somata differ: some hold hundreds of DCVs per section, others a handful.
+# Is one painted soma enough to teach the network that range? Ground truth is
+# a human prediction too, with its own error rate.
 #
-# > **Going further.** Paint a second cell (change `PAINT_CELL`) and train
-# > on both. The published detector was run over both brains; its output is
-# > the `dcv_density` column from task 4. Skill: `dcv-data`.
+# > **Going further.** Paint a second soma (change `PAINT_SOMA`) and add it.
+# > The published detector was run over both brains; its output is the
+# > `dcv_density` column from task 4. Skill: `dcv-data`.
 
 # %% [markdown]
 # ## What next

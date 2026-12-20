@@ -19,6 +19,8 @@ function render({ model, el }) {
   const [depth, height, width] = model.get("shape");
   const scale = model.get("scale");
   const em = new Uint8Array(model.get("em").buffer);
+  const region = model.get("region");
+  const outline = region && region.byteLength ? new Uint8Array(region.buffer) : null;
   const mask = new Uint8Array(depth * height * width);
   const start = model.get("mask");
   if (start && start.byteLength === mask.length) mask.set(new Uint8Array(start.buffer));
@@ -56,6 +58,8 @@ function render({ model, el }) {
       const v = em[offset + i], p = 4 * i;
       if (mask[offset + i]) {          // painted: blend with yellow
         pixels.data[p] = 0.5 * v + 127; pixels.data[p + 1] = 0.5 * v + 100; pixels.data[p + 2] = 0.5 * v;
+      } else if (outline && outline[offset + i]) {   // edge of the region to paint: cyan
+        pixels.data[p] = 0; pixels.data[p + 1] = 200; pixels.data[p + 2] = 255;
       } else {
         pixels.data[p] = v; pixels.data[p + 1] = v; pixels.data[p + 2] = v;
       }
@@ -112,8 +116,11 @@ class Painter(anywidget.AnyWidget):
         The sections to paint.
     labels : array of the same shape, optional
         A mask to start from, for example someone else's painting.
-    scale : int
-        Screen pixels per image pixel. Use 2 for small DCVs.
+    region : array of the same shape, optional
+        Where to paint (for example the soma). Its edge is drawn in cyan.
+    scale : float, optional
+        Screen pixels per image pixel. By default the image is about 900
+        pixels wide on screen.
     """
 
     _esm = _ESM
@@ -121,18 +128,29 @@ class Painter(anywidget.AnyWidget):
     em = traitlets.Bytes().tag(sync=True)
     # The browser sends the mask back as a memoryview; keep it as bytes.
     mask = traitlets.Bytes().tag(sync=True, from_json=lambda value, widget: bytes(value))
+    region = traitlets.Bytes(b"").tag(sync=True)
     shape = traitlets.List(traitlets.Int()).tag(sync=True)
-    scale = traitlets.Int(2).tag(sync=True)
+    scale = traitlets.Float(2.0).tag(sync=True)
     brush = traitlets.Int(4).tag(sync=True)
 
-    def __init__(self, em: np.ndarray, labels: np.ndarray | None = None, scale: int = 2, brush: int = 4):
+    def __init__(self, em: np.ndarray, labels: np.ndarray | None = None,
+                 region: np.ndarray | None = None, scale: float | None = None, brush: int = 4):
         em = np.asarray(em)
         if em.ndim == 2:
             em = em[None]
         em = np.ascontiguousarray(em, dtype=np.uint8)
         start = np.zeros(em.shape, np.uint8) if labels is None else np.asarray(labels, np.uint8).reshape(em.shape)
-        super().__init__(em=em.tobytes(), mask=np.ascontiguousarray(start).tobytes(),
-                         shape=list(em.shape), scale=scale, brush=brush)
+        edge = b""
+        if region is not None:
+            from scipy import ndimage
+
+            inside = np.asarray(region, bool).reshape(em.shape)
+            edge = np.stack([r & ~ndimage.binary_erosion(r, iterations=2) for r in inside])
+            edge = np.ascontiguousarray(edge, dtype=np.uint8).tobytes()
+        if scale is None:
+            scale = min(2.0, 900 / em.shape[2])
+        super().__init__(em=em.tobytes(), mask=np.ascontiguousarray(start).tobytes(), region=edge,
+                         shape=list(em.shape), scale=float(scale), brush=brush)
 
     @property
     def labels(self) -> np.ndarray:
