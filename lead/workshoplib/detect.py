@@ -1,9 +1,11 @@
 """Task 7: detect dense core vesicles (DCVs) in EM images with a small network.
 
 The ground truth comes from the DCV deposit on Harvard Dataverse
-(doi:10.7910/DVN/AJTJKJ): EM cutouts of whole cells in which every DCV was
-painted by hand in WEBKNOSSOS. We train a small 2D U-Net on some cutouts and
-score it on one it has not seen, counting DCVs found, missed and invented.
+(doi:10.7910/DVN/AJTJKJ): EM cutouts in which every DCV was painted by hand in
+WEBKNOSSOS. By default we use the 46 FAFB cell bodies (somata), each with a
+mask of the soma; only DCVs inside the soma were painted, so training and
+scoring look only there. We train a small 2D U-Net on some somata and score it
+on others, counting DCVs found, missed and invented.
 
 Needs the `detect` environment (`pixi install -e detect`), which adds PyTorch
 and zarr. Runs on a CPU in a few minutes; faster on a GPU.
@@ -21,39 +23,52 @@ from scipy import ndimage
 
 from .data import DATAVERSE_FILE_URL, data_dir, download
 
-# Hand-painted whole-cell cutouts (EM at volumes/em, paint at volumes/dcv_annot,
-# both indexed z, y, x; 8 x 8 x 40 nm voxels for FAFB, 16 x 16 x 45 nm for BANC).
-GROUND_TRUTH_FILE_IDS = {"fafb_783": 14482830, "banc_888": 14482831}
+# Hand-painted cutouts (EM at volumes/em, paint at volumes/dcv_annot, both
+# indexed z, y, x; 8 x 8 x 40 nm voxels for FAFB, 16 x 16 x 45 nm for BANC).
+# "soma": cell bodies, 6 sections each, with a soma mask at volumes/cell_seg
+# (FAFB 383 MB, BANC 1.4 GB). "cell": whole fields of view of neuropil.
+GROUND_TRUTH_FILE_IDS = {
+    "fafb_783": {"soma": 14482832, "cell": 14482830},
+    "banc_888": {"soma": 14482829, "cell": 14482831},
+}
 
 # A painted DCV smaller than this (in pixels of one section) is treated as noise.
 MIN_DCV_PIXELS = 10
 
 
-def load_ground_truth(dataset: str = "fafb_783") -> dict[str, dict[str, np.ndarray]]:
-    """Download and open the painted cutouts: {name: {"em": ..., "dcv": ...}}.
+def load_ground_truth(dataset: str = "fafb_783", kind: str = "soma") -> dict[str, dict[str, np.ndarray]]:
+    """Download and open the painted cutouts: {name: {"em", "dcv", "cell"}}.
 
-    `em` is uint8 (z, y, x); `dcv` is a boolean array of the same shape, True
-    where a person painted a DCV.
+    `em` is uint8 (z, y, x). `dcv` is True where a person painted a DCV.
+    `cell` is True where painting was done: inside the soma for "soma"
+    cutouts (each is cropped to its soma), everywhere for "cell" cutouts.
     """
     import zarr
 
-    if dataset not in GROUND_TRUTH_FILE_IDS:
-        raise ValueError(f"Choose one of: {', '.join(GROUND_TRUTH_FILE_IDS)}.")
-    folder = data_dir() / dataset / "dcv_ground_truth"
+    if dataset not in GROUND_TRUTH_FILE_IDS or kind not in ("soma", "cell"):
+        raise ValueError(f"Choose a dataset from {', '.join(GROUND_TRUTH_FILE_IDS)} and kind 'soma' or 'cell'.")
+    folder = data_dir() / dataset / f"dcv_ground_truth_{kind}"
     archive = download(
-        DATAVERSE_FILE_URL.format(file_id=GROUND_TRUTH_FILE_IDS[dataset]),
-        data_dir() / dataset / f"{dataset}_dcv_ground_truth_cell.zip",
+        DATAVERSE_FILE_URL.format(file_id=GROUND_TRUTH_FILE_IDS[dataset][kind]),
+        data_dir() / dataset / f"{dataset}_dcv_ground_truth_{kind}.zip",
     )
     if not folder.exists():
         with zipfile.ZipFile(archive) as opened:
             opened.extractall(folder)
     cutouts = {}
     for path in sorted(Path(folder).rglob("*.zarr")):
-        group = zarr.open_group(str(path), mode="r")
-        cutouts[path.stem] = {
-            "em": group["volumes/em"][:],
-            "dcv": group["volumes/dcv_annot"][:] > 0,
-        }
+        volumes = zarr.open_group(str(path), mode="r")["volumes"]
+        em = np.asarray(volumes["em"][:])
+        dcv = np.asarray(volumes["dcv_annot"][:]) > 0
+        if "cell_seg" in volumes:
+            cell = np.asarray(volumes["cell_seg"][:]) > 0
+            _, ys, xs = np.nonzero(cell)
+            box = (slice(None), slice(max(ys.min() - 16, 0), ys.max() + 17),
+                   slice(max(xs.min() - 16, 0), xs.max() + 17))
+            em, dcv, cell = em[box], dcv[box], cell[box]
+        else:
+            cell = np.ones(em.shape, dtype=bool)
+        cutouts[path.stem] = {"em": em, "dcv": dcv & cell, "cell": cell}
     return cutouts
 
 
@@ -73,12 +88,23 @@ def show(em: np.ndarray, *masks: np.ndarray, names=("painted",), title: str = ""
     return figure
 
 
-def sections(cutouts: dict, names: list[str]) -> tuple[np.ndarray, np.ndarray]:
-    """Stack every section of the named cutouts, cropped to a common size."""
-    size = min(min(cutouts[n]["em"].shape[1:]) for n in names)
-    em = np.concatenate([cutouts[n]["em"][:, :size, :size] for n in names])
-    dcv = np.concatenate([cutouts[n]["dcv"][:, :size, :size] for n in names])
-    return em, dcv
+def sections(cutouts: dict, names: list[str]) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Stack every section of the named cutouts, padded to a common size.
+
+    Returns em, dcv and cell; padding is outside the cell, so it is ignored.
+    """
+    return combine(*[tuple(cutouts[n][key] for key in ("em", "dcv", "cell")) for n in names])
+
+
+def combine(*stacks: tuple[np.ndarray, ...]) -> tuple[np.ndarray, ...]:
+    """Join (em, dcv, cell) stacks of different sizes, padding outside the cell."""
+    height = max(stack[0].shape[1] for stack in stacks)
+    width = max(stack[0].shape[2] for stack in stacks)
+
+    def pad(array):
+        return np.pad(array, ((0, 0), (0, height - array.shape[1]), (0, width - array.shape[2])))
+
+    return tuple(np.concatenate([pad(stack[k]) for stack in stacks]) for k in range(3))
 
 
 def unet(width: int = 16):
@@ -121,14 +147,16 @@ def device():
     return "cuda" if torch.cuda.is_available() else "cpu"
 
 
-def train(model, em: np.ndarray, dcv: np.ndarray, steps: int = 400, patch: int = 128,
-          batch: int = 16, seed: int = 0, learning_rate: float = 1e-3) -> pd.Series:
+def train(model, em: np.ndarray, dcv: np.ndarray, cell: np.ndarray | None = None,
+          steps: int = 400, patch: int = 128, batch: int = 16, seed: int = 0,
+          learning_rate: float = 1e-3) -> pd.Series:
     """Train on random patches of the sections; return the loss at each step.
 
     DCVs cover about 1% of the image, so DCV pixels are weighted up (5 times)
     in the loss; otherwise the network learns to say "no DCV" everywhere. A
     larger weight finds more DCVs but invents many more.
 
+    Only pixels inside `cell` count, because nothing outside it was painted.
     Training an already trained model again on new examples, with a lower
     `learning_rate`, fine-tunes it.
     """
@@ -136,27 +164,34 @@ def train(model, em: np.ndarray, dcv: np.ndarray, steps: int = 400, patch: int =
 
     rng = np.random.default_rng(seed)
     torch.manual_seed(seed)
-    model = model.to(device()).train()
-    optimiser = torch.optim.Adam(model.parameters(), lr=learning_rate)
+    if cell is None:
+        cell = np.ones(em.shape, dtype=bool)
+    dcv = dcv & cell
     if not dcv.any():
         raise ValueError("Nothing is painted: paint some DCVs first.")
-    patch = min(patch, (min(em.shape[1:]) - 1) // 4 * 4)
-    weight = torch.tensor([(1 - dcv.mean()) / dcv.mean()], device=device()).clamp(max=5)
-    loss_function = torch.nn.BCEWithLogitsLoss(pos_weight=weight)
-    losses = []
+    model = model.to(device()).train()
+    optimiser = torch.optim.Adam(model.parameters(), lr=learning_rate)
     n, height, width = em.shape
+    patch = min(patch, (min(height, width) - 1) // 4 * 4)
+    share = dcv.sum() / cell.sum()
+    weight = torch.tensor([(1 - share) / share], device=device()).clamp(max=5)
+    loss_function = torch.nn.BCEWithLogitsLoss(pos_weight=weight, reduction="none")
+    # Patch corners whose patch centre lies inside the cell.
+    zc, yc, xc = np.nonzero(cell[:, patch // 2: height - patch // 2, patch // 2: width - patch // 2])
+    losses = []
     for _ in range(steps):
-        z = rng.integers(0, n, batch)
-        y = rng.integers(0, height - patch, batch)
-        x = rng.integers(0, width - patch, batch)
+        pick = rng.integers(0, len(zc), batch)
+        z, y, x = zc[pick], yc[pick], xc[pick]
         images = np.stack([em[k, j:j + patch, i:i + patch] for k, j, i in zip(z, y, x)])
         labels = np.stack([dcv[k, j:j + patch, i:i + patch] for k, j, i in zip(z, y, x)])
-        # Random flips and rotations: the network should not care which way is up.
+        inside = np.stack([cell[k, j:j + patch, i:i + patch] for k, j, i in zip(z, y, x)])
+        # Random rotations: the network should not care which way is up.
         turns = rng.integers(0, 4)
-        images, labels = np.rot90(images, turns, (1, 2)), np.rot90(labels, turns, (1, 2))
+        images, labels, inside = (np.rot90(a, turns, (1, 2)) for a in (images, labels, inside))
         images_t = torch.from_numpy(images.copy()).float().div(255).unsqueeze(1).to(device())
         labels_t = torch.from_numpy(labels.copy()).float().unsqueeze(1).to(device())
-        loss = loss_function(model(images_t), labels_t)
+        inside_t = torch.from_numpy(inside.copy()).float().unsqueeze(1).to(device())
+        loss = (loss_function(model(images_t), labels_t) * inside_t).sum() / inside_t.sum().clamp(min=1)
         optimiser.zero_grad()
         loss.backward()
         optimiser.step()
@@ -169,14 +204,27 @@ def predict(model, em: np.ndarray) -> np.ndarray:
     import torch
 
     model = model.to(device()).eval()
-    size = (min(em.shape[1:]) // 4) * 4  # the U-Net halves the image twice
+    n, height, width = em.shape
+    padded = np.pad(em, ((0, 0), (0, -height % 4), (0, -width % 4)), mode="reflect")
     out = np.zeros(em.shape, dtype=np.float32)
     with torch.no_grad():
-        for k in range(em.shape[0]):
-            image = torch.from_numpy(em[k:k + 1, :size, :size].copy()).float().div(255)
+        for k in range(n):
+            image = torch.from_numpy(padded[k:k + 1].copy()).float().div(255)
             logits = model(image.unsqueeze(0).to(device()))
-            out[k, :size, :size] = torch.sigmoid(logits)[0, 0].cpu().numpy()
+            out[k] = torch.sigmoid(logits)[0, 0, :height, :width].cpu().numpy()
     return out
+
+
+def evaluate(model, cutouts: dict, names: list[str], threshold: float = 0.5) -> pd.Series:
+    """Predict on the named cutouts and score inside each cell, summed over all."""
+    total = None
+    for name in names:
+        cut = cutouts[name]
+        predicted = (predict(model, cut["em"]) > threshold) & cut["cell"]
+        result = score(predicted, cut["dcv"])[["found", "missed", "invented"]].astype(int)
+        total = result if total is None else total + result
+    found, missed, invented = total["found"], total["missed"], total["invented"]
+    return _summary(found, missed, invented)
 
 
 def objects(mask: np.ndarray) -> list[np.ndarray]:
@@ -213,9 +261,13 @@ def score(predicted: np.ndarray, painted: np.ndarray, distance: float = 4.0) -> 
         found += matched
         missed += len(t) - matched
         invented += len(p) - matched
+    return _summary(found, missed, invented)
+
+
+def _summary(found: int, missed: int, invented: int) -> pd.Series:
     precision = found / max(found + invented, 1)
     recall = found / max(found + missed, 1)
     f1 = 2 * precision * recall / max(precision + recall, 1e-9)
-    return pd.Series({"found": found, "missed": missed, "invented": invented,
+    return pd.Series({"found": int(found), "missed": int(missed), "invented": int(invented),
                       "precision": round(precision, 3), "recall": round(recall, 3), "F1": round(f1, 3)},
                      dtype=object)

@@ -15,7 +15,7 @@ is a full run with every table and plot, readable on GitHub.
 | 4 | Predictions: transmitters and dense core vesicles | 13 |
 | 5 | Influence | 16 |
 | 6 | Another animal: *C. elegans* | 10 |
-| 7 | Paint DCVs in EM, train a detector on your painting, run it on another cell; wrap-up | 20 |
+| 7 | Paint DCVs in a cell body, train a detector on your painting, run it on other cell bodies; wrap-up | 20 |
 
 The selection is made in two lines:
 
@@ -91,7 +91,8 @@ the synapse check in task 2 is skipped.
 
 Task 7 needs the optional `detect` environment (`pixi install -e detect`),
 which adds PyTorch, zarr and anywidget. Without it the task's cells are
-skipped. Students paint in the notebook with a small widget
+skipped. Students paint DCVs in one cell body with a small widget
 (`workshoplib/paint.py`) that works in JupyterLab, VS Code and Colab. The
-expert ground truth (76 MB of hand-painted FAFB cutouts) comes from the DCV
-deposit on Harvard Dataverse.
+expert ground truth (46 hand-painted FAFB somata, 383 MB) comes from the DCV
+deposit on Harvard Dataverse. Training takes about 6 minutes on a CPU, seconds
+on a GPU.
