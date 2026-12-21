@@ -64,7 +64,7 @@ DATAVERSE_FILE_URL = "https://dataverse.harvard.edu/api/access/datafile/{file_id
 DCV_TABLE_FILE_IDS = {"banc_888": 14498678, "fafb_783": 14498679}
 
 
-def download(url: str, local_path: Path) -> Path:
+def download(url: str, local_path: Path, progress_bar: bool = True) -> Path:
     """Download `url` to `local_path` unless the file is already there.
 
     A download is written to a temporary name and renamed when complete, so an
@@ -83,7 +83,8 @@ def download(url: str, local_path: Path) -> Path:
         compressed = response.headers.get("content-encoding", "identity") != "identity"
         total_bytes = 0 if compressed else int(response.headers.get("content-length", 0))
         with open(partial_path, "wb") as handle, tqdm(
-            total=total_bytes, unit="B", unit_scale=True, desc=local_path.name
+            total=total_bytes, unit="B", unit_scale=True, desc=local_path.name,
+            disable=not progress_bar,
         ) as progress:
             for chunk in response.iter_content(chunk_size=1 << 20):
                 handle.write(chunk)

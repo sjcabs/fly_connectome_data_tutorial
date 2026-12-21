@@ -34,6 +34,8 @@
 # is short and commented; open the source to see how it works.
 
 # %%
+import importlib.util
+
 import pandas as pd
 
 from workshoplib import load_meta, select_neurons
@@ -41,6 +43,11 @@ from workshoplib.select import list_presets
 from workshoplib import connectivity, influence, morphology, other_species, plotting, predictions
 
 pd.set_option("display.max_rows", 30)
+
+# Task 7 needs 383 MB of EM images: start that download now, in the background.
+if importlib.util.find_spec("torch"):
+    from workshoplib.detect import prefetch_ground_truth
+    prefetch_ground_truth("fafb_783")
 
 # %% [markdown]
 # ## Task 1 · Choose your neurons
@@ -497,15 +504,14 @@ plotting.plot_matrix(worm_matrix, title="C. elegans: share of each group's input
 #
 # The images are 46 FAFB cell bodies (somata) from the DCV deposit on Harvard
 # Dataverse, 6 sections each. An expert painted every DCV inside each soma,
-# in WEBKNOSSOS. Pixels are 8 nm across; sections are 40 nm thick. The first
-# run downloads 383 MB.
+# in WEBKNOSSOS. Pixels are 8 nm across; sections are 40 nm thick. The
+# images (383 MB) began downloading when you ran the first cell; if that has
+# not finished, the next cell waits for it.
 #
 # This task needs the `detect` environment (`pixi install -e detect`, which
 # adds PyTorch). Without it the cells below are skipped.
 
 # %%
-import importlib.util
-
 if importlib.util.find_spec("torch") and importlib.util.find_spec("zarr"):
     from workshoplib import detect
     from workshoplib.paint import Painter
