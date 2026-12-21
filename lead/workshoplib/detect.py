@@ -13,6 +13,7 @@ and zarr. Runs on a CPU in a few minutes; faster on a GPU.
 
 from __future__ import annotations
 
+import threading
 import zipfile
 from pathlib import Path
 
@@ -36,6 +37,57 @@ GROUND_TRUTH_FILE_IDS = {
 MIN_DCV_PIXELS = 10
 
 
+def fetch_ground_truth(dataset: str = "fafb_783", kind: str = "soma", progress_bar: bool = True) -> Path:
+    """Download and unzip the painted cutouts once; return their folder."""
+    if dataset not in GROUND_TRUTH_FILE_IDS or kind not in ("soma", "cell"):
+        raise ValueError(f"Choose a dataset from {', '.join(GROUND_TRUTH_FILE_IDS)} and kind 'soma' or 'cell'.")
+    folder = data_dir() / dataset / f"dcv_ground_truth_{kind}"
+    if folder.exists():
+        return folder
+    archive = download(
+        DATAVERSE_FILE_URL.format(file_id=GROUND_TRUTH_FILE_IDS[dataset][kind]),
+        data_dir() / dataset / f"{dataset}_dcv_ground_truth_{kind}.zip",
+        progress_bar=progress_bar,
+    )
+    # Unzip to a temporary folder and rename it when complete, so an
+    # interrupted unzip never leaves half a folder behind.
+    partial = folder.with_name(folder.name + ".part")
+    with zipfile.ZipFile(archive) as opened:
+        opened.extractall(partial)
+    partial.rename(folder)
+    return folder
+
+
+_prefetches: dict[tuple[str, str], threading.Thread] = {}
+
+
+def prefetch_ground_truth(dataset: str = "fafb_783", kind: str = "soma") -> None:
+    """Start downloading the painted cutouts in the background.
+
+    The FAFB somata are 383 MB. Call this early in the session so that the
+    download is finished by the time task 7 needs it; the notebook keeps
+    running meanwhile.
+    """
+    key = (dataset, kind)
+    if (data_dir() / dataset / f"dcv_ground_truth_{kind}").exists():
+        return
+    if key in _prefetches and _prefetches[key].is_alive():
+        return
+    thread = threading.Thread(
+        target=_quietly, args=(fetch_ground_truth, dataset, kind, False), daemon=True
+    )
+    thread.start()
+    _prefetches[key] = thread
+
+
+def _quietly(function, *arguments):
+    # A failed background download is retried, with errors shown, by load_ground_truth.
+    try:
+        function(*arguments)
+    except Exception:
+        pass
+
+
 def load_ground_truth(dataset: str = "fafb_783", kind: str = "soma") -> dict[str, dict[str, np.ndarray]]:
     """Download and open the painted cutouts: {name: {"em", "dcv", "cell"}}.
 
@@ -45,16 +97,11 @@ def load_ground_truth(dataset: str = "fafb_783", kind: str = "soma") -> dict[str
     """
     import zarr
 
-    if dataset not in GROUND_TRUTH_FILE_IDS or kind not in ("soma", "cell"):
-        raise ValueError(f"Choose a dataset from {', '.join(GROUND_TRUTH_FILE_IDS)} and kind 'soma' or 'cell'.")
-    folder = data_dir() / dataset / f"dcv_ground_truth_{kind}"
-    archive = download(
-        DATAVERSE_FILE_URL.format(file_id=GROUND_TRUTH_FILE_IDS[dataset][kind]),
-        data_dir() / dataset / f"{dataset}_dcv_ground_truth_{kind}.zip",
-    )
-    if not folder.exists():
-        with zipfile.ZipFile(archive) as opened:
-            opened.extractall(folder)
+    running = _prefetches.get((dataset, kind))
+    if running is not None and running.is_alive():
+        print("Waiting for the download started at the top of the notebook...")
+        running.join()
+    folder = fetch_ground_truth(dataset, kind)
     cutouts = {}
     for path in sorted(Path(folder).rglob("*.zarr")):
         volumes = zarr.open_group(str(path), mode="r")["volumes"]

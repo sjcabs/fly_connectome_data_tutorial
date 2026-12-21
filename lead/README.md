@@ -53,6 +53,10 @@ pixi run data         # download the metadata tables (about 70 MB)
 pixi run lab          # open the notebook in JupyterLab
 ```
 
+For task 7, `pixi run -e detect data-detect` downloads its EM images
+(383 MB) ahead of time. Otherwise the notebook's first cell starts that
+download in the background.
+
 On the course virtual machines this is already done for you. Data is kept in
 `~/sjcabs_connectome_data`; set `WORKSHOP_DATA_DIR` to put it somewhere else.
 
