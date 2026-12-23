@@ -1,15 +1,17 @@
 """Other animals: the same table layout, a different nervous system.
 
 The C. elegans hermaphrodite connectome (Cook et al. 2019, Nature) ships with
-the OpenWorm `cect` package, so it needs no download. We put it into the same
-metadata and edgelist layout as the fly data, so the code from the earlier
-tasks works on it unchanged.
+the OpenWorm `cect` package. The Platynereis larva (Verasztó et al. 2025,
+eLife) ships with workshoplib as two small CSVs. Neither needs a download. We
+put each into the same metadata and edgelist layout as the fly data, so the
+code from the earlier tasks works on it unchanged.
 """
 
 from __future__ import annotations
 
 import contextlib
 import io
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -59,4 +61,29 @@ def load_celegans() -> tuple[pd.DataFrame, pd.DataFrame]:
     meta = pd.DataFrame({"id": names})
     meta["cell_type"] = meta["id"]
     meta["super_class"] = meta["id"].map(kind)
+    return meta, edges
+
+
+DATA = Path(__file__).parent / "data"
+
+
+def load_platynereis() -> tuple[pd.DataFrame, pd.DataFrame]:
+    """The three-day-old Platynereis dumerilii larva: (meta, edges).
+
+    Whole body, from Verasztó et al. (2025, eLife): 2,675 skeletons and
+    26,881 synapses, exported from the authors' compendium by
+    dev/build_platynereis_tables.py. Small enough to ship with workshoplib.
+
+    meta has one row per skeleton: id (its CATMAID skeleton id), name,
+    cell_type (blank where the cell is not typed), cell_class (e.g. muscle,
+    gland cell), super_class (sensory, interneuron, motor, effector, other,
+    or fragment for skeletons without a cell body), segment (episphere,
+    segment_0 to segment_3, pygidium), side and transmitter.
+    edges has pre, post, count, norm and post_total, as for the fly.
+    """
+    meta = pd.read_csv(DATA / "platynereis_meta.csv")
+    edges = pd.read_csv(DATA / "platynereis_edges.csv")
+    post_total = edges.groupby("post")["count"].sum()
+    edges["post_total"] = edges["post"].map(post_total).astype(int)
+    edges["norm"] = edges["count"] / edges["post_total"]
     return meta, edges
