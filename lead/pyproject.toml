@@ -11,6 +11,9 @@ requires-python = ">=3.11"
 [tool.setuptools]
 packages = ["workshoplib"]
 
+[tool.setuptools.package-data]
+workshoplib = ["data/*.csv"]
+
 [tool.pytest.ini_options]
 markers = ["slow: runs the whole notebook (about a minute per case)"]
 addopts = "-m 'not slow'"

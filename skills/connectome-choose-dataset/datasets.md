@@ -29,7 +29,7 @@ BANC also publishes precomputed influence tables under `banc_888/influence/`.
 |---|---|---|
 | *C. elegans* hermaphrodite | whole animal, 302 neurons; ships with the OpenWorm `cect` package | Cook et al. 2019 |
 | *Drosophila* first-instar larva | brain, about 3,000 neurons | Winding et al. 2023 |
-| *Platynereis dumerilii* three-day larva | whole body | Verasztó et al. 2025 |
+| *Platynereis dumerilii* three-day larva | whole body, 2,675 skeletons: 1,627 neurons plus their muscle and gland targets; ships with `workshoplib` (`load_platynereis`) | Verasztó et al. 2025 |
 | Mouse visual cortex (MICrONS) | 1 mm³ of cortex, about 75,000 neurons with matched calcium imaging; reading it needs a free CAVE login | MICrONS Consortium 2025 |
 
 Full references and DOIs are in [`../connectome-citation/references.bib`](../connectome-citation/references.bib).
