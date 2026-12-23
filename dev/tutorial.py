@@ -484,8 +484,55 @@ plotting.plot_matrix(worm_matrix, title="C. elegans: share of each group's input
 # Sensory neurons feed interneurons, which feed motor neurons and muscle.
 # Same layout as the fly, with 500 times fewer neurons.
 #
+# Now a segmented animal. The three-day-old larva of the marine annelid
+# *Platynereis dumerilii* was reconstructed whole, neurons, muscles, glands
+# and cilia included (Verasztó et al. 2025): 2,675 skeletons, 26,881
+# synapses. It ships with `workshoplib`, so no download.
+
+# %%
+pdu_meta, pdu_edges = other_species.load_platynereis()
+print(f"{len(pdu_meta):,} skeletons, {pdu_edges['count'].sum():,} synapses")
+pdu_meta["super_class"].value_counts()
+
+# %% [markdown]
+# **Your turn.** The larva swims towards light, steered by its eyes. Which
+# cell types do the photoreceptors (`cell_type == "PRC"`) talk to? Sum
+# their output synapses by postsynaptic cell type.
+
+# %%
+# SOLUTION
+prc = pdu_meta.loc[pdu_meta["cell_type"] == "PRC", "id"]
+prc_out = pdu_edges[pdu_edges["pre"].isin(prc)].merge(
+    pdu_meta, left_on="post", right_on="id")
+prc_out.groupby(["cell_type", "super_class"])["count"].sum().sort_values(ascending=False).head()
+# END SOLUTION
+
+# %% [markdown]
+# Almost everything goes to one interneuron type, IN1: a short, dedicated
+# eye circuit. Now group the whole body by segment. Skeletons without a
+# cell body (`fragment`) have no segment, so leave them out.
+
+# %%
+segments = ["episphere", "segment_0", "segment_1", "segment_2", "segment_3", "pygidium"]
+cells = pdu_meta[pdu_meta["segment"].isin(segments)]
+pdu_edges["pre_selected"] = pdu_edges["pre"].isin(cells["id"])
+pdu_edges["post_selected"] = pdu_edges["post"].isin(cells["id"])
+segment_matrix = connectivity.group_matrix(pdu_edges, cells, by="segment")
+segment_matrix = segment_matrix.reindex(index=segments, columns=segments, fill_value=0)
+plotting.plot_matrix(segment_matrix, title="Platynereis: share of each segment's input")
+
+# %% [markdown]
+# The diagonal is bright: segments 1 to 3 and the tail (pygidium) take most
+# of their input from themselves, a little from their neighbours. A
+# segmented body gets a segmented nervous system. Two exceptions: the head
+# (episphere) feeds every segment, and the small segment_0 is driven by the
+# head and segment_1 rather than by itself.
+#
+# **Discuss.** The fly's ventral nerve cord also has one neuromere per leg
+# pair. What would you group BANC's neurons by to ask the same question?
+#
 # > **Going further.** Skill: `connectome-other-species` (larval fly,
-# > *Platynereis*, mouse visual cortex from MICrONS, and where to get each).
+# > mouse visual cortex from MICrONS, and where to get each).
 
 # %% [markdown]
 # ## Task 7 · Find features in the images yourself

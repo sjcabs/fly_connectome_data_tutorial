@@ -204,14 +204,15 @@ fitImage(s, "effectors.png", { x: 8.2, y: 1.7, w: 4.5, h: 4.9 }, "effectors reac
 credit(s, CREDIT + "; right: tutorial_completed.ipynb");
 s.addNotes("Haltere afferents reach wing and neck motor neurons in one synapse, and the compass through an ascending neuron. PFL2 and PFL3 supply ~5% of DNa03 and DNb01 input in BANC and the male CNS.");
 
-s = content("Tasks", "task 6 · another animal", "same tables, same code");
-fitImage(s, "worm.png", { x: 6.0, y: 1.7, w: 6.7, h: 5.1 }, "C. elegans connectivity by class");
-stat(s, "302", "neurons in C. elegans (Cook et al. 2019)", { x: M, y: 1.9, w: 5.0, h: 1.3 });
+s = content("Tasks", "task 6 · other animals", "same tables, same code");
+fitImage(s, "worm.png", { x: 6.0, y: 1.6, w: 6.7, h: 2.6 }, "C. elegans connectivity by class");
+fitImage(s, "platynereis.png", { x: 6.0, y: 4.3, w: 6.7, h: 2.6 }, "Platynereis connectivity by segment");
+stat(s, "302 · 1,627", "neurons in C. elegans (Cook et al. 2019) and the Platynereis larva (Verasztó et al. 2025)", { x: M, y: 1.9, w: 5.2, h: 1.5 });
 idea(s,
-  ["Input shares vary less between animals than raw counts"],
+  ["Input shares vary less between animals than raw counts", "A segmented body wires segment by segment"],
   ["One connectome is n = 2: check both hemispheres", "Compare animals by share, not count"],
-  { x: M, y: 3.5, w: 5.2, h: 3.3 });
-s.addNotes("Haltere afferents make 3x as many synapses onto wing motor neurons in MANC as in BANC, but a similar share of input (1.5% and 1.3%).");
+  { x: M, y: 3.6, w: 5.2, h: 3.3 });
+s.addNotes("Haltere afferents make 3x as many synapses onto wing motor neurons in MANC as in BANC, but a similar share of input (1.5% and 1.3%). Platynereis: the three-day larva, whole body, 2,675 skeletons and 26,881 synapses; segments 1 to 3 and the pygidium take most input from themselves, the head feeds every segment. Photoreceptors send almost all output to IN1.");
 
 s = content("Tasks", "task 7 · find features yourself", "every prediction started as painted examples");
 fitImage(s, "dcv_detect.png", { x: 7.4, y: 1.7, w: 5.3, h: 5.1 }, "DCV detection on a held-out cell");

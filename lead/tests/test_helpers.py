@@ -19,6 +19,19 @@ def test_celegans_tables_are_consistent():
     assert ("VA8", "AVAL") not in pairs.index
 
 
+def test_platynereis_tables_match_the_paper():
+    meta, edges = other_species.load_platynereis()
+    # Verasztó et al. 2025: 2,675 nodes, 14,066 edges, 26,881 synapses.
+    assert len(meta) == 2675 and meta["id"].is_unique
+    assert len(edges) == 14066 and edges["count"].sum() == 26881
+    assert set(edges["pre"]) | set(edges["post"]) <= set(meta["id"])
+    assert np.allclose(edges.groupby("post")["norm"].sum(), 1)
+    # The eye circuit: photoreceptors drive IN1 interneurons.
+    types = meta.set_index("id")["cell_type"]
+    prc = edges[edges["pre"].map(types) == "PRC"]
+    assert prc.groupby(prc["post"].map(types))["count"].sum().idxmax() == "IN1"
+
+
 def test_group_matrix_normalises_by_group_input():
     meta = pd.DataFrame({"id": list("abcd"), "cell_type": ["X", "X", "Y", "Y"]})
     edges = pd.DataFrame(

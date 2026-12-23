@@ -1,0 +1,2676 @@
+id,name,cell_type,cell_class,super_class,segment,side,transmitter
+992593,Neuron 992594,,,fragment,fragment,other,
+992455,paratroch_I_dl_2,paratroch,multiciliated cell,effector,segment_1,left,
+992446,paratroch_I_dr_1,paratroch,multiciliated cell,effector,segment_1,right,
+992438,paratroch_I_dr_2,paratroch,multiciliated cell,effector,segment_1,right,
+992429,paratroch_II_dl_1,paratroch,multiciliated cell,effector,segment_2,left,
+992419,paratroch_II_dr_1,paratroch,multiciliated cell,effector,segment_2,right,
+992401,paratroch_II_vr_1,paratroch,multiciliated cell,effector,segment_2,right,
+992383,paratroch_II_vr_2,paratroch,multiciliated cell,effector,segment_2,right,
+992374,paratroch_II_vr_4,paratroch,multiciliated cell,effector,segment_2,right,
+992365,paratroch_II_vl_4,paratroch,multiciliated cell,effector,segment_2,left,
+992355,paratroch_II_vl_3,paratroch,multiciliated cell,effector,segment_2,left,
+992344,paratroch_II_vl_2,paratroch,multiciliated cell,effector,segment_2,left,
+992337,paratroch_II_vl_1,paratroch,multiciliated cell,effector,segment_2,left,
+992318,paratroch_III_dl_1; telotroch_dl_1,paratroch,multiciliated cell,effector,segment_3,left,
+992309,paratroch_III_dr_3; telotroch_dr_1,paratroch,multiciliated cell,effector,segment_3,right,
+992139,paratroch_III_vr_3; telotroch_vr_1,paratroch,multiciliated cell,effector,segment_3,right,
+992125,paratroch_III_vr_1; telotroch_vr_2,paratroch,multiciliated cell,effector,segment_3,right,
+992096,paratroch_III_vl_3; telotroch_vl_2,paratroch,multiciliated cell,effector,segment_3,left,
+992087,paratroch_III_vl_2; telotroch_vl_3,paratroch,multiciliated cell,effector,segment_3,left,
+991508,fragment 991508,,,fragment,fragment,other,
+988822,MNheadV_r1,MNheadV,Motoneuron,motor,episphere,right,
+987008,INsplitPB-RF/Ya_sg1r,INsplitPB-RF/Ya,Interneuron,interneuron,segment_1,right,FVRIamide pigment dispersing factor FMRFamide dense cored vesicles
+984413,SNaant_2r,SNaant,Sensory neuron,sensory,episphere,right,dense cored vesicles
+983759,SNaant_1r,SNaant,Sensory neuron,sensory,episphere,right,dense cored vesicles
+982688,SNaant_3r,SNaant,Sensory neuron,sensory,episphere,right,dense cored vesicles
+982115,MNheadV_l2,MNheadV,Motoneuron,motor,episphere,left,
+981467,INsqNSasym_r,INsqNSasym,Interneuron,interneuron,episphere,right,dense cored vesicles
+979707,MUSobP-neuDlong_sg1l4,MUSobP-neuDlong,muscle,effector,segment_1,left,
+979523,fragment 979524,,,fragment,fragment,other,
+962948,INsplit_sg2r luqin-postsynaptic5,,,interneuron,segment_2,right,
+962326,INvnc_r3 962327,,,interneuron,segment_1,right,
+961644,MNVNC_sg2r,,,motor,segment_2,right,
+961337,INcomm_sg2l 961337,,,interneuron,segment_1,left,
+960676,piece 960677-T,,,fragment,fragment,other,
+958099,INcomm_sg2r 958100,,,interneuron,segment_2,right,
+957866,neuron 957867,,,fragment,fragment,other,
+955370,INcommasc_RYa_sg2l,,,interneuron,segment_2,right,
+955074,MNspiderATO-ant_sg2r1,MNspider-ant,Motoneuron,motor,segment_2,right,orexin/allatotropin dense cored vesicles
+955019,VNCATO_sg1l,,,other,segment_1,left,
+954910,MNwave_sg3r1,MNwave,Motoneuron,motor,segment_3,right,
+954295,INsplitATO_sg1r,,,interneuron,segment_1,right,
+945427,MUSlongD_sg1l13,MUSlongD,muscle,effector,segment_1,left,
+945180,INcommasc_sg2r2,,,interneuron,segment_2,right,
+944941,paratroch_I_dl_1,paratroch,multiciliated cell,effector,segment_1,left,
+944377,MUSlongD_sg0l4,MUSlongD,muscle,effector,segment_0,left,
+943540,MUSlongD_sg0l6,MUSlongD,muscle,effector,segment_0,left,
+943145,MUSlongD_sg1l12,MUSlongD,muscle,effector,segment_1,left,
+942898,MUSlongD_sg0l8,MUSlongD,muscle,effector,segment_1,left,
+942233,MUSlongD_sg0l7,MUSlongD,muscle,effector,segment_1,left,
+942028,MUSlongD_sg0l9,MUSlongD,muscle,effector,segment_1,left,
+941766,MUSlongD_sg2l9,MUSlongD,muscle,effector,segment_2,left,
+940601,fragment leucokinin 940602,,,fragment,fragment,other,
+940016,paratroch_II_dl_3,paratroch,multiciliated cell,effector,segment_2,left,
+939008,MUSlongD_sg3l7,MUSlongD,muscle,effector,segment_3,left,
+936192,paratroch_III_dl_3; telotroch_dl_2,paratroch,multiciliated cell,effector,segment_3,left,
+932505,INsplitPB_sg2l3,INsplitPB,Interneuron,interneuron,segment_2,left,FVamide orexin/allatotropin proenkephalin dense cored vesicles
+932287,INipsidesc_sg1l1 932288,,,interneuron,segment_1,left,
+932125,MNring_sg1r6,MNring,Motoneuron,motor,segment_1,right,
+92619,INpro_l1,INpro,Interneuron,interneuron,episphere,left,orexin/allatotropin dense cored vesicles
+923710,INproT2_r2; INpro_r2,INproT2,Interneuron,interneuron,episphere,right,dense cored vesicles
+909450,MUSchae-notAac_sg3r2,MUSchae-notAac,muscle,effector,segment_3,right,
+908068,INcomm-Upcross_sg1r1; INcomm-Uparc_sg1r  ,INcomm-Upcross,Interneuron,interneuron,segment_1,right,dense cored vesicles
+907144,MNpostacic_sg3l1,MNpostacic,Motoneuron,motor,segment_3,left,dense cored vesicles
+907055,MNacic_sg3r,MNacic,Motoneuron,motor,segment_3,right,
+893804,IN 893805,,,interneuron,episphere,right,
+888787,MUSchae-notAac_sg1r3,MUSchae-notAac,muscle,effector,segment_1,right,
+869679,Neuron 869680,,,fragment,fragment,other,
+857325,INpear_r2,INpear,Interneuron,interneuron,episphere,right,dense cored vesicles
+85530,cMNPDF-vcl1,cMNPDF-vcl1,Interneuron,interneuron,episphere,left,dopaminergic pigment dispersing factor dense cored vesicles
+854770,IN_closetoMC3,,,interneuron,episphere,left,
+854174,INZ_r1,INZ,Interneuron,interneuron,episphere,right,dense cored vesicles
+84457,crescentcell,crescentcell,multiciliated cell,effector,episphere,right,dense cored vesicles
+843373,neuron 843374,,,fragment,fragment,other,
+839186,SN 839187,,,sensory,episphere,left,
+837942,SNnuchPDF_l1,SNnuchPDF,Sensory neuron,sensory,episphere,left,pigment dispersing factor dense cored vesicles
+837128,SN-DLSO2_necklace-l,SN-DLSO2,Sensory neuron,sensory,episphere,left,dense cored vesicles
+827510,INcomm-Upcross_sg1l1,INcomm-Upcross,Interneuron,interneuron,segment_1,left,dense cored vesicles
+826675,MN2_l,MN2,Motoneuron,motor,episphere,left,cholinergic dense cored vesicles
+824903,INmeta_sg0r,,,interneuron,segment_0,right,
+813772,IN 813773,,,interneuron,episphere,left,
+813171,IN 813172 peptiderg,,,interneuron,episphere,left,
+81251,SN-IRP2-burs,SN-IRP2-burs,Sensory neuron,sensory,episphere,left,dense cored vesicles
+812240,IN 812241,,,interneuron,episphere,left,
+804282,MUSobA-mpp_sg1r1,MUSobA-mpp,muscle,effector,segment_1,right,
+802199,IN with trunk soma 802200,,,interneuron,segment_1,right,
+802066,INcommasc_sg1l 802067,,,interneuron,segment_1,left,
+801132,INbiax_l,INbiax,Interneuron,interneuron,episphere,left,dense cored vesicles
+798041,INbiax_r,INbiax,Interneuron,interneuron,episphere,right,dense cored vesicles
+796862,SN-DLSO1.2__DLSOr11,SN-DLSO1.2-3,Sensory neuron,sensory,episphere,right,dense cored vesicles
+796391,dsoCR_1r; PDF,hCR,Sensory neuron,sensory,episphere,right,glutamatergic orexin/allatotropin dense cored vesicles
+786570,INMBdev_r 786570,,,interneuron,episphere,right,
+786317,fragment 786318,,,fragment,fragment,other,
+783257,flat-glia_783258,flat-glia,glia cell,effector,episphere,left,
+780915,INdecuss_l 780916,,,interneuron,episphere,left,
+780577,SN-DLSO1.1NP_r,SN-DLSO1.1NP,Sensory neuron,sensory,episphere,right,dense cored vesicles
+776455,INcross_l1; INvc_l1,INcross,Interneuron,interneuron,episphere,left,
+77552,SNaant_3l,SNaant,Sensory neuron,sensory,episphere,left,dense cored vesicles
+77507,SNhook_l,SNhook,Sensory neuron,sensory,episphere,left,
+774258,covercell_1clock,covercell,pigment cell,effector,episphere,left,
+774105,INarc1_r,INarc1,Interneuron,interneuron,episphere,right,dense cored vesicles
+770802,eyespot-PRCR1_r,eyespot-PRCR1,Sensory neuron,sensory,episphere,right,
+768500,INvc_l8,,,interneuron,episphere,left,
+768031,covercell_12clock_ant,covercell,pigment cell,effector,episphere,right,
+766682,INangle_r 766683,,,interneuron,episphere,right,
+766165,eyespot-PRCR1_l,eyespot-PRCR1,Sensory neuron,sensory,episphere,left,
+764615,INipsiasc_sg2l 764616,,,interneuron,segment_2,left,
+762387,INbush 762388,,,interneuron,episphere,right,
+759694,INsplitCR_sg1r2 ,INsplitCR,Interneuron,interneuron,segment_1,right,pigment dispersing factor leucokinin dense cored vesicles
+758871,INipsidesc_sg2r 758872,,,interneuron,segment_2,right,
+758789,SNMB 758790,,,sensory,episphere,left,
+756864,INvc_l7 756865,,,interneuron,episphere,left,
+753721,fragment 753722,,,fragment,fragment,other,
+751490,covercell_9clock_and,covercell,pigment cell,effector,episphere,right,
+7501,PRC_al4,PRC,Sensory neuron,sensory,episphere,left,glutamatergic
+746037,covercell_8clock,covercell,pigment cell,effector,episphere,right,
+74477,INexsn_l,INexsn,Interneuron,interneuron,episphere,left,
+73954,INdc_l1,INdc,Interneuron,interneuron,episphere,left,
+738760,antPUc_1l; SN,antPUc,Sensory neuron,sensory,episphere,left,
+73059,INintl5,IN1,Interneuron,interneuron,episphere,left,dense cored vesicles
+73027,INvc_l5 73028 ,,,interneuron,episphere,left,
+71800,INsplit_sg1 r 1316197,,,interneuron,segment_1,right,
+715837,MNbiramous_sg1r1,MNbiramous,Motoneuron,motor,segment_1,right,
+71248,INton_r2,INton,Interneuron,interneuron,episphere,right,dense cored vesicles
+709878,akrotroch_r3,akrotroch,multiciliated cell,effector,episphere,right,
+708228,INsplitPB_sg2l4,INsplitPB,Interneuron,interneuron,segment_2,left,FVamide orexin/allatotropin proenkephalin dense cored vesicles
+708202,INsplitCRATO_sg3l,INsplitCRATO,Interneuron,interneuron,segment_3,left,orexin/allatotropin dense cored vesicles
+708069,INleg_sg2r,,,other,segment_2,right,
+707997,INsplit_sg3l 707998,,,interneuron,segment_3,left,
+705116,INipsiasc_sg2r 2000807 FMRFa_right3,,,interneuron,segment_2,right,
+690083,fragment 690084,,,fragment,fragment,other,
+689547,INcommasc_sg2l 1307803,,,interneuron,segment_2,left,
+68613,INton_r1,INton,Interneuron,interneuron,episphere,right,dense cored vesicles
+67795,INR1_l2,INR1,Interneuron,interneuron,episphere,left,dense cored vesicles
+6743,PRC_al3,PRC,Sensory neuron,sensory,episphere,left,glutamatergic
+673344,SNadNS22_l,SNadNS22,Sensory neuron,sensory,episphere,left,dense cored vesicles
+672986,IN 672987,,,interneuron,episphere,right,
+672228,SN-DLSO3_1r,SN-DLSO3,Sensory neuron,sensory,episphere,right,dense cored vesicles
+671957,INdc_r3,INdc,Interneuron,interneuron,episphere,right,
+669558,SNMB3_l 669559,,,sensory,episphere,left,
+668812,SNpygM_l,SNpygM,Sensory neuron,sensory,pygidium,left,
+666255,fragment 666255,,,fragment,fragment,other,
+662902,fragment 662903,,,fragment,fragment,other,
+660463,SNhead_l; INintl2,,,sensory,episphere,left,
+657898,luq47_left-FVa_middle_right-postsyn1,,,interneuron,segment_3,left,
+656354,MNdecuss_l 656355,,,motor,episphere,left,
+653848,INdinofl_vnc_r5 653848,,,interneuron,segment_3,right,
+649899,INhead_l 649900,,,interneuron,episphere,left,
+64258,MS4,MS4,Sensory neuron,sensory,segment_1,left,cholinergic
+63952,SHORTFRG 63953,,,fragment,fragment,other,
+637265,INarc2_r,INarc2,Interneuron,interneuron,episphere,right,dense cored vesicles
+633874,SN-DLSO3-PDF_dcr2,SN-DLSO3-PDF,Sensory neuron,sensory,episphere,right,pigment dispersing factor dense cored vesicles
+629210,SN-NS18_r,SN-NS18,Sensory neuron,sensory,episphere,right,dense cored vesicles
+628517,INbiaxHmid_sg2r,INbiaxHmid,Interneuron,interneuron,segment_2,right,
+615270,neuron 615271,,,fragment,fragment,other,
+612991,SN-DLSO_r5,SN-DLSO1.2-3,Sensory neuron,sensory,episphere,right,dense cored vesicles
+608460,ventralParaPB2_sg1r,PB,Sensory neuron,sensory,segment_1,right,dense cored vesicles
+608173,paratroch_I_vr_1,paratroch,multiciliated cell,effector,segment_1,right,
+607961,paratroch_I_vr_2,paratroch,multiciliated cell,effector,segment_1,right,
+604671,MUSlongV_sg1r11,MUSlongV,muscle,effector,segment_1,right,
+60061,MC,MC,Motoneuron,motor,episphere,left,cholinergic pigment dispersing factor dense cored vesicles
+600071,MUSlongV_sg2r6,MUSlongV,muscle,effector,segment_2,right,
+59671,PRC_pr5,PRC,Sensory neuron,sensory,episphere,right,glutamatergic
+594344,MUSlongV_sg2r7,MUSlongV,muscle,effector,segment_2,right,
+593849,MUSlongV_sg1r12,MUSlongV,muscle,effector,segment_1,right,
+593488,MUSlongV_sg0r4,MUSlongV,muscle,effector,segment_0,right,
+590953,INsn_r4,INsn,Interneuron,interneuron,episphere,right,dense cored vesicles
+58968,PRC_pl5,PRC,Sensory neuron,sensory,episphere,left,glutamatergic
+588869,SN-NS16_l,SN-NS16,Sensory neuron,sensory,episphere,left,dense cored vesicles
+58877,PRC_pl4,PRC,Sensory neuron,sensory,episphere,left,glutamatergic
+587962,MUSlongV_sg1r9,MUSlongV,muscle,effector,segment_1,right,
+587391,MUSlongV_sg1r10,MUSlongV,muscle,effector,segment_1,right,
+58694,PRC_pl3,PRC,Sensory neuron,sensory,episphere,left,glutamatergic
+585558,luqin4-postsynaptic5,,,interneuron,segment_2,left,
+584184,IN 584185,,,interneuron,episphere,left,
+582306,MUSlongD_sg3r5,MUSlongD,muscle,effector,segment_3,right,
+580213,MUSlongD_sg3r6,MUSlongD,muscle,effector,segment_3,right,
+579755,MNring_sg3l1,MNring,Motoneuron,motor,segment_3,left,
+578783,paratroch_III_dr_1; telotroch_dr_2,paratroch,multiciliated cell,effector,segment_3,right,
+577621,paratroch_III_dr_2; telotroch_dr_3,paratroch,multiciliated cell,effector,segment_3,right,
+577483,INbackcross3_r,INbackcross,Interneuron,interneuron,segment_3,right,
+575853,MUSlongD_sg2r7,MUSlongD,muscle,effector,segment_2,right,
+575787,paratroch_II_dr_2,paratroch,multiciliated cell,effector,segment_2,right,
+57553,INsn_l2,INsn,Interneuron,interneuron,episphere,left,dense cored vesicles
+575319,paratroch_II_dr_3,paratroch,multiciliated cell,effector,segment_2,right,
+575119,MUSlongD_sg2r8,MUSlongD,muscle,effector,segment_2,right,
+57508,IN 57509,,,interneuron,episphere,right,
+573635,MUSlongD_sg0r5,MUSlongD,muscle,effector,segment_0,right,
+57341,eyespot-PRCR3_r,eyespot-PRCR3,Sensory neuron,sensory,episphere,right,cholinergic FVRIamide
+568710,MUSlongD_sg0r3,MUSlongD,muscle,effector,segment_1,right,
+568702,MUSlongD_sg0r2,MUSlongD,muscle,effector,segment_1,right,
+568290,MUSlongD_sg1r12,MUSlongD,muscle,effector,segment_1,right,
+568273,MUSlongD_sg0r4,MUSlongD,muscle,effector,segment_0,right,
+565079,INipsiasc_sg3l 565080,,,interneuron,segment_3,left,
+564835,fragment 564836,,,fragment,fragment,other,
+564048,flat-glia_564048,flat-glia,glia cell,effector,episphere,right,
+56100,INantlercurve 56101,,,interneuron,episphere,right,
+55935,INton_l2,INton,Interneuron,interneuron,episphere,left,dense cored vesicles
+557944,INproT3_r1; INpro_r3,,,interneuron,episphere,right,
+557901,MNpostacic_sg1r2,MNpostacic,Motoneuron,motor,segment_1,right,dense cored vesicles
+557403,MUSlongV_sg1l5,MUSlongV,muscle,effector,segment_1,left,
+557195,MUSlongV_sg1l4,MUSlongV,muscle,effector,segment_1,left,
+556718,INdecuss_r 1363308,,,interneuron,episphere,right,
+556693,paratroch_I_vl_1,paratroch,multiciliated cell,effector,segment_1,left,
+556399,MUSlongV_sg0l6,MUSlongV,muscle,effector,segment_1,left,
+55238,INintl4,IN1,Interneuron,interneuron,episphere,left,dense cored vesicles
+55225,INcommascL_FMRFa_sg2r,,,interneuron,segment_2,right,
+55057,INATOpyg_l,INATOpyg,Interneuron,interneuron,pygidium,right,orexin/allatotropin dense cored vesicles
+54919,INhead_r; INintr6,,,interneuron,episphere,right,
+54909,INdecuss_l 54909,,,interneuron,episphere,left,
+542612,akrotroch_r1,akrotroch,multiciliated cell,effector,episphere,right,
+541367,SN-DLSO1.2_2r_DLSOr9,SN-DLSO1.2-3,Sensory neuron,sensory,episphere,right,dense cored vesicles
+54090,INsn_r1,INsn,Interneuron,interneuron,episphere,right,dense cored vesicles
+537125,SN-NS5_l,SN-NS5,Sensory neuron,sensory,episphere,left,dense cored vesicles
+537119,INhead_l 537119,,,interneuron,episphere,left,
+532764,SN-IRP2-FMRF,SN-IRP2-FMRF,Sensory neuron,sensory,episphere,right,dense cored vesicles
+531949,SNnuchNS_r2,SNnuchNS,Sensory neuron,sensory,episphere,right,dense cored vesicles
+528241,IN FVa-right4_sigold,,,interneuron,segment_2,right,
+525800,INsplitPB_sg3l2,INsplitPB,Interneuron,interneuron,segment_3,left,FVamide orexin/allatotropin proenkephalin dense cored vesicles
+523874,IN 523875,,,interneuron,episphere,left,
+523862,SN-DLSO1.2-1_l,SN-DLSO1.2-1,Sensory neuron,sensory,episphere,left,dense cored vesicles
+520755,MUSlongV_sg1l6,MUSlongV,muscle,effector,segment_1,left,
+520593,MUSlongV_sg1l8,MUSlongV,muscle,effector,segment_1,left,
+519936,MUSlongV_sg3l8,MUSlongV,muscle,effector,segment_3,left,
+519721,MUSlongV_sg2l11,MUSlongV,muscle,effector,segment_2,left,
+518764,MUSlongV_sg2l7,MUSlongV,muscle,effector,segment_2,left,
+518599,paratroch_I_vl_2,paratroch,multiciliated cell,effector,segment_1,left,
+518390,EC_V_glila_sg1_1 518391,EC,epidermis,other,segment_1,left,
+515762,INW_r2; INvc_r5,INW,Interneuron,interneuron,episphere,right,dense cored vesicles
+508114,SN-DLSO1.2_4lPDF-dcl2,SN0DLSO1.2-4,Sensory neuron,sensory,episphere,left,pigment dispersing factor dense cored vesicles
+505209,INipsiasc_sg2l 505209,,,interneuron,segment_3,left,
+505193,luqin47-postsynaptic_left,,,other,segment_2,left,
+503432,INvc_l3 503433,,,interneuron,episphere,left,
+499451,INpro_l3,INpro,Interneuron,interneuron,episphere,left,orexin/allatotropin dense cored vesicles
+498302,INpro_l2; INvc_l2,INpro,Interneuron,interneuron,episphere,left,orexin/allatotropin dense cored vesicles
+497208,SNMB 497209,,,sensory,episphere,right,
+494284,fragment 494285-T,,,fragment,fragment,other,
+493786,INpro_r2; INvc_r7,INpro,Interneuron,interneuron,episphere,right,orexin/allatotropin dense cored vesicles
+493317,INMBtype2_l1,INMBtype2,Interneuron,interneuron,episphere,left,dense cored vesicles
+493278,SN-MIP1_r,SN-MIP1,Sensory neuron,sensory,episphere,right,dense cored vesicles
+493121,INsplitPU_sg2r  493122,,,interneuron,segment_2,right,
+488162,SNaant_2l; SN_38,SNaant,Sensory neuron,sensory,episphere,left,dense cored vesicles
+48718,INintr5,IN1,Interneuron,interneuron,episphere,right,dense cored vesicles
+486654,SN-NS29_r,SN-NS29,Sensory neuron,sensory,episphere,right,dense cored vesicles
+486036,SN-DLSO1.2_2l_DLSOl8,SN-DLSO1.2-3,Sensory neuron,sensory,episphere,left,dense cored vesicles
+485566,SN-NS15_l,SN-NS15,Sensory neuron,sensory,episphere,left,dense cored vesicles
+482732,SN-DLSO_l1,SN-DLSO1.2-3,Sensory neuron,sensory,episphere,left,dense cored vesicles
+478001,INipsiasc_sg3r 478001,,,interneuron,segment_3,right,
+476224,SN-DLSO1.3_PDF_4r,SN-DLSO1.3,Sensory neuron,sensory,episphere,right,dense cored vesicles
+469848,INr 469849,,,interneuron,episphere,right,
+463617,SNblunt_l,SNblunt,Sensory neuron,sensory,episphere,left,dense cored vesicles
+463126,SN28l,,,sensory,episphere,left,
+462854,Neuron 462855,,,fragment,fragment,other,
+45548,INpreMN_3l,INpreMN,Interneuron,interneuron,episphere,left,dense cored vesicles
+454054,SN-DLSO1.2_5l_DLSOl10,SN-DLSO1.2-3,Sensory neuron,sensory,episphere,left,dense cored vesicles
+452180,SN-NS16_r,SN-NS16,Sensory neuron,sensory,episphere,right,dense cored vesicles
+452157,SN-NS22_l,SN-NS22,Sensory neuron,sensory,episphere,left,dense cored vesicles
+449841,sensory25;SN,,,sensory,episphere,left,
+44863,SN-DLSO1.1NP_l,SN-DLSO1.1NP,Sensory neuron,sensory,episphere,left,dense cored vesicles
+445828,INsplitPB_sg2l2,INsplitPB,Interneuron,interneuron,segment_2,left,FVamide orexin/allatotropin proenkephalin dense cored vesicles
+445419,INasc-pyg_r2-MIP,INasc-pyg,Interneuron,interneuron,pygidium,right,myoinhibitory peptide dense cored vesicles
+442961,SN-WLD_1r,SN-WLD,Sensory neuron,sensory,episphere,right,dense cored vesicles
+442258,fragment leucokinin 442258,,,fragment,fragment,left,
+441817,SNgolden_l,SNgolden,Sensory neuron,sensory,episphere,left,dense cored vesicles
+436248,SN-ASTC_1l,SN-ASTC,Sensory neuron,sensory,episphere,left,dense cored vesicles
+433286,MUSpx,MUSpx,muscle,effector,episphere,middle,
+431489,SN-DLSO_r10,SN-DLSO1.2-3,Sensory neuron,sensory,episphere,right,dense cored vesicles
+430600,SN-DLSO2_1l,,,sensory,episphere,left,
+429993,SN-DLSO2l,SN-DLSO2,Sensory neuron,sensory,episphere,left,dense cored vesicles
+423498,SN-NS1_l,SN-NS1,Sensory neuron,sensory,episphere,left,dense cored vesicles
+423355,MNperif_luqin_sg2l,,,motor,segment_2,left,
+422125,INsplitPB-RF/Ya_sg1l,INsplitPB-RF/Ya,Interneuron,interneuron,segment_1,left,FVRIamide pigment dispersing factor FMRFamide dense cored vesicles
+421537,fragment luqin 421537,,,fragment,fragment,right,
+41848,INpear_l2,INpear,Interneuron,interneuron,episphere,left,dense cored vesicles
+414949,INdc_r1,INdc,Interneuron,interneuron,episphere,right,
+411531,INsn_l4,INsn,Interneuron,interneuron,episphere,left,dense cored vesicles
+409861,INdc_l2,INdc,Interneuron,interneuron,episphere,left,
+401601,IN cPRC_postsyn_IN3,,,interneuron,episphere,right,
+40141,INintr4,IN1,Interneuron,interneuron,episphere,right,dense cored vesicles
+399266,SN-DLSO_r2,SN-DLSO1.2-3,Sensory neuron,sensory,episphere,right,dense cored vesicles
+399192,SN-DLSO_r6,SN-DLSO1.2-3,Sensory neuron,sensory,episphere,right,dense cored vesicles
+397532,prototroch_3clock_P,prototroch,multiciliated cell,effector,episphere,left,
+393182,INdesc_r 393182,,,interneuron,episphere,right,
+392410,INhead_r; INintr3,,,interneuron,episphere,right,
+390240,SNstiff_sg0r1,SNstiff,Sensory neuron,sensory,segment_0,right,dense cored vesicles
+387680,INintl1,,,interneuron,episphere,left,
+386671,INrope_l1,INrope,Interneuron,interneuron,episphere,left,dense cored vesicles
+386260,INMBdev 386261,,,interneuron,episphere,right,
+385141,INproT2_l2; INpro_l2 ,INproT2,Interneuron,interneuron,episphere,left,dense cored vesicles
+380842,INdesc_exsn_r; sn_like,,,interneuron,episphere,right,
+37580,IN1_pr,IN1,Interneuron,interneuron,episphere,right,dense cored vesicles
+370978,pygPBunp,pygPBunp,Sensory neuron,sensory,pygidium,middle,dense cored vesicles
+370662,INsn_l3,INsn,Interneuron,interneuron,episphere,left,dense cored vesicles
+369396,INFVa-pyg_r1,INFVa-pyg,Interneuron,interneuron,pygidium,right,FVamide leucokinin dense cored vesicles
+366449,INsn_r2,INsn,Interneuron,interneuron,episphere,right,dense cored vesicles
+366394,piece neuron 366395-RRT,,,fragment,fragment,other,
+366190,INpro_r1,INpro,Interneuron,interneuron,episphere,right,orexin/allatotropin dense cored vesicles
+364674,INmus_r,INmus,Interneuron,interneuron,episphere,right,
+361741,INtorii_l,INtorii,Interneuron,interneuron,episphere,left,dense cored vesicles
+359783,covercell_9clock_post,covercell,pigment cell,effector,episphere,right,
+359612,INvc_r3 359613,,,interneuron,episphere,right,
+359142,MN2_r,MN2,Motoneuron,motor,episphere,right,cholinergic dense cored vesicles
+357455,IN_vc_r8 357456-RRT with soma,,,interneuron,episphere,right,
+355224,INpreMN_2l,INpreMN,Interneuron,interneuron,episphere,left,dense cored vesicles
+35154,INvc_r2,,,interneuron,episphere,right,
+347709,INvc_r1 347710,,,interneuron,episphere,right,
+346796,SN-LSO_r; INintr2,,,sensory,episphere,right,
+344239,MN3_l,MN3,Motoneuron,motor,episphere,left,cholinergic dense cored vesicles
+34371,INipsidesc_sg1l1,,,other,segment_1,left,
+34044,IN1_ar,IN1,Interneuron,interneuron,episphere,right,dense cored vesicles
+335229,INdesc_r 335229,,,interneuron,episphere,right,
+333054,IN_mn4 333054,,,interneuron,episphere,right,
+331495,INMBdesc3_r  331495,INMBdesc3,Interneuron,interneuron,episphere,right,dense cored vesicles
+328632,INintr1,IN1,Interneuron,interneuron,episphere,right,dense cored vesicles
+324793,dsoCR_2r,hCR,Sensory neuron,sensory,episphere,right,glutamatergic orexin/allatotropin dense cored vesicles
+32460,INton_l1,INton,Interneuron,interneuron,episphere,left,dense cored vesicles
+32142,IN1_pl,IN1,Interneuron,interneuron,episphere,left,dense cored vesicles
+320687,SNhead20_l,,,sensory,episphere,left,
+318576,SN-NS5_r,SN-NS5,Sensory neuron,sensory,episphere,right,dense cored vesicles
+313716,INNOS_vr,INNOS,Interneuron,interneuron,episphere,right,dense cored vesicles
+309165,SNadNS22_r,SNadNS22,Sensory neuron,sensory,episphere,right,dense cored vesicles
+306623,SN-DSO18,,,sensory,episphere,right,
+306267,nuchalCiliaCilia_dr2; nuchal_dr1; cc_dr_1,nuchalCiliaCilia,multiciliated cell,effector,episphere,right,
+300976,SN-WLD_1l,SN-WLD,Sensory neuron,sensory,episphere,left,dense cored vesicles
+298685,SN-DLSO3_5l2,,,sensory,episphere,left,
+296186,INMBdesc2_l 296187,INMBdesc2,Interneuron,interneuron,episphere,left,FMRFamide dense cored vesicles
+295849,SN47Ach,SN47Ach,Sensory neuron,sensory,episphere,right,myoinhibitory peptide dense cored vesicles
+292344,fragment PDF 292344,,,fragment,fragment,other,
+290858,SN-NS3_r,SN-NS3,Sensory neuron,sensory,episphere,right,pigment dispersing factor dense cored vesicles
+285487,fragment MC-presyn-n9 285487,,,fragment,fragment,other,
+284315,Ser-h1_r,Ser-h1,Motoneuron,motor,episphere,right,serotonergic dense cored vesicles
+280016,INPDF_sg2r,,,interneuron,segment_2,right,
+27917,PRC_ar7,PRC,Sensory neuron,sensory,episphere,right,glutamatergic
+277200,SN-MIP1_l,SN-MIP1,Sensory neuron,sensory,episphere,left,dense cored vesicles
+276547,SNMB with bubble 2,,,sensory,episphere,right,
+275699,SN-DLSO3_3l,SN-DLSO3,Sensory neuron,sensory,episphere,left,dense cored vesicles
+273576,SN-NS19_r,SN-NS19,Sensory neuron,sensory,episphere,right,dense cored vesicles
+273055,covercell_4clock_ant,covercell,pigment cell,effector,episphere,left,
+27064,PRC_ar6,PRC,Sensory neuron,sensory,episphere,right,glutamatergic
+269876,SNbicil_r,SNbicil,Sensory neuron,sensory,episphere,right,dense cored vesicles
+265148,SN-NS20_r,SN-NS20,Sensory neuron,sensory,episphere,right,dense cored vesicles
+26163,PRC_ar5,PRC,Sensory neuron,sensory,episphere,right,glutamatergic
+261398,MC3cover_l,MC3cover,Motoneuron,motor,segment_1,left,dense cored vesicles
+259763,INipsiasc_sg1r 259764,,,interneuron,segment_1,right,
+257885,INNOS_dr,INNOS,Interneuron,interneuron,episphere,right,dense cored vesicles
+252853,cPRC_l2,cPRC,Sensory neuron,sensory,episphere,left,dense cored vesicles
+252608,cPRC_l1,cPRC,Sensory neuron,sensory,episphere,left,dense cored vesicles
+252137,cPRC_r2,cPRC,Sensory neuron,sensory,episphere,right,dense cored vesicles
+251790,INRGWa_dcl1,INRGWa,Interneuron,interneuron,episphere,left,RGWamide dense cored vesicles
+250842,SN-ASTC_1r,SN-ASTC,Sensory neuron,sensory,episphere,right,dense cored vesicles
+25010,PRC_ar4,PRC,Sensory neuron,sensory,episphere,right,glutamatergic
+248696,SN-NS19_l,SN-NS19,Sensory neuron,sensory,episphere,left,dense cored vesicles
+247790,INcommasc_sg2r 247790,,,interneuron,segment_2,right,
+247535,SN-NS20_l,SN-NS20,Sensory neuron,sensory,episphere,left,dense cored vesicles
+24659,PRC_ar2,PRC,Sensory neuron,sensory,episphere,right,glutamatergic
+246584,INRGWa_dcr1,INRGWa,Interneuron,interneuron,episphere,right,RGWamide dense cored vesicles
+241978,cPRC_r1,cPRC,Sensory neuron,sensory,episphere,right,dense cored vesicles
+2416412,INvnc_l,,,interneuron,segment_2,left,
+2401578,Neuron 2401579,,,other,fragment,other,
+2399500,Neuron 2399501,,,fragment,fragment,other,
+2398932,frag 2398933,,,fragment,fragment,other,
+23921,PRC_ar1,PRC,Sensory neuron,sensory,episphere,right,glutamatergic
+2366863,Neuron 2366864,,,other,fragment,other,
+2365708,Neuron 2365709,,,fragment,fragment,other,
+2339675,Neuron 2339676,,,fragment,fragment,other,
+2337812,antenna_right8;SN,,,sensory,episphere,right,
+2313924,Neuron 2313925,,,fragment,fragment,other,
+2313882,INasc-pyg_l2,INasc-pyg,Interneuron,interneuron,pygidium,left,myoinhibitory peptide dense cored vesicles
+2313870,frag 2313871,,,fragment,fragment,other,
+2313185,INMBdev 2313186,,,interneuron,episphere,left,
+2312939,SN68_r,,,sensory,episphere,right,
+2312931,Neuron 2312932,,,fragment,fragment,other,
+2312895,Neuron 2312896,,,fragment,fragment,other,
+2311062,Neuron 2311063,,,other,fragment,other,
+2309084,Neuron 2309085,,,other,fragment,other,
+2306326,IN_sg3 1528624,,,interneuron,segment_3,right,
+2301384,Neuron 2301385,,,fragment,fragment,other,
+2301260,Neuron 2301261,,,fragment,fragment,other,
+2297049,Neuron 2297050,,,fragment,fragment,other,
+2296864,INtorii_r,INtorii,Interneuron,interneuron,episphere,right,dense cored vesicles
+2295109,INhead 2295110,,,other,episphere,right,
+2294817,fragment 2294818,,,fragment,fragment,other,
+2294779,SNMB4_l 1374501,,,sensory,episphere,left,
+2294724,INhead 1273950,,,interneuron,episphere,left,
+2294716,fragment 2294717,,,fragment,fragment,other,
+2294700,VNCneuron 2294701,,,other,segment_3,left,
+2294689,Neuron 2294690,,,other,fragment,other,
+2294656,ventralParaPU2_sg1l,trochPU,Sensory neuron,sensory,segment_1,left,dense cored vesicles
+2294357,MBmouth_r1,MBmouth,Interneuron,interneuron,episphere,right,dense cored vesicles
+2294345,MBmouth_r2,MBmouth,Interneuron,other,episphere,right,dense cored vesicles
+2294251,INMBdesc3_l 2294252,INMBdesc3,Interneuron,interneuron,episphere,left,dense cored vesicles
+2294176,INhorn_r,INhorn,Interneuron,interneuron,episphere,right,dense cored vesicles
+2294161,frag 2294162,,,fragment,fragment,other,
+22876,PRC_pr4,PRC,Sensory neuron,sensory,episphere,right,glutamatergic
+228289,cioMNcover_r,cioMNcover,Motoneuron,motor,pygidium,right,dense cored vesicles
+227221,INbiped_sg1r,,,interneuron,segment_1,right,
+224238,INcommasc_sg2r 1597115,,,interneuron,segment_2,left,
+2242135,fragment 1685249,,,fragment,fragment,other,
+2233799,Neuron 2233800,,,fragment,fragment,other,
+2233700,INsplit 2233701,,,interneuron,segment_1,left,
+2233530,Neuron 2233531,,,fragment,fragment,other,
+2233438,IN 2233439,,,interneuron,segment_2,left,
+2220688,Neuron 2220689,,,fragment,fragment,other,
+22159,IN1_al,IN1,Interneuron,interneuron,episphere,left,dense cored vesicles
+2214677,Neuron 2214678,,,fragment,fragment,other,
+2202073,Neuron 2202074,,,fragment,fragment,other,
+219569,covercell_12clock_post,covercell,pigment cell,effector,episphere,right,
+2191875,Neuron 2191876,,,fragment,fragment,other,
+2191174,Neuron 2191175,,,fragment,fragment,other,
+2187479,Neuron 2187480,,,fragment,fragment,other,
+2185818,Neuron 2185819,,,fragment,fragment,other,
+2185709,MNring_sg1r8,MNring,Motoneuron,other,segment_1,right,
+2185441,fragment 2185442,,,fragment,fragment,other,
+2183677,Neuron 2183678,,,other,fragment,other,
+2166769,fragment 2166770,,,fragment,fragment,other,
+2131576,fragment 2131577,,,fragment,fragment,other,
+212664,prototroch_1clock_P,prototroch,multiciliated cell,effector,episphere,left,
+208456,prototroch_1clock_A,prototroch,multiciliated cell,effector,episphere,left,
+207330,prototroch_2clock_A,prototroch,multiciliated cell,effector,episphere,left,
+206767,prototroch_2clock_P,prototroch,multiciliated cell,effector,episphere,left,
+204577,prototroch_4clock_P,prototroch,multiciliated cell,effector,episphere,left,
+203433,prototroch_5clock_A,prototroch,multiciliated cell,effector,episphere,left,
+2033694,fragment 2033695,,,fragment,fragment,other,
+2029400,Neuron 2029401,,,fragment,fragment,other,
+2028720,MNpostv_sg2l,MNpostv,Motoneuron,motor,segment_2,left,dense cored vesicles
+2028656,VNC_sg2l 2028657,,,other,segment_2,left,
+2028568,VNCcomm_sg2l 2028569,,,other,segment_2,left,
+2028489,fragment 2028490,,,fragment,fragment,other,
+2028264,fragment 2028265,,,fragment,fragment,other,
+202807,prototroch_5clock_P,prototroch,multiciliated cell,effector,episphere,left,
+2027988,fragment 2027989,,,fragment,fragment,other,
+2019137,INdescRFa_r,,,interneuron,episphere,right,
+2019110,fragment 2019111,,,fragment,fragment,other,
+2018953,fragment 2018953,,,fragment,fragment,other,
+2018824,fragment 2018825,,,fragment,fragment,other,
+2018705,fragment 2018706,,,fragment,fragment,other,
+2018297,fragment 2018298,,,fragment,fragment,other,
+2017535,INdecuss_r 2017536,,,interneuron,episphere,right,
+2017334,fragment 2017335,,,fragment,fragment,other,
+2016902,MNdecuss_r 1593703,,,motor,episphere,right,
+2016896,MNdesc_l 1325300,,,motor,episphere,left,
+2016881,INcommasc_sg1r 921512,,,interneuron,segment_1,right,
+2016638,fragment 2016639,,,fragment,fragment,other,
+2016575,fragment 2016576,,,fragment,fragment,other,
+2016553,MNVNC_chaetal_sg2r 2016554,,,motor,segment_2,right,
+2016473,fragment 2016474,,,fragment,fragment,other,
+2016288,fragment 2016289,,,fragment,fragment,other,
+2016279,Neuron 2016280,,,fragment,fragment,other,
+2016268,VNC_sg2l 2016269,,,other,segment_2,left,
+2016249,fragment 2016250,,,fragment,fragment,other,
+2016098,fragment 2016099,,,fragment,fragment,other,
+2016028,fragment 2016029,,,fragment,fragment,other,
+2016023,fragment 2016024,,,fragment,fragment,other,
+2015966,INsplit_sg1l 2015949,,,interneuron,segment_1,left,
+2015926,INipsiasc_sg2l 1419967,,,interneuron,segment_2,left,
+2015759,SN-sg0l 1732520,,,sensory,segment_0,left,
+2015704,hCirrusPU_1l,hCirrusPU,Sensory neuron,sensory,segment_0,left,
+2015571,INsplitCR_sg1l1,INsplitCR,Interneuron,interneuron,segment_1,left,pigment dispersing factor leucokinin dense cored vesicles
+2015461,fragment 2015462,,,fragment,fragment,other,
+2015448,fragment PDF 2015449,,,fragment,fragment,other,
+2015241,hCR1_l1; SN,hCR,Sensory neuron,sensory,episphere,left,glutamatergic orexin/allatotropin dense cored vesicles
+2015233,hCR1_l2; SN,hCR,Sensory neuron,sensory,episphere,left,glutamatergic orexin/allatotropin dense cored vesicles
+2015193,dsoCR_2l; PDF,hCR,Sensory neuron,sensory,episphere,left,glutamatergic orexin/allatotropin dense cored vesicles
+2015119,hCR2_l; SN,hCR,Sensory neuron,sensory,episphere,left,glutamatergic orexin/allatotropin dense cored vesicles
+2014813,INcommasc_sg1l 1954576,,,interneuron,segment_1,left,
+2014797,fragment 2014798,,,fragment,fragment,other,
+2014770,fragment 2014771,,,fragment,fragment,other,
+2014647,fragment 2014648,,,fragment,fragment,other,
+2014638,fragment 2014639,,,fragment,fragment,other,
+2014021,fragment 2014022,,,fragment,fragment,other,
+2013923,INcommascATO_sg1l,,,other,segment_1,left,
+2013670,fragment 2013671,,,fragment,fragment,other,
+2012741,Neuron 2012742,,,fragment,fragment,other,
+2012216,InterparaGland_sg2r,InterparaGland,gland cell,effector,segment_2,right,
+2012083,fragment 2012084,,,fragment,fragment,other,
+2012071,fragment RYa 2012071,,,fragment,fragment,other,
+2011824,fragment 2011824,,,fragment,fragment,other,
+2011760,INVNC_sg2r 2011761,,,interneuron,segment_2,right,
+2011670,VNC_sg1r 2011671,,,interneuron,segment_1,right,
+2010983,VNC_sg1r 2010984,,,other,segment_1,right,
+2010915,INcosplit_sg2r 2010916,INcosplit,Interneuron,interneuron,segment_2,right,
+2010859,INcommasc_sg2r 2010860,,,interneuron,segment_2,right,
+201048,covercell_6clock_ant,covercell,pigment cell,effector,episphere,right,
+2010340,INipsidesc_sg2r 2010340,,,interneuron,segment_1,right,
+2010309,MNVNCob_sg2r 1971477,,,motor,segment_1,right,
+2010299,VNC_sg2l 2010300,,,other,segment_2,left,
+2010225,INcommasc_sg2l 2010225,,,interneuron,segment_2,left,
+2009602,INcommasc_sg2r 2009603,,,interneuron,segment_2,right,
+2008748,fragment 2008749,,,fragment,fragment,other,
+2008684,fragment 2008685,,,fragment,fragment,other,
+2008663,spinPB2_sg2l,PB,Sensory neuron,sensory,segment_2,left,dense cored vesicles
+2008640,chaeMech_sg2l1,chaeMech,Sensory neuron,sensory,segment_2,left,dense cored vesicles
+2008597,fragment 2008598,,,fragment,fragment,other,
+2008588,spinPB1_sg2l,PB,Sensory neuron,sensory,segment_2,left,dense cored vesicles
+2008544,MNpostacic_sg2r1,MNpostacic,Motoneuron,motor,segment_2,right,dense cored vesicles
+2008501,neuron fragment 2008502,,,fragment,fragment,left,
+2008469,spinPU3_sg2l,spinPU,Sensory neuron,sensory,segment_2,left,
+2008424,Neuron 2008425,,,fragment,fragment,other,
+2008373,fragment 2008374,,,fragment,fragment,other,
+2008355,MNob_sg2r 2008356,,,motor,segment_2,right,
+2008327,chaeMech_sg2l4,chaeMech,Sensory neuron,sensory,segment_2,left,dense cored vesicles
+2007954,INcommascATO_sg2r2,,,interneuron,segment_2,right,
+2007389,INcommdesc_sg1l 1449055,,,interneuron,segment_1,left,
+2007344,MNgland-head_l,MNgland-head,Motoneuron,motor,episphere,left,dense cored vesicles
+2007296,fragment 2007297,,,fragment,fragment,other,
+2007173,SNimmature_sg0r 2007174,,,other,segment_0,right,
+2007060,INhead_r 2007061,,,interneuron,episphere,right,
+2003588,fragment 2003589,,,fragment,fragment,other,
+2003581,fragment 2003582,,,fragment,fragment,other,
+2003558,INMBtype8_r1,,,interneuron,episphere,right,
+2002715,fragment 2002716,,,fragment,fragment,other,
+2001649,fragment 2001649,,,fragment,fragment,other,
+2001402,fragment 2001403,,,fragment,fragment,other,
+2001380,INipsiasc_sg2l 2001381,,,interneuron,segment_2,left,
+2001055,INdecuss_r 1796980,,,interneuron,episphere,right,
+2001006,MNobFMRFa_sg2l,,,motor,segment_2,left,
+2000978,IN 2000979,,,interneuron,segment_2,right,
+2000971,fragment 2000972,,,fragment,fragment,other,
+2000955,INipsiasc_sg3l 2000956,,,interneuron,segment_3,left,
+2000895,VNC_sg3r 2000896,,,other,segment_3,right,
+2000882,VNC_sg2l 2000883,,,other,segment_2,left,
+2000850,INpreLadderATO_sg2l,INpreLadder,Interneuron,interneuron,segment_2,left,orexin/allatotropin dense cored vesicles
+2000315,INcomm_sg2l 961640,,,interneuron,segment_2,left,
+2000174,VNCneuron_sg2l 2000175,,,other,segment_2,left,
+2000089,fragment 2000090,,,fragment,fragment,other,
+1999956,VNC_sg1r 1999957,,,interneuron,segment_1,right,
+1999932,notopodPUc1_sg1r,parapodPU,Sensory neuron,sensory,segment_1,right,
+1998558,INdesc_r 1998558,,,interneuron,episphere,right,
+198864,prototroch_6clock_A,prototroch,multiciliated cell,effector,episphere,right,
+1987526,INipsiasc_sg2l 1417624,,,interneuron,segment_2,left,
+1985623,fragment 1985624,,,fragment,fragment,other,
+198277,prototroch_6clock_P,prototroch,multiciliated cell,effector,episphere,right,
+1982355,pnb 1982356,,,other,segment_3,left,
+1981717,fragment 1981718,,,fragment,fragment,other,
+1979013,fragment RYa 1979014,,,fragment,fragment,other,
+1978235,Neuron 1978236,,,fragment,fragment,other,
+1977656,fragment 1977657,,,fragment,fragment,other,
+1976948,Neuron 1976949,,,fragment,fragment,other,
+1976063,INipsiasc_sg3r 1976064,,,interneuron,segment_3,right,
+1975622,fragment 1975623,,,fragment,fragment,other,
+1975364,interparaPUc1_sg2l,hCirrusPU,Sensory neuron,sensory,segment_2,left,
+1971650,MNring_sg2r7,MNring,Motoneuron,motor,segment_2,right,
+1971464,INcosplit_sg2r 1971465,,,interneuron,segment_2,right,
+1971452,INVNC 1971453,,,interneuron,segment_2,right,
+1971433,INsplit_sg3l 1631437,,,interneuron,segment_3,left,
+1971259,MNob-ipsi_sg3l,MNob-ipsi,Motoneuron,motor,segment_3,left,dense cored vesicles
+1971227,MNVNCob_sg2r 1971228,,,motor,segment_2,right,
+1970774,VNCneuron 1970775,,,other,segment_1,left,
+1968682,IN 1968683,,,interneuron,segment_2,left,
+1968292,Neuron 1968293,,,fragment,fragment,other,
+1965440,fragment 1965441,,,fragment,fragment,other,
+1963755,INchaeMech_sg3r,INchaeMech,Interneuron,interneuron,segment_3,right,
+1963581,fragment 1963582,,,fragment,fragment,other,
+1963470,fragment 1963471,,,fragment,fragment,other,
+1963046,fragment 1963047,,,fragment,fragment,other,
+1960743,fragment 1960744,,,fragment,fragment,other,
+1960512,VNCneuron 1960513,,,other,segment_0,right,
+1959492,SNant_r 1959493,,,sensory,episphere,right,
+1959421,INipsiasc_sg2l 1959422,,,interneuron,segment_2,left,
+1959396,INcommascATO_sg2r1,,,other,segment_2,right,
+1958360,VNC_sg1r 1958361,,,other,segment_1,right,
+1958050,fragment 1958051,,,fragment,fragment,other,
+1957906,fragment MNax 1957907,,,fragment,fragment,other,
+1957859,INipsiasc_sg2l 1957860,,,interneuron,segment_2,left,
+1957809,MNpostacic_sg2r2,MNpostacic,Motoneuron,motor,segment_2,right,dense cored vesicles
+1957728,fragment 1957729,,,fragment,fragment,other,
+1957722,INipsiascATO_sg1r,,,interneuron,segment_1,right,
+1957714,INsplit_sg2l 1957715,,,interneuron,segment_2,left,
+1957377,VNCneuron 1957378,,,other,segment_1,right,
+1957350,fragment 1957351,,,fragment,fragment,other,
+1957322,fragment 1957323,,,fragment,fragment,other,
+1957305,fragment 1957306,,,fragment,fragment,other,
+1957288,INMBdescFMRF_r,INMBdescFMRF,Interneuron,interneuron,episphere,right,FMRFamide dense cored vesicles
+1957250,MNVNClong_sg2l 1957251,,,motor,segment_2,left,
+1957230,INcosplit_sg2l 1957231,INcosplit,Interneuron,interneuron,segment_2,left,
+1957143,fragment 1957144,,,fragment,fragment,other,
+1957108,INipsidesc_sg2r,,,interneuron,segment_2,right,
+1956493,fragment 1956494,,,fragment,fragment,other,
+1956423,fragment 1956424,,,fragment,fragment,other,
+1956404,fragment 1956405,,,fragment,fragment,other,
+1956332,MNhose_sg2r1,MNhose,Motoneuron,motor,segment_2,right,dense cored vesicles
+1956117,fragment 1956118,,,fragment,fragment,other,
+1956074,fragment 1956075,,,fragment,fragment,other,
+1956036,fragment 1956037,,,fragment,fragment,other,
+1956009,INcommasc_sg1r 1956010,,,interneuron,segment_1,right,
+1955941,fragment 1955942,,,fragment,fragment,other,
+1955933,fragment 1955934,,,fragment,fragment,other,
+1955928,fragment 1955929,,,fragment,fragment,other,
+1955563,Neuron 1955564,,,fragment,fragment,other,
+1954706,fragment VNC 1954707,,,fragment,fragment,other,
+1954490,fragment 1954491,,,fragment,fragment,other,
+1953248,fragment 1953249,,,fragment,fragment,other,
+1953156,fragment 1953157,,,fragment,fragment,other,
+1953144,MNVNC fragment 1953145,,,fragment,fragment,other,
+1953098,INperif_sg2r 1953099,,,interneuron,segment_2,right,
+1953050,MNantacic_sg2l,MNantacic,Motoneuron,motor,segment_2,left,
+1952560,Neuron 1952561 TODO,,,fragment,fragment,other,
+1952229,fragment 1952230,,,fragment,fragment,other,
+1952169,fragment 1952170,,,fragment,fragment,other,
+1952161,SN-gland_sg2l,,,sensory,segment_2,left,
+1952126,fragment 1952127,,,fragment,fragment,other,
+19515,PRC_pr3,PRC,Sensory neuron,sensory,episphere,right,glutamatergic
+1951150,fragment 1951151,,,fragment,fragment,other,
+1951105,MNchae_sg1l,MNchae,Motoneuron,motor,segment_1,left,dense cored vesicles
+1950633,fragment 1950634,,,fragment,fragment,other,
+1950602,MNpostacic_sg2r3,MNpostacic,Motoneuron,motor,segment_2,right,dense cored vesicles
+1950550,fragment 1950551,,,fragment,fragment,other,
+1950393,INipsiasc_sg1l 1950394,,,interneuron,segment_1,left,
+1950381,pnb 1950382,,,other,segment_1,left,
+1950245,INVNC_sg2l 1950246,,,interneuron,segment_2,left,
+1950241,SN-sg2l,,,sensory,segment_2,left,
+1949236,VNCneuron 1949237,,,other,segment_2,left,
+1948373,Neuron 1948374,,,fragment,fragment,other,
+1948151,INcommasc_sg2r 1948152,,,interneuron,segment_2,right,
+1948060,fragment 1948061,,,fragment,fragment,other,
+1947647,INsplit_sg3r 1947648,,,interneuron,segment_3,right,
+1947528,fragment 1947529,,,fragment,fragment,other,
+1947255,INcomm-Upcross_sg2l3,INcomm-Upcross,Interneuron,interneuron,segment_2,left,dense cored vesicles
+1944896,fragment 1944897,,,fragment,fragment,other,
+1943718,fragment 1943719,,,fragment,fragment,other,
+1942618,fragment 1942619,,,fragment,fragment,other,
+1939932,fragment 1939933,,,fragment,fragment,other,
+1939662,INcommascEnk_sg3l 1017681,,,interneuron,segment_3,left,
+1939639,fragment 1939640,,,fragment,fragment,other,
+193819,antCR_3r; SN,hCR,Sensory neuron,sensory,episphere,right,glutamatergic orexin/allatotropin dense cored vesicles
+1937281,INcommdesc_sg2l 1937282,,,interneuron,segment_2,left,
+1937231,fragment 1937232,,,fragment,fragment,other,
+1935254,Neuron 1935255,,,fragment,fragment,other,
+1934818,INipsiasc_sg3r 1934818,,,interneuron,segment_3,right,
+1932988,INMBdesc2FMRFtype2_l,INMBdesc2,Interneuron,interneuron,episphere,left,FMRFamide dense cored vesicles
+1932830,fragment 1932831,,,fragment,fragment,other,
+1932476,fragment 1932477,,,fragment,fragment,other,
+1929075,fragment RYa 1929076,,,fragment,fragment,other,
+1928926,MNpseu_sg1r,,,motor,segment_1,right,
+1928908,fragment 1928909,,,fragment,fragment,other,
+1928872,fragment 1928873,,,fragment,fragment,other,
+1928754,INdecuss_r 1928755,,,interneuron,episphere,right,
+1928680,INdecuss_r 1928680,,,interneuron,episphere,right,
+1928306,fragment 1928307,,,fragment,fragment,other,
+192812,antPUc_3r; SN,antPUc,Sensory neuron,sensory,episphere,right,
+1925133,fragment 1925134,,,fragment,fragment,other,
+192436,antCR_4r; SN,hCR,Sensory neuron,sensory,episphere,right,glutamatergic orexin/allatotropin dense cored vesicles
+1923672,SNbronto_l,SNbronto,Sensory neuron,sensory,episphere,left,
+1923277,Neuron 1923278,,,fragment,fragment,other,
+1923175,fragment 1923176,,,fragment,fragment,other,
+1923160,MNVNC_sg2rFVa,,,other,segment_2,right,
+192214,antCR_5r; SN,hCR,Sensory neuron,sensory,episphere,right,glutamatergic orexin/allatotropin dense cored vesicles
+1920885,MNipsiasc_sg2r 1920886,,,motor,segment_2,right,
+1920579,INsplitPB_sg1r2_nosoma,INsplitPB,Interneuron,interneuron,segment_2,left,FVamide orexin/allatotropin proenkephalin dense cored vesicles
+192051,antPUc_4r; SN,antPUc,Sensory neuron,sensory,episphere,right,
+1916554,MUSchae-notDn_sg1l1,MUSchae-notDn,muscle,effector,segment_1,left,
+1913626,fragment 1913627,,,fragment,fragment,other,
+1913451,INasc_sg2r,,,other,segment_2,right,
+190983,INpreMN_3r,INpreMN,Interneuron,interneuron,episphere,right,dense cored vesicles
+189615,hPUc_2r; SN,hPU,Sensory neuron,sensory,episphere,right,
+188153,prototroch_7clock_P,prototroch,multiciliated cell,effector,episphere,right,
+188036,prototroch_9clock_P,prototroch,multiciliated cell,effector,episphere,right,
+186240,prototroch_7clock_A,prototroch,multiciliated cell,effector,episphere,right,
+1860886,INW_l1,INW,Interneuron,interneuron,episphere,left,dense cored vesicles
+1860825,fragment 1860826,,,fragment,fragment,other,
+1860656,INcommascFV_sg2l1,INcommascFV,Interneuron,interneuron,segment_2,left,FVamide pigment dispersing factor dense cored vesicles
+1857878,fragment 1857879,,,fragment,fragment,other,
+1856971,INdecuss_l 1856972,,,interneuron,episphere,left,
+1856288,INipsiasc_sg1l 1856289,,,interneuron,segment_1,left,
+1855933,INdecussM_l,INdecussM,Interneuron,interneuron,episphere,left,pigment dispersing factor dense cored vesicles
+1855915,INdecuss_l 1855915,,,interneuron,episphere,left,
+185562,hPUc_3r; SN,hPU,Sensory neuron,sensory,episphere,right,
+1855339,INipsiasc_sg0r 1855340,,,interneuron,segment_0,right,
+185521,INipsidesc_sg1 185521,,,interneuron,segment_1,right,
+1855014,INcommasc_sg1l 1855014,,,interneuron,segment_1,left,
+1854746,MNperifac_sg1r1,,,motor,segment_1,right,
+1854639,INUturnMB_r,INUturnMB,Interneuron,interneuron,episphere,right,dense cored vesicles
+1854622,fragment 1854623 ,,,fragment,fragment,other,
+1850807,fragment 1850808,,,fragment,fragment,other,
+1850777,MNantacic_sg1l,MNantacic,Motoneuron,motor,segment_1,left,
+1850681,INipsiasc_sg2r 1850682,,,interneuron,segment_2,right,
+1850496,chaeMech_sg2l3,chaeMech,Sensory neuron,sensory,segment_2,left,dense cored vesicles
+1850475,VNC_sg2 1850476,,,other,segment_2,right,
+1850405,MN 1850406,,,motor,segment_1,right,
+1850079,INcommasc_sg2r 1850080,,,interneuron,segment_2,right,
+1849863,interparaPU1_sg2l,hCirrusPU,Sensory neuron,sensory,segment_2,left,
+1849836,Neuron 1849837,,,other,segment_2,left,
+1849623,chaeMech_sg2l2,chaeMech,Sensory neuron,sensory,segment_2,left,dense cored vesicles
+1849493,fragment 1849494,,,fragment,fragment,other,
+1849383,fragment 1849384,,,fragment,fragment,other,
+1849324,MNbiramous_sg2l1,MNbiramous,Motoneuron,motor,segment_2,left,
+1849294,SNdors_sg1l,,,sensory,segment_1,left,
+184928,prototroch_8clock_A,prototroch,multiciliated cell,effector,episphere,right,
+1849210,VNCneuron 1849211,,,other,segment_2,left,
+1849185,ventralParaPU4_sg2l,trochPU,Sensory neuron,sensory,segment_2,left,dense cored vesicles
+1849075,fragment 1849075,,,fragment,fragment,other,
+1848592,ventralParaPB2_sg2l_PKD2-1+,PB,Sensory neuron,sensory,segment_2,left,dense cored vesicles
+184848,prototroch_8clock_P,prototroch,multiciliated cell,effector,episphere,right,
+1848315,INperif_sg2l,,,interneuron,segment_2,left,
+1848249,MNVNC_sg2l 1848250,,,motor,segment_2,left,
+1847818,neuropodPUc2_sg2l,parapodPU,Sensory neuron,sensory,segment_2,left,
+1847754,neuropodPUc1_sg2l,parapodPU,Sensory neuron,sensory,segment_2,left,
+1847252,SNstiff_sg0l1,SNstiff,Sensory neuron,sensory,segment_0,left,dense cored vesicles
+1846918,MN-oblique_sg3l1,,,motor,segment_3,left,
+1846855,INsplitPB_sg3r3,INsplitPB,Interneuron,interneuron,segment_3,right,FVamide orexin/allatotropin proenkephalin dense cored vesicles
+1846187,INcommdesc_sg1l 1846188,,,interneuron,segment_1,left,
+1845855,INipsiasc_sg3r 1172205,,,interneuron,segment_3,right,
+1845774,INsplit_sg2r 1845775,,,interneuron,segment_2,right,
+1845760,chaeMech_sg2r4,chaeMech,Sensory neuron,sensory,segment_2,right,dense cored vesicles
+1845656,INVNC_sg2l 1845657,,,interneuron,segment_2,left,
+1845563,INbiaxH_sg2l1,INbiaxH,Interneuron,interneuron,segment_2,left,dense cored vesicles
+1845414,fragment 1845415,,,fragment,fragment,other,
+1845358,fragment MN 1845359,,,fragment,fragment,other,
+1845305,INperifasc_sg2r 1845306,,,interneuron,segment_2,right,
+1845175,IN 1845176,,,interneuron,segment_2,right,
+1845035,Neuron 1845036,,,fragment,fragment,other,
+1842081,fragment 1842082,,,fragment,fragment,other,
+1842067,INdecuss_l 241833,,,interneuron,episphere,left,
+1841743,INsplitPB_FVa_sg2l1,INsplitPB,Interneuron,interneuron,segment_2,left,FVamide orexin/allatotropin proenkephalin dense cored vesicles
+1841563,fragment 1841564,,,fragment,fragment,other,
+1841402,INipsidesc_sg3r 1841403,,,interneuron,segment_3,right,
+1841368,IN 1841369,,,interneuron,segment_3,right,
+1841158,INipsiasc_sg2r 1841159,,,interneuron,segment_2,right,
+1840971,MNVNC 1840972,,,motor,segment_2,right,
+1840169,IN 1840170,,,interneuron,segment_3,right,
+1840044,fragment MN 1840045,,,fragment,fragment,right,
+1839707,fragment 1839708,,,fragment,fragment,other,
+1839508,INipsiasc_sg2r 1839509,,,interneuron,segment_2,right,
+1837982,chaeMech_sg2r1,chaeMech,Sensory neuron,sensory,segment_2,right,dense cored vesicles
+1837714,Neuron 1837715,,,fragment,fragment,other,
+183731,prototroch_9clock_A,prototroch,multiciliated cell,effector,episphere,right,
+1836430,fragment 1836431,,,fragment,fragment,other,
+1834435,fragment 1834436,,,fragment,fragment,other,
+1833415,MNantacic_sg1r1,MNantacic,Motoneuron,motor,segment_1,right,
+1832672,MNring_sg1r3,MNring,Motoneuron,motor,segment_1,right,
+1831679,MNhose_sg2l1,MNhose,Motoneuron,motor,segment_2,left,dense cored vesicles
+1831596,MNring_sg2l6,MNring,Motoneuron,motor,segment_2,left,
+183077,hPUc_2l; SN,hPU,Sensory neuron,sensory,episphere,left,
+1830642,MNcool 1830643,,,motor,segment_2,right,
+1830524,INcommasc_sg1l 1830525,,,interneuron,segment_1,left,
+1830318,fragment 1830319,,,fragment,fragment,other,
+1829398,INcomm_sg2l 1395576,,,interneuron,segment_2,left,
+1829356,INVNC_sg2r 1829357,,,other,segment_2,right,
+1829226,fragment 1829227,,,fragment,fragment,other,
+1829214,INpreLadderATO_sg2r,INpreLadder,Interneuron,interneuron,segment_2,right,orexin/allatotropin dense cored vesicles
+1829164,INleucoPU_sg1r,INleucoPU,Interneuron,interneuron,segment_1,right,leucokinin dense cored vesicles
+1828978,INcommasc_sg2l 1828979,,,interneuron,segment_2,left,
+1828100,MNpostv_sg3l,MNpostv,Motoneuron,motor,segment_3,left,dense cored vesicles
+1827444,INipsiasc_sg1l 2001305,,,interneuron,segment_1,left,
+1827286,INipsiasc_sg1l 1827287,,,other,segment_1,left,
+1825922,MNVNC  1825923,,,motor,segment_2,right,
+1825735,Neuron 1825736,,,fragment,fragment,other,
+1825348,INcommdesc_sg2r2,,,interneuron,segment_2,right,
+1824372,MNring_sg2l 7,MNring,Motoneuron,motor,segment_2,left,
+1824208,MNpostv_sg2r,MNpostv,Motoneuron,motor,segment_2,right,dense cored vesicles
+1821526,Neuron 1821527,,,fragment,fragment,other,
+1821239,Neuron 1821240,,,fragment,fragment,other,
+1820104,fragment 1820104,,,fragment,fragment,other,
+1818828,fragment MN 1818829,,,fragment,fragment,other,
+1817849,VNC_sg3l 1817850,,,other,segment_3,left,
+181663,hPUc_3l; SN,hPU,Sensory neuron,sensory,episphere,left,
+1816093,coelothelium_1816094,coelothelium,coelothelium,other,segment_2,right,
+1815732,MN 1815733,,,motor,segment_2,right,
+1815592,dorsalParaPU1_sg2r,trochPU,Sensory neuron,sensory,segment_2,right,dense cored vesicles
+1815347,Neuron 1815348,,,fragment,fragment,other,
+1814382,VNCimmature 1814383,,,other,segment_1,right,
+1813880,MNcomm_sg2r 1813881,,,motor,segment_2,right,
+180953,prototroch_11clock,prototroch,multiciliated cell,effector,episphere,right,
+1808905,neuron 1808906,,,fragment,fragment,other,
+1808768,MBmouth_l1,MBmouth,Interneuron,other,episphere,left,dense cored vesicles
+1806861,MBmouthL2,MBmouth,Interneuron,interneuron,episphere,left,dense cored vesicles
+1803129,fragment 1803129,,,fragment,fragment,other,
+180202,prototroch_10clock_P,prototroch,multiciliated cell,effector,episphere,right,
+1799719,neuron 1799720,,,fragment,fragment,other,
+1797850,INipsiasc_sg1r 1797851,,,other,segment_1,right,
+1797698,MNob-contra_sg3r1,,,motor,segment_3,right,
+1797187,INdesc_l 1259647,,,interneuron,episphere,left,
+1797181,INdescLuqinPDF_l,INdescLuqinPDF,Interneuron,interneuron,episphere,left,pigment dispersing factor dense cored vesicles
+1797151,Neuron 1797152,,,fragment,fragment,other,
+1797125,Neuron 1797126,,,fragment,fragment,other,
+1796903,fragment 1796904,,,fragment,fragment,other,
+1796852,fragment 1796853,,,fragment,fragment,other,
+1796774,fragment 1796775,,,fragment,fragment,other,
+1794992,INipsiasc_sg1r 1357013,,,interneuron,segment_1,right,
+1794986,fragment deus 1794987,,,fragment,fragment,other,
+1794836,fragment 1794837,,,fragment,fragment,other,
+1793408,MNpostacic_sg1l2,MNpostacic,Motoneuron,motor,segment_1,left,dense cored vesicles
+1792917,MNring_sg2r5,MNring,Motoneuron,motor,segment_2,right,
+1792899,MNVNC 1398670,,,motor,segment_2,right,
+1791241,SNMB 1374585,,,sensory,episphere,left,
+1789261,INdecuss_r 1272025,,,interneuron,episphere,right,
+1787398,fragment MN 1787399,,,fragment,fragment,other,
+1786137,Neuron 1786138,,,fragment,fragment,other,
+1785146,SN-DLSO2l 1639380,SN-DLSO2,Sensory neuron,sensory,episphere,left,dense cored vesicles
+1784973,IN 1784974,,,interneuron,episphere,left,
+1784864,SN-HSG3_1l,,,sensory,episphere,left,
+1781610,fragment 1781611,,,fragment,fragment,other,
+1779518,MNob-contra_sg1l2,,,motor,segment_1,left,
+1778488,pnb 1778489,,,other,segment_2,right,
+1778482,ventralpostParaPUc1_sg1r,parapodPU,Sensory neuron,sensory,segment_2,right,
+1778044,pnb 1778045,,,other,segment_2,left,
+1777190,SN 1777191,,,sensory,episphere,right,
+1777083,fragment 1777084,,,fragment,fragment,other,
+1776504,MNring_sg2l5,MNring,Motoneuron,motor,segment_2,left,
+1776476,MNring_sg2l3,MNring,Motoneuron,motor,segment_2,left,
+177343,hPUc1_r,hPUc1,Sensory neuron,sensory,episphere,right,
+1770014,SNcir 1770015,,,sensory,segment_0,right,
+1769485,SNimmature_pstr 1769486,,,sensory,fragment,right,
+1764464,ventraltrunkPB1_sg2l,PB,Sensory neuron,sensory,segment_2,left,dense cored vesicles
+1763759,MNarm_sg3r,MNarm,Motoneuron,motor,segment_3,right,
+1763749,MNchaet_sg3r3,,,motor,segment_3,right,
+1763522,MNacic_sg1r,MNacic,Motoneuron,motor,segment_1,right,
+1757115,MNarm_sg2r2,MNarm,Motoneuron,motor,segment_2,right,
+1756581,ventralParaPU2_sg2r,trochPU,Sensory neuron,sensory,segment_2,right,dense cored vesicles
+1755683,VNC neuron 1755684,,,other,segment_2,right,
+1755464,INcommasc_sg1r,,,interneuron,segment_1,right,
+1755080,MNVNC_sg2l 1755081,,,motor,segment_2,left,
+1753932,MNantelope_sg1r,MNantelope,Motoneuron,motor,segment_1,right,
+175367,prototroch_12clock_P,prototroch,multiciliated cell,effector,episphere,left,
+1752235,MNwave_sg3r2,MNwave,Motoneuron,motor,segment_3,right,
+1750890,fragment 1750891,,,fragment,fragment,other,
+1750414,VNC neuron 1750415,,,other,segment_3,right,
+1748893,fragment 1748894,,,fragment,fragment,other,
+174545,prototroch_12clock_A,prototroch,multiciliated cell,effector,episphere,left,
+1744577,INhead_r 1330968,,,interneuron,episphere,right,
+1744183,pnb 1744184,,,other,segment_3,left,
+1744166,IN 1744167,,,other,segment_3,left,
+1742612,INipsiasc_sg0r 1742613,,,interneuron,segment_0,right,
+174256,prototroch_10clock_A,prototroch,multiciliated cell,effector,episphere,right,
+1742500,INipsidesc_sg1l 1742501,,,interneuron,segment_1,left,
+1741994,neuron 1741995,,,fragment,fragment,other,
+174199,hPUc1_l,hPUc1,Sensory neuron,sensory,episphere,left,
+1741539,IN 1741540,,,interneuron,segment_2,right,
+1741422,MNring_sg1l4,MNring,Motoneuron,motor,segment_1,left,
+1741418,MNring_sg1l2,MNring,Motoneuron,motor,segment_1,left,
+1741164,neuron 1741165,,,fragment,fragment,other,
+1739384,MNladder_sg1r,MNladder,Motoneuron,motor,segment_1,right,
+1739198,INcomm-DownL_sg1l,INcomm-DownL,Interneuron,interneuron,segment_1,left,
+1739164,INipsiasc_sg2l 1739165,,,other,segment_2,left,
+1738973,fragment 1738974,,,fragment,fragment,other,
+1737560,fragment Acicula-base 1737561,,,fragment,fragment,other,
+1737305,MNwave fragment 1737306  fragment,,,fragment,fragment,other,
+1737105,MS2,MS4,Sensory neuron,sensory,episphere,right,cholinergic
+1736887,dsoCR_1l,hCR,Sensory neuron,sensory,episphere,left,glutamatergic orexin/allatotropin dense cored vesicles
+1736843,antCR_5l; SN,hCR,Sensory neuron,sensory,episphere,left,glutamatergic orexin/allatotropin dense cored vesicles
+1736582,MUSobA-trans_sg3r1,MUSobA-trans,muscle,effector,segment_3,right,
+1734778,fragment 1734779,,,fragment,fragment,other,
+1733661,Neuron 1733662,,,fragment,fragment,other,
+1732697,INsplitCR_sg0r1  ,INsplitCR,Interneuron,interneuron,segment_0,right,pigment dispersing factor leucokinin dense cored vesicles
+1732448,INarc1_l,INarc1,Interneuron,interneuron,episphere,left,dense cored vesicles
+1732439,INDLSO_l2,INDLSO,Interneuron,interneuron,episphere,left,dense cored vesicles
+1732420,INMIP_l 1732421,,,interneuron,episphere,left,
+1732349,interparaPM1_sg2l,interparaPM1,Sensory neuron,sensory,segment_2,left,
+1732338,INcomm-Upcross_sg2l1,INcomm-Upcross,Interneuron,interneuron,segment_2,left,dense cored vesicles
+1732322,INcommasc_sg3l 1732322,,,interneuron,segment_3,left,
+1732307,flat-glia_1286549,flat-glia,glia cell,effector,segment_2,right,
+1732300,INATOpyg_r,INATOpyg,Interneuron,interneuron,pygidium,right,orexin/allatotropin dense cored vesicles
+1732295,INpreLadder_sg3r,INpreLadder,Interneuron,interneuron,segment_3,right,orexin/allatotropin dense cored vesicles
+1732273,INcomm_centralcb_sg3r 1732274,,,interneuron,segment_3,right,
+1732257,INcommasc_sg3l1 1732257,,,interneuron,segment_3,right,
+1732185,MUSobP-neuV_sg2r4,MUSobP-neuV,muscle,effector,segment_2,right,
+1732125,INbush 1732126,,,interneuron,episphere,left,
+1732111,MN3_r,MN3,Motoneuron,motor,episphere,right,cholinergic dense cored vesicles
+1732095,INsplitCR_sg2l2 ,INsplitCR,Interneuron,interneuron,segment_2,left,pigment dispersing factor leucokinin dense cored vesicles
+1731953,INsplitVent_sg2r,INsplitVent,Interneuron,interneuron,segment_2,right,dense cored vesicles
+1731718,INcommdesc_sg2r 1731719,,,interneuron,segment_3,right,
+1731420,INdesc_r 1731420,,,interneuron,episphere,right,
+1731304,INsplitCR_sg1r3 ,INsplitCR,Interneuron,interneuron,segment_1,right,pigment dispersing factor leucokinin dense cored vesicles
+1731062,chaeMech_sg3r3,chaeMech,Sensory neuron,sensory,segment_3,right,dense cored vesicles
+1731014,INcosplit_sg2r1 1731014,,,interneuron,segment_2,right,
+1730843,INcommdesc_sg3r 1730844,,,interneuron,segment_3,right,
+1730785,ventralParaPU2_sg2l,trochPU,Sensory neuron,sensory,segment_2,left,dense cored vesicles
+1730175,SNpyg 1354804,,,sensory,pygidium,left,
+1729830,MNVNC_sg3r 1729831,,,motor,segment_3,right,
+1729648,MNbow_sg2l1; proenk,MNbow,Motoneuron,motor,segment_2,left,proenkephalin dense cored vesicles
+1729214,INMBtype4_r3,,,interneuron,episphere,right,
+1729206,Glia-pigmented_1729207,Glia-pigmented,glia cell,effector,episphere,left,
+1728847,MUSlongV_sg2l6,MUSlongV,muscle,effector,segment_2,left,
+1728563,MNchae_sg2r,MNchae,Motoneuron,motor,segment_2,right,dense cored vesicles
+1728550,INbackcross3_l,INbackcross,Interneuron,interneuron,segment_3,left,
+172769,INsplitPBant_sg1l,INsplitPBant,Interneuron,interneuron,segment_1,left,dense cored vesicles
+1727474,MNcrab_sg2l1,MNcrab,Motoneuron,motor,segment_2,left,
+1726644,ventralSOMA-decusL 1726645_sg3,,,other,pygidium,right,
+1726596,INcommasc_sg2l 1726597,,,other,segment_2,left,
+1726348,INsplitPUh_l2,INsplitPUh,Interneuron,interneuron,episphere,left,dense cored vesicles
+1725737,INcomm_sg1l 1725738,,,interneuron,segment_1,left,
+1725480,INsplitHairyCR_sg2r1,,,interneuron,segment_2,right,
+1725169,INsplit_sg2r 1725170,,,interneuron,segment_2,right,
+1725002,INcommdesc_sg1l 1725003,,,interneuron,segment_1,left,
+1721958,fragment 1721959,,,fragment,fragment,other,
+1721342,SNMB2_2l,SNMB2,Sensory neuron,sensory,episphere,left,dense cored vesicles
+1720448,neuron 1720449,,,fragment,fragment,other,
+1718172,coelothelium_1718173,coelothelium,coelothelium,other,segment_3,right,
+1717565,INMBtype9_l1,INMBtype9,Interneuron,interneuron,episphere,left,
+1717380,IN 1717381,,,interneuron,segment_1,left,
+1715988,neuron 1715989,,,fragment,fragment,other,
+1715549,MBmouth _r3,MBmouth,Interneuron,interneuron,episphere,right,dense cored vesicles
+171166,akrotroch_r2,akrotroch,multiciliated cell,effector,episphere,right,
+1705565,INMBdev 1705565,,,interneuron,episphere,left,
+1704860,INdecussPre_l,INdecussPre,Interneuron,interneuron,episphere,left,
+1704627,INR1_r2,INR1,Interneuron,interneuron,episphere,right,dense cored vesicles
+170458,flat-glia_170458,flat-glia,glia cell,effector,segment_2,right,
+1704296,NOSOMA-SHORT 1704297,,,fragment,fragment,other,
+1703468,MUStrans_sg2r7,MUStrans,muscle,effector,segment_2,right,
+1703455,MUStrans_sg2r5,MUStrans,muscle,effector,segment_2,right,
+1703390,MUStrans_sg2r6,MUStrans,muscle,effector,segment_2,right,
+1701849,INdecuss_r 1701850,,,interneuron,episphere,right,
+1700942,dorsalTeloPUc_1l,trochPU,Sensory neuron,sensory,segment_3,left,dense cored vesicles
+1700859,dorsalTeloPU2l,trochPU,Sensory neuron,sensory,segment_3,left,dense cored vesicles
+1700071,fragment  1700072,,,fragment,fragment,other,
+1700043,MNacicular_sg3l 1700044,,,motor,segment_3,left,
+1699907,Neuron 1699908,,,fragment,fragment,other,
+1699767,INipsiasc_sg3l 1699768,,,interneuron,segment_3,left,
+1699713,ventralTeloPUc_2l,trochPU,Sensory neuron,sensory,segment_3,left,dense cored vesicles
+1697854,MNspider-post_sg3r2,MNspider-post,Motoneuron,motor,segment_3,right,
+1697791,fragment 1697792,,,fragment,fragment,other,
+1696456,INcomm-Upcross_sg2l2,INcomm-Upcross,Interneuron,interneuron,segment_2,left,dense cored vesicles
+169574,IN 169575,,,interneuron,segment_1,right,
+1695383,SHORTNOSOMANeuron 1695384,,,fragment,fragment,other,
+1695283,fragment 1695284,,,fragment,fragment,other,
+1693946,MN fragment 1693947,,,fragment,fragment,other,
+1692432,neuron 1692433,,,fragment,fragment,other,
+1692181,neuron 1692182,,,fragment,fragment,other,
+1691763,chaeMech_sg3l3,chaeMech,Sensory neuron,sensory,segment_3,left,dense cored vesicles
+1690429,MNac_sg1r 1690430,,,motor,segment_1,right,
+1690116,dorsalParaPU2_sg2r,trochPU,Sensory neuron,sensory,segment_2,right,dense cored vesicles
+1688755,MNax_sg1r2,,,motor,segment_2,left,
+1688689,hCR1_r; SN,hCR,Sensory neuron,sensory,episphere,right,glutamatergic orexin/allatotropin dense cored vesicles
+1688455,flat-glia_GliaCR_sg1r1,flat-glia,glia cell,effector,segment_1,right,
+1687663,fragment 1687664,,,fragment,fragment,other,
+1685644,VNC_sg1r 1685645,,,other,segment_1,right,
+1685031,fragment  1685032,,,fragment,fragment,other,
+1684965,MNarm_sg2l1,MNarm,Motoneuron,motor,segment_2,left,
+1684795,connective_tissue_cell 1684796,,,other,segment_2,right,
+1683885,INcommasc_sg2r 1683886,,,interneuron,segment_2,right,
+1683821,INipsiasc_sg3l 1274482,,,interneuron,segment_3,left,
+1682794,INshort 1682795,,,interneuron,segment_1,right,
+168075,akrotroch_l4,akrotroch,multiciliated cell,effector,episphere,left,
+1680741,ciliatedGland_r2,ciliatedGland,gland cell,effector,segment_1,right,
+1679615,MNring_sg1r1,MNring,Motoneuron,motor,segment_1,right,
+1678918,INFVa-pyg_l1,INFVa-pyg,Interneuron,interneuron,pygidium,left,FVamide leucokinin dense cored vesicles
+1678692,MNob-post_sg1l,,,motor,segment_1,left,
+1678661,MNring_sg1r2,MNring,Motoneuron,motor,segment_1,right,
+1677775,MNperiph 1677776,,,motor,segment_2,left,
+1677407,MNob-post_sg1r,,,motor,segment_1,right,
+167671,eyespot-PRCR3_l,eyespot-PRCR3,Sensory neuron,sensory,episphere,left,cholinergic FVRIamide
+1675926,fragment 1675927,,,fragment,fragment,other,
+1675901,INcommdesc_sg1l 1675902,,,interneuron,segment_1,left,
+1675823,SNdors_sg1r,,,sensory,segment_1,right,
+1674499,INcomm_sg1l 1674500,,,interneuron,segment_1,left,
+1674291,MNpostacic_sg1l1,MNpostacic,Motoneuron,motor,segment_1,left,dense cored vesicles
+1674019,INcomm-Upcross_sg2r1,INcomm-Upcross,Interneuron,interneuron,segment_2,right,dense cored vesicles
+1673947,INipsidesc_sg1r 1673947,,,other,segment_1,right,
+1673505,MUStrans_sg2r3,MUStrans,muscle,effector,segment_2,right,
+1673139,VNC_sg2l 1673140,,,other,segment_2,left,
+16719,MS1,MS1,Sensory neuron,sensory,episphere,left,cholinergic
+1671147,MNchae_sg1r,MNchae,Motoneuron,motor,segment_1,right,dense cored vesicles
+1670599,MUSobP-neuV_sg2l4,MUSobP-neuV,muscle,effector,segment_2,left,
+1670429,paratroch_III_vl_1; telotroch_vl_1,paratroch,multiciliated cell,effector,segment_3,left,
+167009,akrotroch_l3,akrotroch,multiciliated cell,effector,episphere,left,
+1667913,MNring_sg2r1,MNring,Motoneuron,other,segment_2,right,
+1667277,VNC_sg1r 1667278,,,other,segment_1,right,
+16668,PRC_pr1,PRC,Sensory neuron,sensory,episphere,right,glutamatergic
+1665129,MNperifche_sg1r,,,motor,segment_1,right,
+1663516,MNperifche_sg1fragment 1663517,,,fragment,fragment,other,
+1663439,MNperifob_sg1r,,,motor,segment_1,right,
+1663434,INperif 1663435,,,interneuron,segment_1,right,
+1663161,MNperifac_sg1r2,,,motor,segment_1,right,
+1661238,MUSobP-neuV_sg1l3,MUSobP-neuV,muscle,effector,segment_1,left,
+1659941,pnb 1659942,,,other,segment_2,left,
+1659211,fragment 1659212,,,fragment,fragment,other,
+1658527,VNCneuron 1658528,,,other,segment_2,right,
+1657186,fragment 1657187,,,fragment,fragment,other,
+1656524,ciliatedGland_l7,ciliatedGland,gland cell,effector,segment_1,left,
+1656440,INcommasc_sg1l 1656441,,,interneuron,segment_1,left,
+1655775,coelothelium_1655776,coelothelium,coelothelium,other,segment_1,right,
+1654629,INdecussPre_r,INdecussPre,Interneuron,interneuron,episphere,right,
+1654460,MUStrans_sg3r3,MUStrans,muscle,effector,segment_3,right,
+1653907,INsplitCR_sg2l3; leuco,INsplitCR,Interneuron,interneuron,segment_2,left,pigment dispersing factor leucokinin dense cored vesicles
+1652811,INVNC 1652812,,,interneuron,segment_2,right,
+1652654,IN 1652655,,,interneuron,episphere,right,
+1652177,INcomm-DownL_sg1r  ,INcomm-DownL,Interneuron,interneuron,segment_1,right,
+1650725,INipsiasc_sg1r 1650726,,,interneuron,segment_1,right,
+1649555,MUSac-neuPV_sg1l1,MUSac-neuPV,muscle,effector,segment_1,left,
+1649437,MUSac-neuPV_sg1l2,MUSac-neuPV,muscle,effector,segment_1,left,
+1648927,MUSchae-neuDac_sg2l2,MUSchae-neuDac,muscle,effector,segment_2,left,
+1648444,MUSac-neuAV_sg3l1,MUSac-neuAV,muscle,effector,segment_3,left,
+1648285,Neuron 1648286,,,fragment,fragment,other,
+1648091,neuron 1648092,,,fragment,fragment,other,
+1647763,MUSac-neuAV_sg1l1,MUSac-neuAV,muscle,effector,segment_1,left,
+1647512,MUSac-notA_sg2l2,MUSac-notA,muscle,effector,segment_2,left,
+1646402,MC4-ciomn-l,,,other,episphere,left,
+1646318,MUSac-neuDach_sg2l2,MUSac-neuDach,muscle,effector,segment_2,left,
+1646209,INsplitPUh_l1,INsplitPUh,Interneuron,interneuron,episphere,left,dense cored vesicles
+1646125,IN 1646126,,,interneuron,segment_1,left,
+1645973,MUSac-neuDy_sg2l1,MUSac-neuDy,muscle,effector,segment_2,left,
+1645931,MUSac-neuDx_sg2l2,MUSac-neuDx,muscle,effector,segment_2,left,
+1645907,MUSac-neuDx_sg2l,MUSac-neuDx,muscle,effector,segment_2,left,
+1645789,INipsidesc_sg1l 1645790,,,interneuron,segment_1,left,
+1645747,INasc-l 1645748,,,interneuron,segment_1,left,
+1645026,INdecuss_r 1321500,,,interneuron,episphere,right,
+1643440,INimmature 1643441,,,other,segment_1,left,
+1639675,SN 1639676,,,sensory,episphere,right,
+1639584,SN-DLSO2_necklace-r,SN-DLSO2,Sensory neuron,sensory,episphere,right,dense cored vesicles
+1639181,IN 1639182,,,interneuron,episphere,left,
+1639124,SNimmature_sg0l 1655416,,,sensory,segment_0,left,
+1637520,neuron 1637521,,,fragment,fragment,other,
+1636201,fragment 1636202,,,fragment,fragment,other,
+1635545,MUSac-neuPV_sg3l2,MUSac-neuPV,muscle,effector,segment_3,left,
+1635512,MUSac-neuPV_sg3l1,MUSac-neuPV,muscle,effector,segment_3,left,
+1635500,MUStrans_sg3l3,MUStrans,muscle,effector,segment_3,left,
+1635416,IN 1635417,,,interneuron,episphere,right,
+1635279,INdecuss_l 1635280,,,interneuron,episphere,left,
+1633987,MUSac-neuPD_sg2l1,MUSac-neuPD,muscle,effector,segment_2,left,
+1633938,MUSchae-notAac_sg2l1,MUSchae-notAac,muscle,effector,segment_2,left,
+1633569,MUSchae-notAac_sg2l4,MUSchae-notAac,muscle,effector,segment_2,left,
+1633532,MUSchae-notAac_sg2l3,MUSchae-notAac,muscle,effector,segment_2,left,
+1633288,MUSobP-notD_sg2l3,MUSobP-notD,muscle,effector,segment_2,left,
+1633251,MUSchae-notDob_sg2l3,MUSchae-notDob,muscle,effector,segment_2,left,
+1632536,MUSchae-neuDac_sg2l3,MUSchae-neuDac,muscle,effector,segment_2,left,
+1632286,MUSobA-lpp_sg2r2,MUSobA-lpp,muscle,effector,segment_2,right,
+1631633,MUSchae-notA_sg2l1,MUSchae-notA,muscle,effector,segment_2,left,
+1631145,neuropodPUc1_sg3l,parapodPU,Sensory neuron,sensory,segment_3,left,
+1630186,MUSac-neuAV_sg2l1,MUSac-neuAV,muscle,effector,segment_2,left,
+1630022,MUSobA-re_sg2l3,MUSobA-re,muscle,effector,segment_2,left,
+1629968,MUSchae-Are_sg2l1,MUSchae-Are,muscle,effector,segment_2,left,
+1629909,MUSobA-re_sg2l1,MUSobA-re,muscle,effector,segment_2,left,
+1629808,MUSobA-lpp_sg2l1,MUSobA-lpp,muscle,effector,segment_2,left,
+1629097,MUStrans_sg2l4,MUStrans,muscle,effector,segment_2,left,
+1627479,INhead_l 1627480,,,interneuron,episphere,left,
+1626922,MUSchae-notA_sg1l1,MUSchae-notA,muscle,effector,segment_1,left,
+162660,neuron 162661,,,fragment,fragment,other,
+1626582,MUSchae-notAac_sg1l3,MUSchae-notAac,muscle,effector,segment_1,left,
+1626390,INcosplit_sg2r1 1626390,,,interneuron,segment_2,right,
+1626256, fragment 1457033,,,fragment,fragment,other,
+1626051,MUSac-notA_sg2l1,MUSac-notA,muscle,effector,segment_2,left,
+1625884,MUSac-notP_sg2l2,MUSac-notP,muscle,effector,segment_2,left,
+1625586,MUSac-notP_sg2l1,MUSac-notP,muscle,effector,segment_2,left,
+1625158,spinPB3_sg3l,PB,Sensory neuron,sensory,segment_3,left,dense cored vesicles
+1624567,INbiaxLeg_sg2l2,INbiaxLeg,Interneuron,interneuron,segment_2,left,FVamide dense cored vesicles
+1623277,MUSac-neuAV_sg3l2,MUSac-neuAV,muscle,effector,segment_3,left,
+1623138,MUSac-neuDx_sg3l2,MUSac-neuDx,muscle,effector,segment_3,left,
+1621996,MUSobA-mlpp_sg3r1,MUSobA-mlpp,muscle,effector,segment_3,right,
+1621926,MUStrans_sg3r7,MUStrans,muscle,effector,segment_3,right,
+1621549,MUSchae-neuAVt_sg3r1,MUSchae-neuAVt,muscle,effector,segment_3,right,
+1618231,neuron 1618232,,,fragment,fragment,other,
+1617669,MUSchae-neuDac_sg2r2,MUSchae-neuDac,muscle,effector,segment_2,right,
+1617521,coelothelium_1617522,coelothelium,coelothelium,other,segment_3,left,
+161743,INrope_r1,INrope,Interneuron,interneuron,episphere,right,dense cored vesicles
+1617305,Neuron 1617306,,,fragment,fragment,other,
+1617129,INbiaxH_sg2r,INbiaxH,Interneuron,interneuron,segment_2,right,dense cored vesicles
+1616689,Neuron 1616690,,,fragment,fragment,other,
+1616645,INlongCR-UpL_sg3r1,,,interneuron,segment_3,right,
+1616492,INsplit_sg2r 1616493,,,interneuron,segment_2,right,
+1616482,INshort 1616483,,,interneuron,segment_2,left,
+1616478,ecto fragment 1616479,,,fragment,fragment,other,
+1615940,fragment 1615940,,,fragment,fragment,other,
+1613646,INCM_sg1r1,INCM,Interneuron,interneuron,segment_1,right,dense cored vesicles
+1613030,fragment MN 1613031,,,fragment,fragment,other,
+1612468,neuron 1612469,,,fragment,fragment,other,
+1612233,INsplit_sg1r 1612234,,,interneuron,segment_1,right,
+1612093,neuron 1612094,,,fragment,fragment,other,
+1611683,INsplitCR_sg2r3,INsplitCR,Interneuron,interneuron,segment_2,right,pigment dispersing factor leucokinin dense cored vesicles
+1611442,INipsidesc_sg2l 1611443,,,interneuron,segment_2,left,
+1609864,chaeMech_sg2r3,chaeMech,Sensory neuron,sensory,segment_2,right,dense cored vesicles
+1609129,INshort_lmmature_l 1609130,,,interneuron,segment_1,left,
+1608465,fragment 1608466,,,fragment,fragment,other,
+1608424,fragment 1608425,,,fragment,fragment,other,
+1608290,INsplitRYa_sg1l,,,interneuron,segment_1,left,
+1607605,INipsiasc_sg1r 1607606,,,interneuron,segment_1,right,
+1605349,MUSobA-arc_sg2r3,MUSobA-arc,muscle,effector,segment_2,right,
+1604316,INipsidesc_sg1l,,,interneuron,segment_1,left,
+1603906,MUStrans_sg1r2,MUStrans,muscle,effector,segment_1,right,
+1603842,fragment 1603843,,,fragment,fragment,other,
+1603827,INipsidesc_sg1r 1603828,,,interneuron,segment_1,right,
+1603013,MN no soma 1603014,,,fragment,fragment,other,
+1602700,INperiasc_sg1l,,,interneuron,segment_1,left,
+1602680,INcommasc_sg1r 1602681,,,interneuron,segment_1,right,
+1601839,MUSac-notM_sg2l2,MUSac-notM,muscle,effector,segment_2,left,
+160141,antPUc_1r; SN,antPUc,Sensory neuron,sensory,episphere,right,
+1601265,support cell 1601266,,,other,segment_1,left,
+1600836,INcommdesc_sg1r 1600837,,,interneuron,segment_1,right,
+1600828,INcosplit_sgr1,,,interneuron,segment_2,right,
+1600781,fragment 1600782,,,fragment,fragment,other,
+1600760,INsplitPBsg1r2,INsplitPB,Interneuron,interneuron,segment_1,right,FVamide orexin/allatotropin proenkephalin dense cored vesicles
+1599765,INasc_sg1l 1599766,,,interneuron,segment_1,left,
+1598938,VNC neuron 1598939,,,other,segment_2,left,
+1598752,MNladder_sg1l,MNladder,Motoneuron,motor,segment_1,left,
+1597825,fragment ciomn 1597825,,,fragment,fragment,other,
+1597423,MUSlongV_pygr,MUSlongV,muscle,effector,pygidium,right,
+1595817,fragment 1595818,,,fragment,fragment,other,
+1594725,neuron 1594726,,,fragment,fragment,other,
+1594476,fragment 1594477,,,fragment,fragment,other,
+1594313,pygCirrusPUSM_r,pygCirrusPUSM,Sensory neuron,sensory,pygidium,right,
+1593769,fragment large 1593770 soma in trunk - to find,,,fragment,fragment,other,
+1593030,MUSac-neuDach_sg1r1,MUSac-neuDach,muscle,effector,segment_1,right,
+1592945,MUSchae-notAac_sg1r2,MUSchae-notAac,muscle,effector,segment_1,right,
+1592906,MUSchae-notAac_sg1r4,MUSchae-notAac,muscle,effector,segment_1,right,
+1592896,INcommdesc_sg2l 1592896,,,interneuron,segment_2,left,
+1592784,MUSac-notM_sg1r2,MUSac-notM,muscle,effector,segment_1,right,
+1591857,fragment 1591858,,,fragment,fragment,other,
+1591471,SN 1591472,,,sensory,segment_2,left,
+1590675,MUSchae-notAac_sg3r4,MUSchae-notAac,muscle,effector,segment_3,right,
+1590060,neuron 1590061,,,fragment,fragment,other,
+1589825,MUSchae-notD_sg2r1,MUSchae-notD,muscle,effector,segment_2,right,
+1589782,INVNC_sg1r 1589783,,,interneuron,segment_1,right,
+1588419,notopodPUc1_sg1l (deprecatedMNperif) 1588420,parapodPU,Sensory neuron,sensory,segment_1,left,
+1588269,MUSobP-notD_sg2r2,MUSobP-notD,muscle,effector,segment_2,right,
+1588133,INperifsplit_sg1l 1592517,,,interneuron,segment_1,left,
+1588112,IN 1588113,,,interneuron,segment_1,left,
+1588107,MUSchae-notDob_sg2r3,MUSchae-notDob,muscle,effector,segment_2,right,
+1587973,IN 1587974,,,interneuron,segment_1,left,
+1587509,MUStrans_sg2r4,MUStrans,muscle,effector,segment_2,right,
+1586304,MUSobP-notD_sg1r2,MUSobP-notD,muscle,effector,segment_1,right,
+1585890,MUSac-notM_sg1r1,MUSac-notM,muscle,effector,segment_1,right,
+1585542,MUSchae-notAac_sg1r1,MUSchae-notAac,muscle,effector,segment_1,right,
+1585416,MNchae_sg1l2,MNchae,Motoneuron,other,segment_1,left,dense cored vesicles
+1585339,MUSchae-neuDac_sg1r6,MUSchae-neuDac,muscle,effector,segment_1,right,
+1585014,MUSac-notP_sg1r2,MUSac-notP,muscle,effector,segment_1,right,
+1584845,MUSobP-neuV_sg1r5,MUSobP-neuV,muscle,effector,segment_1,right,
+1583195,INbiax_sg1r1 1583195,,,interneuron,segment_1,right,
+1582964,INipsidesc_sg1r 1582965,,,interneuron,segment_1,right,
+1582753,neuron 1582754,,,fragment,fragment,other,
+1582515,fragment  1582516,,,fragment,fragment,other,
+1582275,INcommdesc_sg1l 1582276,,,interneuron,segment_1,left,
+1580828,fragment 1580829,,,fragment,fragment,other,
+1580705,neuron 1580706,,,fragment,fragment,other,
+1579204,MNantacic_sg2r1,MNantacic,Motoneuron,motor,segment_2,right,
+1578507,MNVNC_sg2r 1578508,,,motor,segment_2,right,
+1578084,INhead_r 1578085,,,interneuron,episphere,right,
+1577568,fragment 1577569,,,fragment,fragment,other,
+1576570,fragment 1576571,,,fragment,fragment,other,
+1576450,MUSchae-neuVob_sg3l2,MUSchae-neuVob,muscle,effector,segment_3,left,
+1576419,fragment 1576420,,,fragment,fragment,other,
+1576392,VNCneuron_sg2l 1576393,,,other,segment_2,left,
+1576129,MUSchae-notAac_sg3l1,MUSchae-notAac,muscle,effector,segment_3,left,
+1575931,fragment 1575932,,,fragment,fragment,other,
+1574394,MUSac-notP_sg3r2,MUSac-notP,muscle,effector,segment_3,right,
+1574311,MUSchae-neuDac_sg3l3,MUSchae-neuDac,muscle,effector,segment_3,left,
+1573224,IN 1573225,,,interneuron,segment_1,left,
+1571934,INsplit_sg1r 1571935,,,interneuron,segment_1,right,
+1571286,INsplitPUh_r1,INsplitPUh,Interneuron,interneuron,segment_0,right,dense cored vesicles
+1570928,INcomm_sg2l 1570929,,,interneuron,segment_2,left,
+1570785,MUSchae-neuDac_sg3l1,MUSchae-neuDac,muscle,effector,segment_3,left,
+1570773,MUSac-notA_sg2r1,MUSac-notA,muscle,effector,segment_2,right,
+1570739,MUSac-notA_sg1l1,MUSac-notA,muscle,effector,segment_1,left,
+1570729,MUSac-notP_sg1l2,MUSac-notP,muscle,effector,segment_1,left,
+1570700,MUSobP-noty_sg1l1,MUSobP-noty,muscle,effector,segment_1,left,
+1570688,MUSobA-re_sg1r1,MUSobA-re,muscle,effector,segment_1,right,
+1570363,MUSobP-notV_sg1l2,MUSobP-notV,muscle,effector,segment_1,left,
+1570188,VNC 1570189,,,interneuron,segment_2,right,
+1569660,INsplitBronto_sg1r; ATO,INsplitBronto,Interneuron,interneuron,segment_1,right,orexin/allatotropin dense cored vesicles
+156947,hCirrusPU_c1r,hCirrusPU,Sensory neuron,sensory,segment_0,right,
+1569125,MUSchae-notAre_sg3l1,MUSchae-notAre,muscle,effector,segment_3,left,
+1569102,MUSchae-notAac_sg3l4,MUSchae-notAac,muscle,effector,segment_3,left,
+1569091,MUSchae-notAac_sg3l2,MUSchae-notAac,muscle,effector,segment_3,left,
+1568802,MUSobA-re_sg1l2,MUSobA-re,muscle,effector,segment_1,left,
+1568781,MUSobA-re_sg1r4,MUSobA-re,muscle,effector,segment_1,right,
+1568596,MUSobA-re_sg1l3,MUSobA-re,muscle,effector,segment_1,left,
+1568555,MUSobP_sg0r2,,,effector,segment_0,right,
+1568544,MUSobA-re_sg1r5,MUSobA-re,muscle,effector,segment_1,right,
+1568536,MUSobA-trans_sg1r1,MUSobA-trans,muscle,effector,segment_1,right,
+1568469,MUStrans_sg1r1,MUStrans,muscle,effector,segment_1,right,
+1567361,INipsi-bifushort_r 1567362,,,interneuron,segment_1,right,
+1567204,MUSchae-neuDac_sg2r3,MUSchae-neuDac,muscle,effector,segment_2,right,
+1567189,MNbiramous_sg2r1,MNbiramous,Motoneuron,motor,segment_2,right,
+1567156,MUSac-neuPD_sg2r1,MUSac-neuPD,muscle,effector,segment_2,right,
+1567066,fragment MNacicular 1567067,,,fragment,fragment,right,
+1567054,MNcontra_sg2l2,,,other,segment_2,left,
+1567002,MUSac-neuDach_sg2r2,MUSac-neuDach,muscle,effector,segment_2,right,
+1566972,MUSac-neuDx_sg2r2,MUSac-neuDx,muscle,effector,segment_2,right,
+1566960,MNarm_sg2r1,MNarm,Motoneuron,motor,segment_2,right,
+1565731,neuron 1565732,,,fragment,fragment,other,
+1565599,IN 1565600,,,interneuron,segment_2,left,
+1564703,CB-pigment_1564704,CB-pigment,pigment cell,effector,episphere,left,
+1564536,fragment 1564537,,,fragment,fragment,other,
+1564419,fragment  1564420,,,fragment,fragment,other,
+1564364,MUSac-neuDy_sg2r1,MUSac-neuDy,muscle,effector,segment_2,right,
+1563802,IN 1563803,,,interneuron,episphere,left,
+1562482,IN 1562483,,,interneuron,episphere,left,
+1562433,INbiaxH_sg1r,INbiaxH,Interneuron,interneuron,segment_1,right,dense cored vesicles
+1560783,INcomm-Upcross_sg2r2,INcomm-Upcross,Interneuron,interneuron,segment_2,right,dense cored vesicles
+1560655,INdecuss_l 1560655,,,interneuron,episphere,left,
+1560393,cMNdc,cMNdc,Interneuron,interneuron,episphere,left,pigment dispersing factor dense cored vesicles
+1559953,MUSchae-neuDac_sg1r4,MUSchae-neuDac,muscle,effector,segment_1,right,
+1554727,INcomm_sg2l 1554728,,,other,segment_2,left,
+1554019,MNheadV_r2,MNheadV,Motoneuron,motor,episphere,right,
+1552918,VNC_sg2r 1552919,,,other,segment_2,right,
+15519,PRC_pr2,PRC,Sensory neuron,sensory,episphere,right,glutamatergic
+1551483,INbackcross2_r,INbackcross,Interneuron,interneuron,segment_2,right,
+1551388,fragment MS 1551389,,,fragment,fragment,other,
+1549787,MNsmile_sg1l7,MNsmile,Motoneuron,motor,segment_1,left,dense cored vesicles
+1548773,IN-decus_l 1548774sg1,,,interneuron,segment_1,left,
+1548310,MUSac-neuPD_sg1r1,MUSac-neuPD,muscle,effector,segment_1,right,
+1548290,MUSchae-neuDac_sg1l4,MUSchae-neuDac,muscle,effector,segment_1,left,
+1547950,MUSac-notP_sg1l1,MUSac-notP,muscle,effector,segment_1,left,
+1547439,SNnuch_r19,,,sensory,episphere,right,
+1547424,MNVNC 1547425,,,motor,segment_1,left,
+1546413,MUSobP-notV_sg1r2,MUSobP-notV,muscle,effector,segment_1,right,
+1546007,INipsiasc_sg2l 1279738,,,interneuron,segment_2,left,
+1545686,MUSac-notA_sg1r1,MUSac-notA,muscle,effector,segment_1,right,
+1545589,MUSchae-Are_sg2r1,MUSchae-Are,muscle,effector,segment_2,right,
+1545565,coelothelium_1545566,coelothelium,coelothelium,other,segment_2,left,
+1545349,INsplitCR_sg3l1,INsplitCR,Interneuron,interneuron,segment_3,left,pigment dispersing factor leucokinin dense cored vesicles
+1545266,MUSchae-notAac_sg2r4,MUSchae-notAac,muscle,effector,segment_2,right,
+1545016,MUSchae-notAac_sg2r1,MUSchae-notAac,muscle,effector,segment_2,right,
+1544834,MUSlongV_sg1l1,MUSlongV,muscle,effector,segment_1,left,
+1544598,IN 1544599,,,interneuron,segment_3,right,
+1543220,Neuron 1543221,,,fragment,fragment,other,
+154304,INsplit_sg1r 154304,,,interneuron,segment_1,right,
+1541658,UnicilNonP_SNpost 1175413,,,sensory,pygidium,right,
+1541262,VNCneuron 1541263,,,interneuron,segment_2,left,
+1541032,MNarm_sg2l2,MNarm,Motoneuron,motor,segment_2,left,
+1539247,neuron 1539248,,,fragment,fragment,other,
+1536795,luqin2-postsynaptic1,,,fragment,fragment,other,
+1534321,MNax_sg2l; IN 1534322,,,interneuron,segment_2,left,
+1534074,IN 1534075,,,interneuron,segment_1,left,
+1533917,VNCneuron 1533918,,,other,segment_1,left,
+1533801,neuron 1533802,,,fragment,fragment,other,
+1533719,MN 1533720,,,motor,segment_3,left,
+1533713,fragment 1533714,,,fragment,fragment,other,
+153151,hCR2_r; SN,hCR,Sensory neuron,sensory,episphere,right,glutamatergic orexin/allatotropin dense cored vesicles
+1530009,INsplit_sg2r 1301718,,,interneuron,segment_2,right,
+1528799,fragment 1528800,,,fragment,fragment,other,
+1528697,MNipsiasc_sg3r 1528698,,,motor,segment_3,right,
+1528428,Neuron 1528429,,,fragment,fragment,other,
+1525669,INcommascFV_sg2l2,INcommascFV,Interneuron,interneuron,segment_2,left,FVamide pigment dispersing factor dense cored vesicles
+1525257,MNspider-post_sg2r2,MNspider-post,Motoneuron,motor,segment_2,right,
+1525235,MNperif 1525236,,,motor,segment_2,left,
+1524203,VNC_sg3r 1524203,,,other,segment_3,right,
+1521624,INdecus_l 1521625,,,other,segment_1,left,
+1521528,neuron 1521529,,,fragment,fragment,other,
+1521491,INipsiasc_sg3l 1521492,,,interneuron,segment_3,left,
+1520958,INsplit_sg2l 1520959,,,interneuron,segment_2,left,
+1520916,fragment 1520917,,,fragment,fragment,other,
+1520856,MNVNC 1520857,,,motor,segment_2,left,
+1520675,INipsiasc_sg2l 1520676,,,interneuron,segment_2,left,
+151847,PRC_al2,PRC,Sensory neuron,sensory,episphere,left,glutamatergic
+1517020,INdecus_l 1517021sg2,,,other,segment_2,left,
+1516938,neuron 1516939,,,fragment,fragment,other,
+1516536,ventralTeloPUc_1l,trochPU,Sensory neuron,sensory,segment_3,left,dense cored vesicles
+1515933,neuron 1515934,,,fragment,fragment,other,
+1515354,fragment 1515355,,,fragment,fragment,other,
+1514869,MNcommdesc_sg1r 1514870,,,motor,segment_1,right,
+1514458,neuron 1514459,,,fragment,fragment,other,
+1514425,neuron 1514426,,,fragment,fragment,other,
+1514371,pnb 1514372,,,other,segment_1,left,
+1514172,neuron 1514173,,,fragment,fragment,other,
+1509512,INsplitSNFV_sg1r,,,interneuron,segment_1,right,
+1509404,INcomm_sg1r 1509405,,,interneuron,segment_1,right,
+1507391,MUSac-notM_sg3r2,MUSac-notM,muscle,effector,segment_3,right,
+1504587,MUSac-neuDach_sg3r1,MUSac-neuDach,muscle,effector,segment_3,right,
+1504562,MUSac-notM_sg3r1,MUSac-notM,muscle,effector,segment_3,right,
+1504505,MUSac-notP_sg2r1,MUSac-notP,muscle,effector,segment_2,right,
+1504488,MUSac-notP_sg2r2,MUSac-notP,muscle,effector,segment_2,right,
+1504468,MUSobP-notD_sg2r5,MUSobP-notD,muscle,effector,segment_2,right,
+1504346,MUSobP-notD_sg2r3,MUSobP-notD,muscle,effector,segment_2,right,
+1504272,neuron 1504273,,,fragment,fragment,other,
+1504149,Neuron 1504150,,,fragment,fragment,other,
+1501871,MUSlongD_sg1r9,MUSlongD,muscle,effector,segment_1,right,
+1501849,MUSlongD_sg0r6,MUSlongD,muscle,effector,segment_0,right,
+1501807,MUSlongD_sg1l2,MUSlongD,muscle,effector,segment_1,left,
+1501795,MUSlongD_sg1l3,MUSlongD,muscle,effector,segment_1,left,
+1500956,pnb 1500957,,,other,segment_2,right,
+1500207,INcommasc_sg2l 1500208,,,interneuron,segment_2,left,
+1500133,Neuron 1500134,,,fragment,fragment,other,
+1499594,INipsidesc_sg1l 1499595,,,interneuron,segment_1,left,
+1499326,INsplit_sg1r 1499327,,,other,segment_1,right,
+1498439,SNtrunk_sgl1 1582321,,,sensory,segment_1,left,
+1498370,INdesc_l 1498371,,,interneuron,episphere,left,
+1493426,INcosplitATO_sg1l2,,,interneuron,segment_1,left,
+1491577,INdesc_sg2r 1491578,,,interneuron,segment_2,right,
+1491496,fragment 1491497,,,fragment,fragment,other,
+1490863,MNVNC 1490864,,,other,segment_2,right,
+1490791,NOSOMASHORTneuron 1490792,,,fragment,fragment,other,
+1490675,INcommasc_sg2l 1490676,,,interneuron,segment_2,left,
+1490623,fragment 1490624,,,fragment,fragment,other,
+1490551,INVNCdcv ipsiasc 1490552 ,,,interneuron,segment_2,right,
+1489889,INipsidesc_sg1r 1489890,,,interneuron,segment_1,right,
+1489841,INipsidesc_sg1r 1489842,,,other,segment_1,right,
+1489640,MNakro_l,MNakro,Motoneuron,motor,episphere,left,dense cored vesicles
+1489563,INproT2_l1,INproT2,Interneuron,interneuron,episphere,left,dense cored vesicles
+1488795,INcommdesc_sg1l2 1488796,,,interneuron,segment_1,left,
+1488411,MNring_sg1l3,MNring,Motoneuron,motor,segment_1,left,
+1488284,INcomm-Upcross_sg2r3,INcomm-Upcross,Interneuron,interneuron,segment_2,right,dense cored vesicles
+1488194,INsplitCR_sg2r2,INsplitCR,Interneuron,interneuron,segment_2,right,pigment dispersing factor leucokinin dense cored vesicles
+1487842,fragment 1487843,,,fragment,fragment,other,
+1487501,INMBdev 1487502,,,interneuron,episphere,left,
+1487196,INpreMNob_sg2l,,,interneuron,segment_2,left,
+1486952,fragment 1486953,,,fragment,fragment,other,
+1486810,MUSchae-notAac_sg1l4,MUSchae-notAac,muscle,effector,segment_1,left,
+1486647,MUSac-notP_sg3l1,MUSac-notP,muscle,effector,segment_3,left,
+1486628,MUSac-notM_sg3l1,MUSac-notM,muscle,effector,segment_3,left,
+1486591,MUSac-notP_sg3l2,MUSac-notP,muscle,effector,segment_3,left,
+1486527,MUSobP-neuDlong_sg3l4,MUSobP-neuDlong,muscle,effector,segment_3,left,
+1486363,MNring_sg2r6,MNring,Motoneuron,motor,segment_2,right,
+1486247,MNring_sg2r4,MNring,Motoneuron,motor,segment_2,right,
+1486136,INcommdesc_sg2l 1486137,,,interneuron,segment_2,left,
+1486039,MUSlongD_sg1l4,MUSlongD,muscle,effector,segment_1,left,
+1485984,MUSlongD_sg1l11,MUSlongD,muscle,effector,segment_1,left,
+1485960,MUSlongD_sg2l8,MUSlongD,muscle,effector,segment_2,left,
+1485154,MUSlongD_sg0l3,MUSlongD,muscle,effector,segment_0,left,
+1484007,INcommascATO_sg3l1,,,other,segment_3,left,
+1483318,fragment 1483318,,,fragment,fragment,other,
+1483099,INcommasc_sg2l 1483100,,,interneuron,segment_2,left,
+1483032,INipsiasc_sg2r 1483033,,,interneuron,segment_2,right,
+1482990,INcomm_sg2r 1482991,,,interneuron,segment_2,right,
+1482574,SNFVa_sg2r1,SNFVa,Sensory neuron,sensory,segment_2,right,FVamide dense cored vesicles
+1482547,INdecuss_l 1354049,,,interneuron,episphere,left,
+1481972,neuron 1481973,,,fragment,fragment,other,
+1481767,neuron 1481768,,,fragment,fragment,other,
+1481307,fragment 1481308,,,fragment,fragment,other,
+1480539,neuron 1480540,,,fragment,fragment,other,
+1480211,INcommdescATO_sg1r,,,interneuron,segment_1,right,
+1479580,INcosplit_sg2l 1479581,,,interneuron,segment_2,left,
+1479391,pnb 1479392,,,other,segment_2,right,
+1478193,MNcontra_sg2l1,,,other,segment_2,left,
+1477423,neuron 1477424,,,other,segment_2,right,
+1477378,INipsidesc_sg2r 1477379,,,interneuron,segment_2,right,
+1477335,MUSobA-re_sg3l5,MUSobA-re,muscle,effector,segment_3,left,
+1477119,MNpseu_sg2r,,,motor,segment_2,right,
+1477100,neuron 1477101,,,fragment,fragment,other,
+1477012,fragment 1477013,,,fragment,fragment,other,
+1476102,INcommasc_sg2l 1476103,,,other,segment_2,left,
+1474793,INMBdev_r 1474794,,,interneuron,episphere,right,
+1474100,MNVNC_sg3r  1044290,,,motor,segment_3,right,
+1473904,SNMB5_l 1473905,,,sensory,episphere,left,
+147361,INcomm_sg1l 147361,,,interneuron,segment_1,left,
+1473311,SNMB 1660629,,,sensory,episphere,left,
+1473202,INsplitPBbiax_sg2r3,INsplitPB,Interneuron,interneuron,segment_2,right,FVamide orexin/allatotropin proenkephalin dense cored vesicles
+1473074,INdc_r2,INdc,Interneuron,interneuron,episphere,right,
+1472928,INcosplit_sg2l 1472929,,,interneuron,segment_2,left,
+1472844,IN 1472845,,,interneuron,episphere,left,
+1472553,SN-DLSO1.3_1l,SN-DLSO1.3,Sensory neuron,sensory,episphere,left,dense cored vesicles
+1471450,INMBtype8_l1,,,interneuron,episphere,left,
+1471420,SNpalp 1372849,,,sensory,episphere,left,
+1471324,INMBdev_r 1471324,,,interneuron,episphere,right,
+1470654,INbigloop_l1,INbigloop,Interneuron,interneuron,episphere,left,dense cored vesicles
+1470554,MBmouth_l3,MBmouth,Interneuron,interneuron,episphere,left,dense cored vesicles
+1470406,SNpalpPU 1470407,,,sensory,episphere,left,
+1470136,fragment 1470137,,,fragment,fragment,other,
+1469658,fragment 1469659,,,fragment,fragment,other,
+1469615,INipsidesc_sg2r 1469616,,,interneuron,segment_2,right,
+1469605,VNCneuron 1469606,,,interneuron,segment_2,right,
+1469592,VNCneuron 1469593,,,other,segment_2,right,
+1469561,INipsidesc_sg2r 1469562,,,interneuron,segment_2,right,
+1469434,IN 1469435,,,interneuron,segment_2,right,
+1468636,MNob-ipsi_sg2r,MNob-ipsi,Motoneuron,motor,segment_2,right,dense cored vesicles
+1468500,INcosplit_sg2r 1468501,,,other,segment_2,right,
+1468265,MNVNC 1468266,,,motor,segment_2,right,
+1468079,VNCneuron 1468080,,,interneuron,segment_2,left,
+1467402,fragment chae 1467403,,,fragment,fragment,right,
+1466424,MNring_sg2r3,MNring,Motoneuron,motor,segment_2,right,
+1466076,SNpalp 1325687,,,sensory,episphere,right,
+1465914,INpro_l6,INpro,Interneuron,interneuron,episphere,left,orexin/allatotropin dense cored vesicles
+1464822,MUSobP-neuDlong_sg2l4,MUSobP-neuDlong,muscle,effector,segment_2,left,
+1464817,fragment MN 1464818,,,fragment,fragment,other,
+1464604,ventralParaPU1_sg2r,trochPU,Sensory neuron,sensory,segment_2,right,dense cored vesicles
+1463859,MUSlongD_sg3l6,MUSlongD,muscle,effector,segment_3,left,
+1463843,MUSlongD_sg2l10,MUSlongD,muscle,effector,segment_2,left,
+1463046,EC_V_sg3r 1463047,EC,epidermis,other,segment_3,right,
+1462290,INipsiasc_sg2l 1462291,,,interneuron,segment_2,left,
+1462261,paratroch_III_dl_2; telotroch_dl_3,paratroch,multiciliated cell,effector,segment_3,left,
+1462225,INipsiasc_sg2l 1462226,,,interneuron,segment_2,left,
+1462145,MNVNC 1462146,,,motor,segment_1,left,
+1461953,MNring_sg2l4,MNring,Motoneuron,motor,segment_2,left,
+1461846,INcommasc_sg2r 1461847,,,interneuron,segment_2,right,
+1461417,MUSobP-neuV_sg2l3,MUSobP-neuV,muscle,effector,segment_2,left,
+1461400,neuron 1461401,,,fragment,fragment,other,
+1461068,pnb 1461069,,,other,segment_3,left,
+1460921,VNCneuron 1460922,,,interneuron,segment_2,right,
+1460905,MNVNC 1460906,,,motor,segment_3,left,
+1460882,pnb 1460883,,,other,segment_3,left,
+1460810,MUSobP-neuDprox_sg2l1,MUSobP-neuDprox,muscle,effector,segment_2,left,
+1460772,MNring_sg2r2,MNring,Motoneuron,motor,segment_2,right,
+1460631,INipsiasc_sg2r 1460632,,,interneuron,segment_2,right,
+1460581,fragment 1460582,,,fragment,fragment,other,
+1460397,fragment 1460398,,,fragment,fragment,other,
+1460347,fragment 1460348,,,fragment,fragment,other,
+1460113,MNcommdesc_sg3l 1460114,,,motor,segment_3,left,
+1460107,MUSobP-neuV_sg2r5,MUSobP-neuV,muscle,effector,segment_2,right,
+1460009,INcomm-Upstairs_pygr1; INcomm-UpL_sg3r  ,INcomm-Upstairs,Interneuron,interneuron,pygidium,right,FVamide FMRFamide leucokinin dense cored vesicles
+1459955,neuron 1459956,,,fragment,fragment,other,
+1459796,pygidial-pigment-cell_459797,pygidial-pigment-cell,pigment cell,effector,pygidium,right,
+1459397,INipsidesc_sg1l 1459398,,,other,segment_1,left,
+1459349,neuron 1459350,,,fragment,fragment,other,
+1459186,INcommasc_sg2l 1459187,,,interneuron,segment_2,left,
+1458234,ciliatedGland_r3,ciliatedGland,gland cell,effector,segment_1,right,
+1457836,MNantelope_sg3r,MNantelope,Motoneuron,motor,segment_3,right,
+1457578,INsplit_sg2l 1457579,,,interneuron,segment_2,left,
+1457434,INcommasc_sg1r 1457435,,,interneuron,segment_1,right,
+1456639,INipsiasc_sg2l 1456639,,,interneuron,segment_2,left,
+1455582,SNMB2_4l,SNMB2,Sensory neuron,sensory,episphere,left,dense cored vesicles
+1455565,MUSobP-neuDlong_sg2l5,MUSobP-neuDlong,muscle,effector,segment_2,left,
+1455507,MUSobP-noty_sg2l1,MUSobP-noty,muscle,effector,segment_2,left,
+1455427,MUSobP-neuV_sg2l1,MUSobP-neuV,muscle,effector,segment_2,left,
+1455247,coelothelium_muscle 1455248,coelothelium,coelothelium,other,segment_2,left,
+1455178,INipsidesc_sg1l 1455179,,,interneuron,segment_1,left,
+1455148,fragment 1455149,,,fragment,fragment,other,
+1454932,INsplit_sg2r 1454933,,,interneuron,segment_2,right,
+1454846,INhead_l 1454847,,,interneuron,episphere,left,
+1454804,IN 1454805,,,interneuron,segment_3,left,
+1454752,MUSobP-neuV_sg2l2,MUSobP-neuV,muscle,effector,segment_2,left,
+1454628,INipsiasc_sg2r 1454629,,,interneuron,segment_2,right,
+1454497,fragment 1454498,,,fragment,fragment,other,
+1453826,coelothelium_1453827,coelothelium,coelothelium,other,segment_3,left,
+1453675,InterparaGland_sg3r,InterparaGland,gland cell,effector,segment_3,right,
+1453547,INsplit_sg1r 1453548,,,interneuron,segment_1,right,
+1452687,MNob_sg2r 1452688,,,motor,segment_2,right,
+1452348,glia 1452349,,,other,pygidium,right,
+1452159,INipsiasc_sg1r 1452160,,,other,segment_1,right,
+1450796,INipsiasc_sg2r 1454390,,,interneuron,segment_2,right,
+1450610,INcommasc_sg3r 1450610,,,interneuron,segment_3,right,
+1450580,IN 1450581,,,interneuron,segment_1,left,
+1450345,MUSac-notP_sg3r1,MUSac-notP,muscle,effector,segment_3,right,
+1449903,INsplit_sg1r 1449904,,,other,segment_1,right,
+1449610,SN-sg3r 1449611,,,sensory,segment_3,right,
+1449343,fragment 1449344,,,fragment,fragment,other,
+1449339,INdecuss_r 1449340,,,interneuron,episphere,right,
+1449246,fragment 1449246,,,fragment,fragment,other,
+1449234,INMBproj 1449235,,,interneuron,episphere,left,
+1449124,fragment 1449125,,,fragment,fragment,other,
+1448858,INipsiasc_sg2r 1448859,,,interneuron,segment_2,right,
+1448695,fragment MN 1448696,,,fragment,fragment,other,
+1448515,neuron 1448516,,,fragment,fragment,other,
+1448244,IN 1448245,,,interneuron,segment_2,right,
+1447992,INipsiasc_sg2r 1447993,,,interneuron,segment_2,right,
+1447877,INipsidesc_sg1l 1447878,,,interneuron,segment_1,left,
+1447581,NOSOMAneuron 1447582,,,fragment,fragment,other,
+1447180,MNspider_sg3l3_immature,MNspider-post,Motoneuron,motor,segment_3,right,
+1447172,NOSOMA 1447173 fragment,,,fragment,fragment,other,
+1447037,MNacic_sg3l,MNacic,Motoneuron,motor,segment_3,left,
+1446685,INipsiasc_sg3r 1446685,,,interneuron,segment_3,right,
+1446561,INcommasc__sg2l,,,interneuron,segment_2,left,
+1446515,INasc-r 1446516,,,interneuron,segment_3,right,
+1446409,fragment 1446410,,,fragment,fragment,other,
+1446384,flat-glia_1446385,flat-glia,glia cell,effector,segment_3,left,
+1446191,INipsiasc_sg2r 1446192,,,interneuron,segment_2,right,
+1446155,neuron 1446156,,,fragment,fragment,other,
+1446136,INipsi-branchy_l1446137,,,other,segment_1,left,
+1446021,fragment 1446022,,,fragment,fragment,other,
+1445460,VNCcomm_sg3l 1445460,,,other,segment_3,left,
+1445167,VNC_sg2r 1445168,,,other,segment_2,right,
+1444805,pnb 1444806,,,other,segment_3,right,
+1444674,INsplit_sg2r 1444675,,,interneuron,segment_2,right,
+1444259,SHORTYneuron 1444260,,,fragment,fragment,other,
+1444070,MUSobP-notV_sg2l2,MUSobP-notV,muscle,effector,segment_2,left,
+1444039,MUSobP-notV_sg2l1,MUSobP-notV,muscle,effector,segment_2,left,
+1443411,chaeMech_sg1r2,chaeMech,Sensory neuron,sensory,segment_1,right,dense cored vesicles
+1442970,spinPU_sg3r,spinPU,Sensory neuron,sensory,segment_3,right,
+144261,cioMNcover_l1,cioMNcover,Motoneuron,motor,pygidium,left,dense cored vesicles
+1442572,MN 1442573,,,motor,segment_1,right,
+1442568,IN 1442569,,,interneuron,segment_1,right,
+1442492,SNMB 1442493,,,sensory,episphere,left,
+1442426,VNCneuron immature 1442427,,,other,segment_2,right,
+1442134,INsplit_sg3l 1442135,,,interneuron,segment_3,left,
+1441872,MUSlongD_sg1r11,MUSlongD,muscle,effector,segment_2,right,
+1441775,MNob_sg3r 1441776,,,motor,segment_3,right,
+1441731,MUSobP-neuV_sg2r6,MUSobP-neuV,muscle,effector,segment_3,right,
+1441660,MNVNC_sg3 1441661,,,motor,segment_3,left,
+1441614,INipsiasc_sg2r 1441615,,,interneuron,segment_2,right,
+1441389,INsplit_sg2r 1441390,,,interneuron,segment_2,right,
+1441373,INipsiasc_sg2r 1441374,,,interneuron,segment_2,right,
+1441073,INsplit_sg2r 1441074,,,interneuron,segment_2,right,
+1441050,INipsiasc_sg2l 1441051,,,interneuron,segment_2,left,
+1440816,IN 1440817,,,interneuron,segment_3,right,
+1440756,IN 1440757,,,interneuron,segment_3,right,
+1440717,pnb 1440718,,,other,segment_2,right,
+1440653,INsplit_sg3l 1383185,,,interneuron,segment_3,left,
+1439958,fragment 1439959,,,fragment,fragment,other,
+1439840,SN-DLSO1.1_2r,SN-DLSO1.1,Sensory neuron,sensory,episphere,right,
+1439532,neuron 1439533,,,fragment,fragment,other,
+1439104,pnb 1439105,,,other,segment_3,left,
+1438682,INsplit_sg2l 1438683,,,interneuron,segment_2,left,
+1438343,INcomm-Upstair_sg3r1; RF/RYa,INcomm-Upstairs,Interneuron,other,segment_3,right,FVamide FMRFamide leucokinin dense cored vesicles
+1437617,INsplitPDF_sg1l 1475456,,,interneuron,segment_1,left,
+1437289,neuron 1437290,,,fragment,fragment,other,
+1437264,fragm 1437265,,,fragment,fragment,other,
+1437030,INsplitPB_sg3r1,INsplitPB,Interneuron,interneuron,segment_3,right,FVamide orexin/allatotropin proenkephalin dense cored vesicles
+1436895,INVNC_sg3r 1436896,,,interneuron,segment_3,right,
+143674,prototroch_3clock_A,prototroch,multiciliated cell,effector,episphere,left,
+1436736,MUStrans_sg3l7,MUStrans,muscle,effector,segment_3,left,
+1436707,MUSobA-lpp_sg3l1,MUSobA-lpp,muscle,effector,segment_3,left,
+1436570,INbiaxHmid_sg2l,INbiaxHmid,Interneuron,interneuron,segment_2,left,
+1436544,SHORTNOSOMA 1436545,,,fragment,fragment,other,
+1436506,INcosplit_sg2l 1436507,,,interneuron,segment_2,right,
+1436493,INcosplit_sg2r 1436494,,,interneuron,segment_2,right,
+1436454,IN 1436455,,,interneuron,segment_3,left,
+1436290,MNVNC 1436291,,,motor,segment_2,right,
+1436108,MNchae_sg2l1,MNchae,Motoneuron,motor,segment_2,left,dense cored vesicles
+1435811,fragment 1435812,,,fragment,fragment,other,
+1435591,MNVNC 1435592,,,motor,segment_3,right,
+1435540,INcomm_sg1 1435541,,,other,segment_1,right,
+1435458,MUSobA-re_sg3l4,MUSobA-re,muscle,effector,segment_3,left,
+1435436,MUSobA-re_sg3l3,MUSobA-re,muscle,effector,segment_3,left,
+1435418,MNantelope_sg3l,MNantelope,Motoneuron,motor,segment_3,left,
+1435324,MNVNC 1435325,,,motor,segment_3,left,
+1435271,MUSobA-lpp_sg3r1,MUSobA-lpp,muscle,effector,segment_3,right,
+1435256,MN-oblique_sg3l2,,,motor,segment_3,left,
+1435078,coelothelium_1435079,coelothelium,coelothelium,other,segment_3,right,
+1435058,INipsidesc_sg3r 1435059,,,interneuron,segment_3,right,
+1434995,neuron 1434996,,,fragment,fragment,other,
+1434961,chaeMech_sg3r4,chaeMech,Sensory neuron,sensory,segment_3,right,dense cored vesicles
+1434746,MNVNC 1434747,,,motor,pygidium,left,
+1434598,MNring_pygr1,MNring,Motoneuron,motor,pygidium,right,
+1434239,fragment 1434240,,,fragment,fragment,other,
+1434209,IN 1434210,,,interneuron,segment_3,right,
+1434136,meso 1434137,,,fragment,segment_3,left,
+1434064,neuron 1434065,,,fragment,fragment,other,
+1434038,fragment 1434039,,,fragment,fragment,other,
+1433886,SHORTNOSOMAneuron 1433887,,,fragment,fragment,other,
+1433751,VNCneuron 1433752,,,interneuron,segment_3,right,
+1433691,VNCneuron 1433692,,,other,segment_1,left,
+1433435,SHORTneuron 1433436,,,fragment,fragment,other,
+1433418,INdecuss_r 1013576,,,interneuron,episphere,right,
+1433397,MNsmile_sg1l6,MNsmile,Motoneuron,motor,segment_1,left,dense cored vesicles
+1433269,VNCFMRF_sg2l 1433270,,,other,segment_2,left,
+1432915,INpreLadder_sg3l,INpreLadder,Interneuron,interneuron,segment_3,left,orexin/allatotropin dense cored vesicles
+1432586,fragment 1432587,,,fragment,fragment,other,
+1432357,MNax_sg2r1,,,motor,segment_2,right,
+1431895,neuron 1431896,,,fragment,fragment,other,
+1431668,fragment 1431669,,,fragment,fragment,other,
+1431397,VNCneuron 1431398,,,other,segment_3,left,
+1431384,VNCimmat_sg3l,,,other,segment_3,left,
+1431290,INipsi-Lshape-asc_l 1431291,,,other,segment_2,left,
+1430776,fragment 1430777,,,fragment,fragment,other,
+1430491,INipsidesc_sg3l 1430492,,,interneuron,segment_3,left,
+1430426,INproATO_r3,INpro,Interneuron,interneuron,episphere,right,orexin/allatotropin dense cored vesicles
+1430233,INhead_r 1430234,,,interneuron,episphere,right,
+1429504,neuron 1429505,,,fragment,fragment,other,
+1429497,neuron 1429498,,,fragment,fragment,other,
+1429160,IN 1429161,,,interneuron,segment_2,left,
+1427971,fragment FVa 1427971,,,fragment,fragment,left,
+1427724,fragment 1427725,,,fragment,fragment,other,
+1427703,VNC_sg1r 1427703,,,other,segment_1,right,
+1427617,INcommdesc_sg2r 1427618,,,interneuron,segment_2,right,
+1427590,fragment 1427591,,,fragment,fragment,other,
+1427342,fragment 1427343,,,fragment,fragment,other,
+1427287,VNCneuron 1427288,,,interneuron,segment_3,left,
+1426565,INipsidesc_sg1r 1426566,,,interneuron,segment_1,right,
+1426413,IN 1426414,,,interneuron,episphere,right,
+1426084,fragment 1426085,,,fragment,fragment,other,
+1425621,INsplit_sg3r 1425622,,,interneuron,segment_3,right,
+1425347,spinPB3_sg3r,PB,Sensory neuron,sensory,segment_3,right,dense cored vesicles
+1425208,fragment 1425209,,,fragment,fragment,other,
+1425033,INcross_r1,INcross,Interneuron,interneuron,episphere,right,
+1424853,INipsidesc_sg3l 1424854,,,interneuron,segment_3,left,
+1424524,INcommasc_sg2l 1424525,,,interneuron,segment_2,left,
+1424455,VNCneuron 1424456,,,other,segment_2,right,
+1423595,fragment 1423596,,,fragment,fragment,other,
+1423131,INsplit_sg3r 1423132,,,interneuron,segment_3,right,
+1422884,INcommasc_sg3l 1422885,,,interneuron,segment_3,left,
+1422853,INsplit_sg3l 1422854,,,interneuron,segment_3,left,
+1422387,IN 1422388,,,interneuron,segment_3,right,
+1422303,INcomm_sg3l 1422304,,,interneuron,segment_3,left,
+1421893,INcommasc_sg2l 1421894,,,interneuron,segment_2,left,
+1421882,neuron 1421883,,,fragment,fragment,other,
+1421839,MNspider-post_sg3l2,MNspider-post,Motoneuron,motor,segment_3,left,
+1421758,pnb 1421759,,,other,segment_3,right,
+1421731,IN 1421732,,,interneuron,segment_3,right,
+1421680,MNVNC 1421681,,,motor,segment_3,left,
+1421566,MNVNC 1385476,,,motor,segment_3,left,
+1421503,INcommdesc_sg3r 1421504,,,interneuron,segment_3,right,
+1421448,MUSobP-notV_sg1l3,MUSobP-notV,muscle,effector,segment_1,left,
+1421212,INcomm_sg2r 1421213,,,interneuron,segment_2,right,
+1421064,INsplitPB_sg3r2,INsplitPB,Interneuron,interneuron,segment_3,right,FVamide orexin/allatotropin proenkephalin dense cored vesicles
+1420539,MUSlongD_sg2r6,MUSlongD,muscle,effector,segment_2,right,
+1420530,MUSlongD_sg2r3,MUSlongD,muscle,effector,segment_3,right,
+1420510,MUSlongD_sg3l3,MUSlongD,muscle,effector,segment_3,left,
+1420504,MUSlongD_sg2l5,MUSlongD,muscle,effector,segment_3,left,
+1420496,MUSlongD_sg2l4,MUSlongD,muscle,effector,segment_3,left,
+1420472,MUSlongD_sg3l4,MUSlongD,muscle,effector,segment_3,left,
+1420457,MUSac-notA_sg3l1,MUSac-notA,muscle,effector,segment_3,left,
+1420415,MNsmile_sg1l2,MNsmile,Motoneuron,motor,segment_1,left,dense cored vesicles
+1420398,MUSlongV_headr5,MUSlongV,muscle,effector,episphere,right,
+1420356,MUSobA-re_sg3l2,MUSobA-re,muscle,effector,segment_3,left,
+1420342,MUSobA-arc_sg3l3,MUSobA-arc,muscle,effector,segment_3,left,
+1420302,MNVNCax_sg3l 1420303,,,motor,segment_3,left,
+1420278,IN 1420279,,,interneuron,segment_3,left,
+1420266,IN 1420267,,,interneuron,segment_2,right,
+1420237,INsplitCR_sg2r1 ,INsplitCR,Interneuron,interneuron,segment_2,right,pigment dispersing factor leucokinin dense cored vesicles
+1420085,INcommasc_sg3l 1420086,,,interneuron,segment_3,left,
+1419787,SN 1419788,,,sensory,episphere,right,
+1419666,MNdesc_sg1 1419667,,,motor,segment_0,right,
+1419639,INipsidesc_sg1l 1419640,,,interneuron,segment_1,left,
+1419579,MN fragment 1419580,,,fragment,fragment,other,
+1419394,VNC_sg3l 1419395,,,other,segment_3,left,
+1419152,SN-NS4,SN-NS4,Sensory neuron,sensory,episphere,left,dense cored vesicles
+1419083,MUSobA-arc_sg3r2,MUSobA-arc,muscle,effector,segment_3,right,
+1419056,SN-NS27_l,SN-NS27,Sensory neuron,sensory,episphere,left,dense cored vesicles
+1418928,SN-YF5cil,SN-YF5cil,Sensory neuron,sensory,episphere,left,dense cored vesicles
+1418770,Neuron 1418771,,,fragment,fragment,other,
+1417899,SHORTNOSOMANeuron 1417900,,,fragment,fragment,other,
+1417810,SNbronto_r,SNbronto,Sensory neuron,sensory,episphere,right,
+1417675,FVRIa-left 1417676,,,interneuron,segment_2,left,
+1417306,neuron 1417307,,,fragment,fragment,other,
+1417276,INcommasc_sg3r 1417277,,,interneuron,segment_3,right,
+1417265,INcomm_sg3l 1417266,,,interneuron,segment_3,left,
+1416768,flat-glia_MNcrab 1416769,flat-glia,glia cell,effector,segment_2,left,
+1416546,MUSac-notP_sg1r1,MUSac-notP,muscle,effector,segment_1,right,
+1416527,INcomm-Upstair_sg3l1,INcomm-Upstairs,Interneuron,interneuron,segment_3,left,FVamide FMRFamide leucokinin dense cored vesicles
+1416476,MUSobP-notV_sg1r3,MUSobP-notV,muscle,effector,segment_1,right,
+1416465,MUSobP-noty_sg1r1,MUSobP-noty,muscle,effector,segment_1,right,
+1416450,MUSobA-arc_sg1r1,MUSobA-arc,muscle,effector,segment_1,right,
+1416416,MUSobA-arc_sg1r2,MUSobA-arc,muscle,effector,segment_1,right,
+1416399,MUSobA-mpp_sg2r1,MUSobA-mpp,muscle,effector,segment_2,right,
+1416388,MUSac-neuDach_sg2r1,MUSac-neuDach,muscle,effector,segment_2,right,
+1416299,MUSlongD_sg1l10,MUSlongD,muscle,effector,segment_1,left,
+14162,PRC_pl2,PRC,Sensory neuron,sensory,episphere,left,glutamatergic
+1416198,MUSlongD_sg2r5,MUSlongD,muscle,effector,segment_2,right,
+1415537,SN 1415538,,,sensory,segment_3,left,
+1415528,chaeMech_sg1r1,chaeMech,Sensory neuron,sensory,segment_1,right,dense cored vesicles
+1415508,neuropodPUc1_sg1r; SN,parapodPU,Sensory neuron,sensory,segment_1,right,
+1415473,MNarm_sg3l2,MNarm,Motoneuron,motor,segment_3,left,
+1415436,INsplit_sg3l 1415437,,,interneuron,segment_3,left,
+1415385,MUSchae-neuAVo_sg3l3,MUSchae-neuAVo,muscle,effector,segment_3,left,
+1415344,MNchae_sg3l1,MNchae,Motoneuron,motor,segment_3,left,dense cored vesicles
+1415266,MNVNC 1415267,,,motor,segment_3,left,
+1414384,MUSobA-arc_sg3l1,MUSobA-arc,muscle,effector,segment_3,left,
+1414358,MUSobA-arc_sg3l2,MUSobA-arc,muscle,effector,segment_3,left,
+1414339,INipsiasc_sg3l 1414340,,,interneuron,segment_3,left,
+1414213,MNacicX_sg3ll,MNacicX,Motoneuron,motor,segment_3,left,dense cored vesicles
+1414103,SHORTNOSOMA 1414104,,,fragment,fragment,other,
+1413973,VNCneuron 1413974,,,other,segment_3,left,
+1413805,INcommasc_sg2r 1413806,,,interneuron,segment_2,right,
+1413524,flat-glia_1413525,flat-glia,glia cell,effector,segment_3,right,
+1412893,INcomm_sg3l 1412894,,,interneuron,segment_3,left,
+1412575,interparapodCR1_sg1r,ventralpygCR,Sensory neuron,sensory,segment_1,right,glutamatergic dense cored vesicles
+1412560,INsplitCR_sg2r4 ,INsplitCR,Interneuron,interneuron,segment_2,right,pigment dispersing factor leucokinin dense cored vesicles
+1412365,fragment 1412366,,,fragment,fragment,other,
+1412298,pnb 1412299,,,other,segment_3,left,
+1411715,SN-NS27_r,SN-NS27,Sensory neuron,sensory,episphere,right,dense cored vesicles
+1411627,SN-DLSO_l3,SN-DLSO1.2-3,Sensory neuron,sensory,episphere,left,dense cored vesicles
+1411609,INvc 1411610,,,interneuron,episphere,right,
+1411593,SNMB2_2r,SNMB2,Sensory neuron,sensory,episphere,right,dense cored vesicles
+1411577,SNMB2_1r,SNMB2,Sensory neuron,sensory,episphere,right,dense cored vesicles
+1411526,neuron 1411527,,,fragment,fragment,other,
+1411256,IN 1411257,,,interneuron,segment_2,left,
+1411136,IN 1411137,,,interneuron,segment_3,right,
+1411126,INcommdesc_sg3r 1411127,,,interneuron,segment_3,right,
+1410776,INcommasc_sg3r 1410777,,,interneuron,segment_3,right,
+1410500,neuron 1410501,,,fragment,fragment,other,
+1410452,frag 1410453,,,fragment,fragment,other,
+1410390,MNVNC_sg2l 1442397,,,motor,segment_2,left,
+1410290,MNVNC_ips_sg2r 1776778,,,motor,segment_2,right,
+1410274,MNipsiasc_sg3r 1410275,,,motor,segment_3,right,
+1410263,VNC_sg3r2,,,other,segment_3,right,
+1409671,INcomm-Upstairs_pygr2,INcomm-Upstairs,Interneuron,interneuron,pygidium,right,FVamide FMRFamide leucokinin dense cored vesicles
+1409579,INcomm_sg3l 1409580,,,interneuron,segment_3,left,
+1409561,INipsiasc_sg3l 1409562,,,interneuron,segment_3,right,
+1409488,neuron 1409489,,,fragment,fragment,other,
+1409405,fragment 1409406,,,fragment,fragment,other,
+1409372,MNring_sg2r 8,MNring,Motoneuron,motor,segment_2,right,
+1409346,INMBtype10_r2,,,interneuron,episphere,right,
+1409196,MUStrans_sg0r4,MUStrans,muscle,effector,segment_0,right,
+1408867,MNbiramous_sg3l1,MNbiramous,Motoneuron,motor,segment_3,left,
+140828,MN1_r,MN1,Motoneuron,motor,episphere,right,cholinergic dense cored vesicles
+1408038,INipsidesc_sg1r 1408039,,,interneuron,segment_1,right,
+1407937,MNVNC 1407938,,,motor,segment_2,left,
+1407929,neuron 1407930,,,fragment,fragment,other,
+1407899,fragment 1407900,,,fragment,fragment,other,
+1407883,INcomm_sg2l 1407884,,,interneuron,segment_2,left,
+1407874,neuron 1407875,,,fragment,fragment,other,
+1407854,INipsiasc_sg3r 1378972,,,interneuron,segment_3,right,
+1407835,MN-oblique_sg3l3,,,motor,segment_3,left,
+1407349,fragment 1407350,,,fragment,fragment,other,
+1407180,INsplit_sg2l 1407181,,,interneuron,segment_2,left,
+1407163,INcommdesc_sg1r 1407164,,,interneuron,segment_1,right,
+1406825,INintl3,IN1,Interneuron,interneuron,episphere,left,dense cored vesicles
+1406486,fragment 1406487,,,fragment,fragment,other,
+1406349,SNMB 1406350,,,sensory,episphere,left,
+1405840,INcosplit_sg2r 1405840,,,interneuron,segment_2,right,
+1405726,INsplit_sg2l 1405727,,,interneuron,segment_2,left,
+1405627,fragment 1405628,,,fragment,fragment,other,
+1405399,INipsidesc_sg1r 1405400,,,interneuron,segment_1,right,
+1405391,fragment 1405392,,,fragment,fragment,other,
+1405336,MUSlongV_sg0l2,MUSlongV,muscle,effector,segment_0,left,
+1405190,IN 1405191,,,interneuron,episphere,right,
+1404985,INipsiasc_sg3r 1404986,,,interneuron,segment_3,right,
+1404664,fragment 1404665,,,fragment,fragment,other,
+1404567,INleucoPU_sg1l,INleucoPU,Interneuron,interneuron,segment_1,left,leucokinin dense cored vesicles
+1404388,MUSax_sg1r3,MUSax,muscle,effector,segment_1,right,
+1404358,MUSax_sg1r2,MUSax,muscle,effector,segment_1,right,
+1404314,MUSobP_sg0r1,,,effector,segment_0,right,
+1404156,fragment glia 1303018,,,fragment,fragment,other,
+1404083,INsplit_sg3r 1404084,,,interneuron,segment_3,right,
+1403656,MNwave_sg2l2,MNwave,Motoneuron,motor,segment_2,left,
+1403353,MUSobP-neuDlong_sg2r5,MUSobP-neuDlong,muscle,effector,segment_2,right,
+1403336,MUSobP-neuV_sg2r2,MUSobP-neuV,muscle,effector,segment_2,right,
+1403308,MUSobA-re_sg3r4,MUSobA-re,muscle,effector,segment_3,right,
+1403261,INipsidesc_sg1r 1403262,,,interneuron,segment_1,right,
+1403230,fragment 1403231,,,fragment,fragment,other,
+1403093,MUSobP-neuV_sg3r1,MUSobP-neuV,muscle,effector,segment_3,right,
+1403030,fragment 1403031,,,fragment,fragment,other,
+1402736,IN 1402737,,,interneuron,segment_2,left,
+1402559,SN-DLSO1.3_3l,SN-DLSO1.3,Sensory neuron,sensory,episphere,left,dense cored vesicles
+1402236,neuron 1402237,,,fragment,fragment,other,
+1401321,MN-oblique_sg3r2,,,motor,segment_3,right,
+1401122,INcommasc_sg3l 1401123,,,interneuron,segment_3,left,
+1400996,fragment 1400997,,,fragment,fragment,other,
+1400907,SHORTNOSOMA 1400908,,,fragment,fragment,other,
+1400886,neuron 1400887,,,fragment,fragment,other,
+1400756,INchaeMech_sg3l,INchaeMech,Interneuron,interneuron,segment_3,left,
+1400535,INipsiasc_sg3r 1400536,,,interneuron,segment_3,right,
+1400382,INsplitCRATO_sg3r,INsplitCRATO,Interneuron,interneuron,segment_3,right,orexin/allatotropin dense cored vesicles
+1400183,neuron 1400184,,,fragment,fragment,other,
+1400126,INcosplit_sg3r,,,interneuron,segment_3,right,
+1399974,MUSobA-lpp_sg2l2,MUSobA-lpp,muscle,effector,segment_2,left,
+1399590,MNantacic_sg2r2,MNantacic,Motoneuron,motor,segment_2,right,
+1399394,MNwave_sg2l1,MNwave,Motoneuron,motor,segment_2,left,
+1399334,neuron 1399335,,,fragment,fragment,other,
+1399329,fragment 1399330,,,fragment,fragment,other,
+1399307,neuron 1399308,,,fragment,fragment,other,
+1398955,fragment MN 1398955,,,fragment,fragment,other,
+1398914,neuron 1398915,,,fragment,fragment,other,
+1398775,MUSac-neuDach_sg2l1,MUSac-neuDach,muscle,effector,segment_2,left,
+1398649,MNwave_sg2l3,MNwave,Motoneuron,motor,segment_2,left,
+1398637,MNVNC 1398638,,,motor,segment_2,middle,
+1398573,INMBdesc2_r 1398574,INMBdesc2,Interneuron,interneuron,episphere,right,FMRFamide dense cored vesicles
+1398111,fragment 1398112,,,fragment,fragment,other,
+1397950,fragment 1397951,,,fragment,fragment,other,
+1397887,INipsidesc_sg1l 1397888,,,interneuron,segment_1,left,
+1397866,neuron 1397867,,,fragment,fragment,other,
+1397815,MUSac-notM_sg1l2,MUSac-notM,muscle,effector,segment_1,left,
+1397762,MUSobA-arc_sg2l4,MUSobA-arc,muscle,effector,segment_2,left,
+1397746,MUSobA-arc_sg2l3,MUSobA-arc,muscle,effector,segment_2,left,
+1397732,unlikely glia 1397733,,,other,segment_2,right,
+1397639,INcommasc_sg3r 1397640,,,interneuron,segment_3,right,
+1397627,INcomm_sg3l 1397628,,,interneuron,segment_3,left,
+1397402,fragment 1397403,,,fragment,fragment,other,
+1397352,INipsidesc_sg2l 1397353,,,interneuron,segment_2,left,
+1397346,INipsidesc_sg3l 1397347,,,interneuron,segment_3,left,
+1397326,INcommasc_sg3r 1397327,,,interneuron,segment_3,right,
+1397285,INcommasc_sg3r 1397286,,,interneuron,segment_3,right,
+1397111,SNMB6_r 1397112,,,sensory,episphere,right,
+1396918,MUSobP-notV_sg3r1,MUSobP-notV,muscle,effector,segment_3,right,
+1396899,MUSobP-noty_sg3r1,MUSobP-noty,muscle,effector,segment_3,right,
+1396790,INcommasc_sg3l 1396791,,,interneuron,segment_3,left,
+1396762,MUSobP-neuV_sg1l4,MUSobP-neuV,muscle,effector,segment_1,left,
+1396754,INipsiasc_sg3l 1396755,,,interneuron,segment_3,left,
+1396746,neuron 1396747,,,fragment,fragment,other,
+1396739,MUSobP-neuV_sg1l5,MUSobP-neuV,muscle,effector,segment_1,left,
+1396714,MUSobP-neuV_sg1l2,MUSobP-neuV,muscle,effector,segment_1,left,
+1396596,MNring_sg3l3,MNring,Motoneuron,motor,segment_3,left,
+1396374,INcommasc_sg1r 1396375 ,,,interneuron,segment_1,right,
+1396335,MNsmile_sg1r2,MNsmile,Motoneuron,motor,segment_1,right,dense cored vesicles
+1396320,INcommasc_sg2r 1396320,,,interneuron,segment_2,right,
+1396068,INshort-asc_l_vnc_l_immature? 1396069,,,interneuron,segment_1,left,
+1395980,MNsmile_sg1l3,MNsmile,Motoneuron,motor,segment_1,left,dense cored vesicles
+1395919,INcomm_sg1l 1395920,,,interneuron,segment_1,left,
+1395840,INipsiasc_sg2l 1395840,,,interneuron,segment_2,left,
+1395731,MUSlongV_sg1r7,MUSlongV,muscle,effector,segment_1,right,
+1395717,MUSlongV_sg1r6,MUSlongV,muscle,effector,segment_1,right,
+1395692,MUSlongV_sg1r3,MUSlongV,muscle,effector,segment_1,right,
+1395664,MUSlongV_sg1r2,MUSlongV,muscle,effector,segment_1,right,
+1395647,MNring_sg2l1,MNring,Motoneuron,motor,segment_2,left,
+1395614,MUSobA-arc_sg2r2,MUSobA-arc,muscle,effector,segment_2,right,
+1395556,MNspider-ant_sg2l1,MNspider-ant,Motoneuron,motor,segment_2,left,orexin/allatotropin dense cored vesicles
+139543,MS5_r,MS5,Sensory neuron,sensory,segment_1,right,cholinergic
+1395094,INcommasc_sg3r 1395094,,,interneuron,segment_3,right,
+1394977,EC_V_sg1r with long process 1394978,EC,epidermis,other,segment_1,right,
+1394963,MNmouth_sg2l,MNcommUpL,Motoneuron,motor,segment_2,left,
+1394905,MNspider-post_sg2l2,MNspider-post,Motoneuron,motor,segment_2,left,
+1394876,INpreMNob 1394877,,,interneuron,segment_3,left,
+1394792,spinPB3_sg2l,PB,Sensory neuron,sensory,segment_2,left,dense cored vesicles
+1394518,MUSobP-neuV_sg2l7,MUSobP-neuV,muscle,effector,segment_2,left,
+1394281,dorsalParaPUc1_sg2l,trochPU,Sensory neuron,sensory,segment_2,left,dense cored vesicles
+1393942,INcomm-UpL_sg3l1,,,interneuron,segment_3,left,
+1393903,MUSlongV_sg3r1,MUSlongV,muscle,effector,segment_3,right,
+1393787,INcommasc_sg3l 1393788,,,interneuron,segment_3,left,
+1393588,fragment 1393589,,,fragment,fragment,other,
+1393583,neuron 1393584,,,fragment,fragment,other,
+1393552,INcommasc_sg2r 1393553,,,interneuron,segment_2,right,
+1393309,MUSchae-neuDac_sg3r4,MUSchae-neuDac,muscle,effector,segment_3,right,
+1393284,MUSobA-re_sg3r5,MUSobA-re,muscle,effector,segment_3,right,
+1393089,very unlikely glia_sg3r 1393090,,,other,segment_3,right,
+1393083,INcomm_sg3r 1393084,,,interneuron,segment_3,right,
+1393034,INcomm_sg3l 1393035,,,interneuron,segment_3,left,
+139303,doCRunp,doCRunp,Sensory neuron,sensory,segment_1,left,glutamatergic
+1392970,MNring_sg3l2,MNring,Motoneuron,motor,segment_3,left,
+1392932,INsplit_sg2r 1392933,,,interneuron,segment_2,right,
+1392926,MNVNC_sg3l 1443617,,,motor,segment_3,left,
+1392754,MUSobP-neuV_sg3l5,MUSobP-neuV,muscle,effector,segment_3,left,
+1392567,MUSobP-neuV_sg3l2,MUSobP-neuV,muscle,effector,segment_3,left,
+1392222,MUStrans_pygl2,MUStrans,muscle,effector,pygidium,left,
+1392216,MUStrans_pygl1,MUStrans,muscle,effector,pygidium,left,
+1392171,MUSobP-notV_sg3l2,MUSobP-notV,muscle,effector,segment_3,left,
+1392152,MUSobP-notV_sg3l1,MUSobP-notV,muscle,effector,segment_3,left,
+1392132,MUSobP-noty_sg3l1,MUSobP-noty,muscle,effector,segment_3,left,
+1392050,MUSobP-neuV_sg3r3,MUSobP-neuV,muscle,effector,segment_3,right,
+1391991,INcommasc_sg1r 1391992,,,other,segment_1,right,
+1391754,MUSobA-mpp_sg2l1,MUSobA-mpp,muscle,effector,segment_2,left,
+1391634,SHORTneuron 1391635,,,fragment,fragment,other,
+1391602,SN-l 1391603,,,sensory,segment_0,left,
+1391584,MNsmile_sg1l4,MNsmile,Motoneuron,motor,segment_1,left,dense cored vesicles
+1391561,INperiasc_sg1l 1391562,,,interneuron,segment_1,left,
+1391500,INcomm_sg1l 1391501,,,interneuron,segment_2,left,
+139142,MS5_l,MS5,Sensory neuron,sensory,segment_1,left,cholinergic
+1391418,SHORTneuron 1391419,,,fragment,fragment,other,
+1391234,MNwave_sg3l1,MNwave,Motoneuron,motor,segment_3,left,
+1391222,MNhose_sg3l1,MNhose,Motoneuron,motor,segment_3,left,dense cored vesicles
+1390849,INcommasc_sg3r 1390850,,,interneuron,segment_3,right,
+1390749,spinPB2_sg3r,PB,Sensory neuron,sensory,segment_3,right,dense cored vesicles
+1390643,NOSOMAneuron 1390644,,,fragment,fragment,other,
+1390541,INsplitVent_sg2l,INsplitVent,Interneuron,interneuron,segment_2,left,dense cored vesicles
+1390047,INsplitPB_sg3l3,INsplitPB,Interneuron,interneuron,segment_3,left,FVamide orexin/allatotropin proenkephalin dense cored vesicles
+1389486,fragment 1389487 fragment,,,fragment,fragment,other,
+1389383,fragment 1389384,,,fragment,fragment,other,
+1389371,INipsiasc_sg3l 1389372,,,interneuron,segment_3,left,
+1388788,INipsiasc_sg3r 1388789,,,interneuron,segment_3,right,
+1388660,spinPU3_sg3l,spinPU,Sensory neuron,sensory,segment_3,left,
+1388649,spinPB2_sg3l,PB,Sensory neuron,sensory,segment_3,left,dense cored vesicles
+1388614,spinPU2_sg3l,spinPU,Sensory neuron,sensory,segment_3,left,
+1388085,blanket_for mscle 1388086,coelothelium,coelothelium,other,segment_3,left,
+1387835,fragment 1387836,,,fragment,fragment,other,
+1387674,IN 1387675,,,interneuron,segment_3,left,
+1387613,MNgland-head_r,MNgland-head,Motoneuron,motor,episphere,right,dense cored vesicles
+1387597,flat-glia_1387598,flat-glia,glia cell,effector,segment_2,left,
+1387530,MNarm_sg3l1,MNarm,Motoneuron,motor,segment_3,left,
+1387474,INsplitCR_sg1l3 ,INsplitCR,Interneuron,interneuron,segment_1,left,pigment dispersing factor leucokinin dense cored vesicles
+1387465,chaeMech_sg3l4,chaeMech,Sensory neuron,sensory,segment_3,left,dense cored vesicles
+1387435,MNhose_sg3r1,MNhose,Motoneuron,motor,segment_3,right,dense cored vesicles
+1387208,blanket_for mscle 1387209,coelothelium,coelothelium,other,segment_3,right,
+1387104,INasc-pyg_l1,INasc-pyg,Interneuron,interneuron,pygidium,left,myoinhibitory peptide dense cored vesicles
+1386973,NOSOMA 1386974,,,fragment,fragment,other,
+1386964,non-neuron 1386965,,,other,segment_3,left,
+1386950,INcommdesc_sg3r 1386951,,,interneuron,segment_3,right,
+1386659,INipsiasc_sg3l1 1386659,,,interneuron,segment_3,left,
+1386544,INcommDesc_sg3 1386545,,,other,segment_3,left,
+1386539,ventralpostParaPUc1_sg2l,parapodPU,Sensory neuron,sensory,segment_3,left,
+1386336,INsplit_sg3l 1386337,,,interneuron,segment_3,left,
+1386275,INsplit_sg3r 1386276,,,interneuron,segment_3,right,
+1386177,SNPDF-pyg_l,SNPDF-pyg,Sensory neuron,sensory,pygidium,left,pigment dispersing factor dense cored vesicles
+1386171,fragment 1386172,,,fragment,fragment,other,
+1386139,INcomm-DownL_sg2l1,,,interneuron,segment_3,left,
+1385968,INipsiasc_pygl 1385969,,,interneuron,pygidium,left,
+1385867,fragment MN 1385868,,,fragment,fragment,other,
+1385536,pygidial-pigment-cell_1385537,pygidial-pigment-cell,pigment cell,effector,pygidium,left,
+1385497,INdecus-short_r 1385498_sg3,,,interneuron,segment_3,right,
+1385409,fragment 1385410,,,fragment,fragment,other,
+1384690,fragment 1384691,,,fragment,fragment,other,
+1384593,INipsi-short_l 1384594,,,interneuron,segment_3,left,
+1384013,MNchae_sg3l2,MNchae,Motoneuron,motor,segment_3,left,dense cored vesicles
+1383986,chaeMech_sg3l2,chaeMech,Sensory neuron,sensory,segment_3,left,dense cored vesicles
+1383962,MNperif_sg3l 1383963,,,motor,segment_3,left,
+1383778,ECmidline_V_sg3r rad glia 1383779,ECmidline,glia cell,other,segment_3,right,
+1383723,INVNC_sg3r 1383724,,,interneuron,segment_3,right,
+1383699,INcommasc_sg3l 1383700,,,interneuron,segment_3,left,
+1383600,INsplit_sg2r 1383601,,,interneuron,segment_2,right,
+1383587,INsplit_sg2r 1383588,,,interneuron,segment_2,right,
+1383418,MNspider-ant_sg3l1,MNspider-ant,Motoneuron,motor,segment_3,left,orexin/allatotropin dense cored vesicles
+1383209,VNC 1383210,,,other,segment_3,left,
+1383171,INbiaxLeg_sg2r1,INbiaxLeg,Interneuron,interneuron,segment_2,right,FVamide dense cored vesicles
+1383001,MNchae_sg3r1,MNchae,Motoneuron,motor,segment_3,right,dense cored vesicles
+1382978,chaeMech_sg3r1,chaeMech,Sensory neuron,sensory,segment_3,right,dense cored vesicles
+1382959,chaeMech_sg3r2,chaeMech,Sensory neuron,sensory,segment_3,right,dense cored vesicles
+1382871,INcosplit_sg2l 1382872,,,interneuron,segment_2,left,
+1382859,INcosplit_sg3l,,,interneuron,segment_2,left,
+1382729,MNacicX_sg2r,MNacicX,Motoneuron,motor,segment_2,right,dense cored vesicles
+1382357,fragment 1382358,,,fragment,fragment,other,
+1382194,INsplit_sg2l 1382195,,,interneuron,segment_2,left,
+1381985,MUSobP-neuV_sg2r3,MUSobP-neuV,muscle,effector,segment_2,right,
+1381952,MUSobP-notV_sg2r1,MUSobP-notV,muscle,effector,segment_2,right,
+1381937,MUSobA-re_sg1l6,MUSobA-re,muscle,effector,segment_1,left,
+1381896,MUSobA-mpp_sg3l1,MUSobA-mpp,muscle,effector,segment_3,left,
+1381884,MUSac-neuDach_sg3l1,MUSac-neuDach,muscle,effector,segment_3,left,
+1381820,IN 1381821,,,interneuron,segment_3,right,
+1381662,MNchae_sg2l2,MNchae,Motoneuron,motor,segment_2,left,dense cored vesicles
+1381640,MNVNC 1381641,,,fragment,fragment,other,
+1381575,INipsiasc_sg3r 1381576,,,interneuron,segment_3,right,
+1381527,VNC_sg3r 1381528,,,other,segment_3,right,
+1381501,INipsidesc_sg2l 1381502,,,interneuron,segment_2,left,
+1381260,neuron 1381261,,,fragment,fragment,other,
+1381127,chaeMech_sg3l1,chaeMech,Sensory neuron,sensory,segment_3,left,dense cored vesicles
+1381112,MUSobP-noty_sg2r1,MUSobP-noty,muscle,effector,segment_2,right,
+1381082,fragment 1381083,,,fragment,fragment,other,
+1381077,MUSobP-notV_sg2r2,MUSobP-notV,muscle,effector,segment_2,right,
+1380903,INstarFVa_sg3l 1380904,,,interneuron,segment_3,left,
+1380884,MUSax_sg3r1,MUSax,muscle,effector,segment_3,right,
+1380874,MUSax_sg3l1,MUSax,muscle,effector,segment_3,left,
+1380863,MUSax_sg2l1,MUSax,muscle,effector,segment_2,left,
+1380855,MUSobA-re_sg3l8,MUSobA-re,muscle,effector,segment_3,left,
+1380843,MUSax_sg1r4,MUSax,muscle,effector,segment_1,right,
+1380835,MUSobA-mpp_sg3r1,MUSobA-mpp,muscle,effector,segment_3,right,
+1380817,MUSax_sg2r1,MUSax,muscle,effector,segment_2,right,
+1380795,MUSobA-mpp_sg3r2,MUSobA-mpp,muscle,effector,segment_3,right,
+1380543,INipsiasc_sg3r 1172370,,,interneuron,segment_3,right,
+1380150,INcommdesc_sg1r 1380151,,,interneuron,segment_1,right,
+1380118,INVNC_sg2 1380119,,,other,segment_2,right,
+1380067,INcomm_sg2r 1380068,,,interneuron,segment_2,right,
+1379998,INcomm_sg2l 1379999,,,other,segment_2,left,
+1379902,VNCneuron 1379903,,,other,segment_2,right,
+1379777,INcomm_sg2r 1379778,,,interneuron,segment_2,right,
+1379631,fragment 1379632,,,fragment,fragment,other,
+1379550,fragment 1379551,,,fragment,fragment,other,
+1379511,INcosplit_sg2r 1379512,,,interneuron,segment_2,right,
+1379477,neuron 1379478,,,fragment,fragment,other,
+1379272,NOSOMA 1379273,,,fragment,fragment,other,
+1379133,neuron 1379134,,,fragment,fragment,other,
+1378988,fragment 1378989,,,fragment,fragment,other,
+1378863,neuron 1378864,,,fragment,fragment,other,
+137882,MUSlongD_sg0r7,MUSlongD,muscle,effector,segment_0,right,
+1378791,INcommFMRFa_sg1l,,,interneuron,segment_1,left,
+1378254,fragment 1378255,,,fragment,fragment,other,
+1378190,INipsidesc_sg1r 1378190,,,interneuron,segment_1,right,
+1377866,SNgolden_r,SNgolden,Sensory neuron,sensory,episphere,right,dense cored vesicles
+1377483,MNcosplitN3r,,,motor,segment_1,right,
+1377274,INh_l,,,interneuron,episphere,left,
+1377198,interparaPU1_sg2r,hCirrusPU,Sensory neuron,sensory,segment_2,right,
+1377175,ventralpostParaPUc1_sg1l,parapodPU,Sensory neuron,sensory,segment_2,left,
+1376459,INcosplit_sg1r 1376460,,,interneuron,segment_1,right,
+1376350,INcommasc_sg1r 1376351,,,interneuron,segment_1,right,
+1376251,IN 1376252,,,interneuron,episphere,left,
+1375626,fragment MNVNC 1375627,,,fragment,fragment,other,
+1374631,SNMB 1374632,,,sensory,episphere,left,
+1374514,SNMB 1374515 ,,,sensory,episphere,left,
+1374369,SN-DSO7,SN-DSO,Sensory neuron,sensory,episphere,left,dense cored vesicles
+1374124,SNpalp 1374125,,,sensory,episphere,left,
+1373277,MN 1373278,,,fragment,fragment,other,
+1373224,VNCciliomotor_sg3r 1373225,,,other,segment_3,right,
+1373064,IN 1373065,,,interneuron,episphere,left,
+1372913,MNob-ipsi_sg2l,MNob-ipsi,Motoneuron,motor,segment_2,left,dense cored vesicles
+1372504,neuron 1372505,,,fragment,fragment,other,
+1372384,neuron 1372385,,,fragment,fragment,other,
+1372363,INipsiasc_sg3r 1372364,,,interneuron,segment_3,right,
+1372330,SNMB 1372331,,,sensory,episphere,right,
+1372056,SN-sg0l,,,sensory,segment_0,left,
+1372018,IN 1372019,,,interneuron,episphere,left,
+1371922,INbackcross1_r,INbackcross,Interneuron,interneuron,segment_1,right,
+1371847,INhead_r 1371847,,,interneuron,episphere,right,
+1371619,INfoot_r2,INfoot,Interneuron,interneuron,episphere,right,dense cored vesicles
+1370693,INipsiasc_sg0r_1370694,,,interneuron,segment_0,right,
+1370473,INMBtype10_l2,,,interneuron,episphere,left,
+1370380,fragment 1370381,,,fragment,fragment,other,
+1370203,SN-sg3r 1370204,,,sensory,segment_3,right,
+1370141,fragment 1370142,,,fragment,fragment,other,
+1369708,fragment 1369709,,,fragment,fragment,other,
+1369462,INr 1369463,,,interneuron,episphere,right,
+1369174,fragment 1369174,,,fragment,fragment,other,
+1368417,MUSlongV_sg2l10,MUSlongV,muscle,effector,segment_2,left,
+1368040,MUSlongD_sg0l1,MUSlongD,muscle,effector,segment_0,left,
+1368030,MUSlongV_sg3l5,MUSlongV,muscle,effector,segment_3,left,
+1368019,MUSlongV_sg3l9,MUSlongV,muscle,effector,segment_3,left,
+1367937,fragment 1367937,,,fragment,fragment,other,
+1367776,SNMB 1367777,,,sensory,episphere,left,
+1367741,INZ_l1,INZ,Interneuron,interneuron,episphere,left,dense cored vesicles
+1367387,hPU2l-asymPDF,hPU2l-asymPDF,Sensory neuron,sensory,episphere,left,pigment dispersing factor dense cored vesicles
+1367230,pnb 1367231,,,other,episphere,left,
+1366839,MNVNC wave 1366840,,,motor,segment_2,right,
+1366793,fragment 1366794,,,fragment,fragment,other,
+1366510,INbiaxLeg_sg2l1  ,INbiaxLeg,Interneuron,interneuron,segment_2,left,FVamide dense cored vesicles
+1366501,INsplitPB_sg2l5,INsplitPB,Interneuron,interneuron,segment_2,left,FVamide orexin/allatotropin proenkephalin dense cored vesicles
+1366275,pygCirrusCR1_r,ventralpygCR,Sensory neuron,sensory,pygidium,right,glutamatergic dense cored vesicles
+1366160,INipsiasc_pygr 1366161,,,interneuron,pygidium,right,
+1365661,INMC3_l,INMC3,Interneuron,interneuron,episphere,left,
+1365232,INsplitBronto_sg1l,INsplitBronto,Interneuron,interneuron,segment_1,left,orexin/allatotropin dense cored vesicles
+1364769,dsoPU2unp,dsoPU,Sensory neuron,sensory,episphere,right,
+1364445,INsplitPBsg1l1,INsplitPB,Interneuron,interneuron,segment_1,left,FVamide orexin/allatotropin proenkephalin dense cored vesicles
+1364315,MNantacic_sg1r2,MNantacic,Motoneuron,motor,segment_1,right,
+1364226,MNpostacic_sg1r1,MNpostacic,Motoneuron,motor,segment_1,right,dense cored vesicles
+1364158,INsplitPB_sg3l1,INsplitPB,Interneuron,interneuron,segment_3,left,FVamide orexin/allatotropin proenkephalin dense cored vesicles
+1363909,InterparaGland_sg2l,InterparaGland,gland cell,effector,segment_2,left,
+1363796,chaeMech_sg1l1,chaeMech,Sensory neuron,sensory,segment_1,left,dense cored vesicles
+1363722,VNCperif_sg1r 1363723,,,other,segment_1,left,
+1363316,IN 1363317,,,interneuron,episphere,left,
+1362300,INcommasc_sg3l 1293982,,,interneuron,segment_3,left,
+1361951,IN 1361952,,,interneuron,episphere,left,
+1361497,ventralParaPB1_sg1r,PB,Sensory neuron,sensory,segment_1,right,dense cored vesicles
+1361489,ventralParaPU2_sg1r,trochPU,Sensory neuron,sensory,segment_1,right,dense cored vesicles
+1361481,ventralParaPB1_sg1l,PB,Sensory neuron,sensory,segment_1,left,dense cored vesicles
+1361317,INMBtype6_l3,INMBtype6,Interneuron,interneuron,episphere,left,dense cored vesicles
+1361264,ventralpygPU1unp,trochPU,Sensory neuron,sensory,pygidium,left,dense cored vesicles
+1361208,ventralTeloPUc_1r,trochPU,Sensory neuron,sensory,segment_3,right,dense cored vesicles
+1361174,ventralParaPU1_sg1l,trochPU,Sensory neuron,sensory,segment_1,left,dense cored vesicles
+1361146,ventralParaPU1_sg1r,trochPU,Sensory neuron,sensory,segment_1,right,dense cored vesicles
+1360967,SN-immature_pyg,,,sensory,pygidium,right,
+1360893,ventralParaPB1_sg2l,PB,Sensory neuron,sensory,segment_2,left,dense cored vesicles
+1360843,ventraltrunkPB1_sg3l_PKD2-1+,PB,Sensory neuron,sensory,segment_3,left,dense cored vesicles
+1360640,neuron 1360641,,,fragment,fragment,other,
+1360565,interparaPM1_sg2r,interparaPM1,Sensory neuron,sensory,segment_2,right,
+1360456,INhead_r 1360457,,,interneuron,episphere,right,
+1359995,IN 1359996,,,interneuron,episphere,right,
+1359787,IN_sg0l 1359788,,,interneuron,segment_0,left,
+1359694,INpara_r2,INpara,Interneuron,interneuron,episphere,right,
+1359237,INUturn_l,INUturn,Interneuron,interneuron,episphere,left,
+1358740,INMBtype7_r1,INMBtype7,Interneuron,interneuron,episphere,right,
+1357867,MUSlongV_sg1r4,MUSlongV,muscle,effector,segment_1,right,
+1357861,MUSlongV_sg2r2,MUSlongV,muscle,effector,segment_2,right,
+1357597,INcomm-Upcross_sg2r4,INcomm-Upcross,Interneuron,interneuron,segment_2,right,dense cored vesicles
+1357166,INperiasc_sg1r 1357167,,,interneuron,segment_1,right,
+1356982,ventraltrunkPU1_sg1r,trochPU,Sensory neuron,sensory,segment_1,right,dense cored vesicles
+1356971,INMBdesc2_r 1342039,INMBdesc2,Interneuron,interneuron,episphere,right,FMRFamide dense cored vesicles
+1356912,MUSlongV_headr3,MUSlongV,muscle,effector,episphere,right,
+1356811,INcomm_sg1l 1356812,,,interneuron,segment_1,left,
+1356793,MUSlongD_sg2l7,MUSlongD,muscle,effector,segment_2,left,
+1356560,INface_l,INface,Interneuron,interneuron,episphere,left,
+1356253,INhorn_l,INhorn,Interneuron,interneuron,episphere,left,dense cored vesicles
+1356178,INcommdesc_sg2l 1356178,,,interneuron,segment_2,left,
+1355911,SNMB 1355912 ,,,sensory,episphere,right,
+1355728,INcommasc_sg1l 1355728,,,interneuron,segment_1,left,
+1355427,SNMB 1355428,,,sensory,episphere,right,
+1355410,fragment 1355411,,,fragment,fragment,other,
+1355372,MNant_l,MNant,Motoneuron,motor,episphere,left,dense cored vesicles
+1355223,INipsiasc_Latcb_r 1355224,,,interneuron,segment_2,right,
+1355081,MNmouth_sg2r,MNcommUpL,Motoneuron,motor,segment_2,right,
+1354979,INsplitCR_PDF_sg1l2,INsplitCR,Interneuron,interneuron,segment_1,left,pigment dispersing factor leucokinin dense cored vesicles
+1354776,INpara_r1,INpara,Interneuron,interneuron,episphere,right,
+1354681,INMBdev_l 1354682,,,interneuron,episphere,left,
+1354628,IN 1354629,,,interneuron,episphere,right,
+1354532,SNpyg 1354533,,,sensory,pygidium,left,
+1354525,INMBtype5_r,INMBtype5,Interneuron,interneuron,episphere,right,dense cored vesicles
+1354406,INMBtype6_l2,INMBtype6,Interneuron,interneuron,episphere,left,dense cored vesicles
+1354390,INlasso_l2,INlasso,Interneuron,interneuron,episphere,left,RGWamide dense cored vesicles
+1354209,INipsiasc_sg2l 1354210,,,interneuron,segment_2,left,
+1353433,INipsiasc_dorsalcellbo_r_1353434sg1,,,interneuron,segment_1,right,
+1353407,fragment 1353408,,,fragment,fragment,other,
+1353303,INcomm_sg3r  ,,,interneuron,segment_3,right,
+1353272,NOSOMA-SHORTNeuron 1353273,,,fragment,fragment,other,
+1352910,pnb 1771413,,,other,segment_0,right,
+1352547,NOSOMASHORT 1352548,,,fragment,fragment,other,
+1352396,MUSobP_sg0l1,,,effector,segment_0,left,
+1352333,fragment 1352334,,,fragment,fragment,other,
+1352017,fragment 1352017,,,fragment,fragment,other,
+1351518,IN 1351519,,,interneuron,episphere,right,
+1351442,fragment 1351443,,,fragment,fragment,other,
+1351385,IN 1351386,,,interneuron,segment_2,right,
+1351307,INsplitCR_sg1l5,INsplitCR,Interneuron,interneuron,segment_1,left,pigment dispersing factor leucokinin dense cored vesicles
+1351280,INsplitCR_sg2l1 ,INsplitCR,Interneuron,interneuron,segment_2,left,pigment dispersing factor leucokinin dense cored vesicles
+1351221,INbiaxonCR_sg1l  ,,,interneuron,segment_1,left,
+135113,MNVNC_1A_sg2l,,,interneuron,segment_2,left,
+1351071,SNpyg 1351072,,,sensory,pygidium,left,
+1350523,NOSOMA_4,,,fragment,fragment,other,
+1350479,IN 1350480,,,interneuron,episphere,left,
+1350394,VNC_sg1r 1350395,,,interneuron,segment_1,right,
+1350368,metatrochNPU1r; SN,,,sensory,segment_0,right,
+1350197,IN 1350198,,,interneuron,episphere,left,
+1350126,IN 1350127,,,interneuron,episphere,left,
+1349949,interparapodCR1_sg1l,ventralpygCR,Sensory neuron,sensory,segment_1,left,glutamatergic dense cored vesicles
+1349942,interparaPM1_sg1l,interparaPM1,Sensory neuron,sensory,segment_1,left,
+1349857,INhead_l 1349858,,,interneuron,episphere,left,
+1349820,INW_l2,INW,Interneuron,interneuron,episphere,left,dense cored vesicles
+1349386,pygCirrusPBc1l,PB,Sensory neuron,sensory,pygidium,left,dense cored vesicles
+1349051,spinPB1_sg3l,PB,Sensory neuron,sensory,segment_3,left,dense cored vesicles
+1349034,VentralpygCR3r,ventralpygCR,Sensory neuron,sensory,pygidium,right,glutamatergic dense cored vesicles
+1349023,spinPB1_sg3r,PB,Sensory neuron,sensory,segment_3,right,dense cored vesicles
+1349009,ventralTeloPUc_2r,trochPU,Sensory neuron,sensory,segment_3,right,dense cored vesicles
+1349004,ventralTeloPB1r,PB,Sensory neuron,sensory,segment_3,right,dense cored vesicles
+1348770,ventraltrunkPB1_sg1r,PB,Sensory neuron,sensory,segment_1,right,dense cored vesicles
+1348661,ventraltrunkPU1_sg1l; SN,trochPU,Sensory neuron,sensory,segment_1,left,dense cored vesicles
+1348649,ventraltrunkPB1_sg1l,PB,Sensory neuron,sensory,segment_1,left,dense cored vesicles
+1348581,MUSlongD_sg2l6,MUSlongD,muscle,effector,segment_2,left,
+1348484,MNcrab_sg2r1,MNcrab,Motoneuron,motor,segment_2,right,
+1348199,INloop 1348200,,,interneuron,episphere,left,
+1347891,IN weird 1347892,,,interneuron,episphere,right,
+1347815,INcommasc_sg1l 1347816,,,interneuron,segment_1,left,
+1347407,INsplitHairy_sg2l1,,,interneuron,segment_2,left,
+1346663,IN 1346664,,,interneuron,episphere,left,
+1346362,INMBdecussdesc_r 1346362,,,interneuron,episphere,right,
+13459,PRC_pl1,PRC,Sensory neuron,sensory,episphere,left,glutamatergic
+1345862,SNstiff_pstl2,SNstiff,Sensory neuron,sensory,fragment,left,dense cored vesicles
+1345703,INlasso-postSN_l1,INlasso-postSN,Interneuron,interneuron,episphere,left,dense cored vesicles
+1345461,INdecussfoot_r,INdecussfoot,Interneuron,interneuron,episphere,right,
+1345337,MNVNC_1A_sg2r,,,motor,segment_2,right,
+1345237,INhead_r 1345238,,,interneuron,episphere,right,
+1345150,INl 1345151,,,interneuron,episphere,left,
+1344599,pygCirrusPU_5r,pygCirrusPU,Sensory neuron,sensory,pygidium,right,
+1344565,pygCirrusPU_3r,pygCirrusPU,Sensory neuron,sensory,pygidium,right,
+1344084,IN 1344085,,,interneuron,episphere,right,
+1343467,INdecusshook_r,INdecusshook,Interneuron,interneuron,episphere,right,
+1343346,IN 1343347,,,interneuron,episphere,right,
+1343244,MNVNC_sg3r 1343036,,,motor,segment_3,right,
+1343057,devMUS,,,other,segment_3,left,
+1343040,MUSobP-neuV_sg3l3,MUSobP-neuV,muscle,effector,segment_3,left,
+1342991,nuchalCiliaCilia_dr3; nuchal_dr2; cc_dr_2,nuchalCiliaCilia,multiciliated cell,effector,episphere,right,
+1342975,SNtrpa_r,SNtrpa,Sensory neuron,sensory,episphere,right,dense cored vesicles
+1342970,SNMB 1342971,,,sensory,episphere,right,
+1342945,IN 1342946,,,interneuron,episphere,right,
+1342819,SNpalp 1342820,,,sensory,episphere,left,
+1342725,SNpygM_r,SNpygM,Sensory neuron,sensory,pygidium,right,
+1342632,IN 854300,,,interneuron,episphere,right,
+1342141,INMBtype6_l1,INMBtype6,Interneuron,interneuron,episphere,left,dense cored vesicles
+1342071,INMBtype10_l1,,,interneuron,episphere,left,
+1341740,MNakro_r,MNakro,Motoneuron,motor,episphere,right,dense cored vesicles
+1341318,VNCneuron 1341319,,,other,segment_3,left,
+1341302,IN trunk 1341303,,,interneuron,segment_3,left,
+1341140,INperiasc_sg3r 1341141,,,interneuron,segment_3,right,
+1340899,INipsiascFVa_sg3r2,,,interneuron,segment_3,right,
+1340805,INpro_l5,INpro,Interneuron,interneuron,episphere,left,orexin/allatotropin dense cored vesicles
+1340703,INr 1340704,,,interneuron,episphere,right,
+1340647,INhead_r 1340648,,,interneuron,episphere,right,
+1340501,INsplitPB_sg2r2,INsplitPB,Interneuron,interneuron,segment_2,right,FVamide orexin/allatotropin proenkephalin dense cored vesicles
+1340398,INipsiasc_sg1r,,,interneuron,segment_1,right,
+1340166,ecto fragment 1340167,,,fragment,fragment,other,
+1340149,fragment 1340150,,,fragment,fragment,other,
+1339753,MUSobA-lpp_sg1l1,MUSobA-lpp,muscle,effector,segment_1,left,
+1339741,MUStrans_sg1l5,MUStrans,muscle,effector,segment_1,left,
+1339663,MUSlongD_sg0l10,MUSlongD,muscle,effector,segment_0,left,
+1339608,INdecusshook_l,INdecusshook,Interneuron,interneuron,episphere,left,
+1339377,INbackcross1_l,INbackcross,Interneuron,interneuron,segment_1,left,
+1339180,INVNC_sg3l 1339153,,,interneuron,segment_3,left,
+1339088,notopodPUc1_sg3l,parapodPU,Sensory neuron,sensory,segment_3,left,
+1339023,INcommdescFVa_sg2r,INcommdescFVa,Interneuron,interneuron,segment_2,right,FVamide dense cored vesicles
+1339008,MNcross_sg2l2,,,motor,segment_2,left,
+1338917,MNhose_sg1l1,MNhose,Motoneuron,motor,segment_1,left,dense cored vesicles
+1338884,INcosplit_sg2l 1338884,,,interneuron,segment_2,left,
+1338847,neuron 1338848,,,fragment,fragment,other,
+1338735,ventraltrunkPB1_sg2r_PKD2-1+,PB,Sensory neuron,sensory,segment_2,right,dense cored vesicles
+1338468,INdecussfoot_l,INdecussfoot,Interneuron,interneuron,episphere,left,
+1338017,INbiaxDors_sg1l 1338018,,,other,segment_1,left,
+1337804,dorsalTeloPUc_1r,trochPU,Sensory neuron,sensory,segment_3,right,dense cored vesicles
+1337798,dorsalTeloPB1r,PB,Sensory neuron,sensory,segment_3,right,dense cored vesicles
+1337354,INhead_l 1337355,,,interneuron,episphere,left,
+1337294,INMBtype7_l2,INMBtype7,Interneuron,interneuron,episphere,left,
+1337258,INMBPDF_l1,INMBPDF,Interneuron,interneuron,episphere,left,pigment dispersing factor dense cored vesicles
+1337005,INMBdev1_r 1337005,,,interneuron,episphere,right,
+1336723,SNMIP-vc_l,SNMIP-vc,Sensory neuron,sensory,episphere,left,myoinhibitory peptide dense cored vesicles
+1336469,fragment ciliomotor loop 1336470,,,fragment,fragment,other,
+1336321,INUturn_r,INUturn,Interneuron,interneuron,episphere,right,
+1335845,SNpyg 1335846_putPU,,,sensory,pygidium,left,
+1335832,SNpyg_l 1335833,,,sensory,pygidium,left,
+1335790,UnicilNonP_SNpost 1335791,,,sensory,pygidium,left,
+1335777,pygCirrusPBc13,PB,Sensory neuron,sensory,pygidium,left,dense cored vesicles
+1335727,INMBdev 1335728,,,interneuron,episphere,left,
+1335645,INMBtype5_l,INMBtype5,Interneuron,interneuron,episphere,left,dense cored vesicles
+1335597,SNMB1_r 1335598,,,sensory,episphere,right,
+1335507,INMBtype7_r2,INMBtype7,Interneuron,interneuron,episphere,right,
+1335430,IN 1335431,,,interneuron,episphere,right,
+1335104,CB-pigment_1335105,CB-pigment,pigment cell,effector,segment_3,left,
+1334234,INmus_l,INmus,Interneuron,interneuron,episphere,left,
+1334138,IN 1334139,,,interneuron,episphere,right,
+1333887,INcross_l3,INcross,Interneuron,interneuron,episphere,left,
+1333780,IN r 1333781,,,interneuron,episphere,right,
+1333656,spinGland_sg2l,spinGland,gland cell,effector,segment_2,left,
+1333597,spinGland_sg2r,spinGland,gland cell,effector,segment_2,right,
+1333529,MNspinning_sg2l,MNspinning,Motoneuron,motor,segment_2,left,dense cored vesicles
+1333515,spinGland_sg3r,spinGland,gland cell,effector,segment_3,right,
+1333449,IN 1333450,,,interneuron,episphere,left,
+1333316,spinGland_sg3l,spinGland,gland cell,effector,segment_3,left,
+1333311,MNspinning_sg2r,MNspinning,Motoneuron,motor,segment_2,right,dense cored vesicles
+1333158,SNhorn_r,SNhorn,Sensory neuron,sensory,episphere,right,
+1333136,Spinning gland stalk cell; luqinpos 1333137,,,other,segment_3,left,
+1332791,IN 1332792,,,interneuron,episphere,right,
+1332711,IN 1332712,,,interneuron,episphere,right,
+1332516,SN-DSO1,SN-DSO,Sensory neuron,sensory,episphere,right,dense cored vesicles
+1332389,INMBtype6_r2,INMBtype6,Interneuron,interneuron,episphere,right,dense cored vesicles
+1332367,SNMB2_3r,SNMB2,Sensory neuron,sensory,episphere,right,dense cored vesicles
+1332314,INMBtype6_r3,INMBtype6,Interneuron,interneuron,episphere,right,dense cored vesicles
+1332260,INMBtype6_r4,INMBtype6,Interneuron,interneuron,episphere,right,dense cored vesicles
+1332248,INMBtype10_r1,,,interneuron,episphere,right,
+1331806,IN 1331807,,,interneuron,episphere,left,
+1331433,IN 1331434,,,interneuron,episphere,right,
+1331032,INlassoRGWa_r2,INlasso,Interneuron,interneuron,episphere,right,RGWamide dense cored vesicles
+1330878,IN 1330879,,,interneuron,episphere,right,
+1330831,INMBtype9_r1,INMBtype9,Interneuron,interneuron,episphere,right,
+1330509,SNmus_r,SNmus,Sensory neuron,sensory,episphere,right,
+1330333,IN 1330334,,,interneuron,episphere,left,
+1329970,INMBtype3_r1,,,interneuron,episphere,right,
+1329930,INcosplit_sg2l2,,,interneuron,segment_2,left,
+1329884,INMBtype10_r6,,,interneuron,episphere,right,
+1329666,SNant 1329667,,,sensory,episphere,right,
+1329618,fragment 1329618,,,fragment,fragment,left,
+1329299,INsplitPUh_r2,INsplitPUh,Interneuron,interneuron,episphere,right,dense cored vesicles
+1329247,IN 1329248,,,interneuron,episphere,right,
+1329204,SNimmature 1329205,,,sensory,episphere,left,
+1329166,INsplit_sg2l 1329167,,,interneuron,segment_2,left,
+1328854,INR1_r1,INR1,Interneuron,interneuron,episphere,right,dense cored vesicles
+1328673,INr 1328674,,,interneuron,episphere,right,
+1328483,INsplit_sg1l 1328484,,,interneuron,segment_1,left,
+1328429,SNant 1328430,,,sensory,episphere,right,
+1328126,INsplit_sg1l 1328127,,,interneuron,segment_1,left,
+1328001,paratroch_III_vr_2; telotroch_vr_3,paratroch,multiciliated cell,effector,segment_3,right,
+1327607,SN-DLSO1.2-1_r,SN-DLSO1.2-1,Sensory neuron,sensory,episphere,right,dense cored vesicles
+1326921,SNMB 1326922,,,sensory,episphere,right,
+1326689,SNMB2_r 1326587 ,,,sensory,episphere,right,
+1326518,SNr 1326535,,,sensory,episphere,right,
+1326324,SNbicilDhead_r,,,sensory,episphere,right,
+1326008,INpara_l2,INpara,Interneuron,interneuron,episphere,left,
+1325883,SNMB 1325884,,,sensory,episphere,right,
+1325843,SNMB3_r 1325844,,,sensory,episphere,right,
+1325812,INMBtype1_r,,,interneuron,episphere,right,
+1325700,SN HC 1325701,,,sensory,episphere,right,
+1325682,SN HC 1325683,,,sensory,episphere,right,
+1325633,SNpalp 1325634,,,sensory,episphere,right,
+1325625,SNpalp 1325626,,,sensory,episphere,right,
+1325272,IN 1325273,,,interneuron,episphere,left,
+1324600,pygCirrusCR3r,ventralpygCR,Sensory neuron,sensory,pygidium,right,glutamatergic dense cored vesicles
+1324546,antPUc_6l; SN,antPUc,Sensory neuron,sensory,episphere,left,
+1324518,pygCirrusPBc12,PB,Sensory neuron,sensory,pygidium,left,dense cored vesicles
+1324107,INsplit_sg3r 1324108,,,interneuron,segment_3,right,
+1324060,IN 1324061,,,interneuron,segment_3,right,
+1323997,fragment 1323998,,,fragment,fragment,other,
+1323988,ECmidline_V_sg3r rad glia 1323989,ECmidline,glia cell,other,segment_3,right,
+1323882,INcommasc_sg3r 1323883,,,interneuron,segment_3,right,
+1323840,pnb 1323841,,,other,segment_3,right,
+1323828,IN 1323829,,,interneuron,segment_3,left,
+1323803,fragment 1323804,,,fragment,fragment,other,
+1323773,INipsidesc_sg2l,,,interneuron,segment_2,left,
+1323673,neuron 1323674,,,fragment,fragment,other,
+1323621,MNob-ipsi_sg3r,MNob-ipsi,Motoneuron,motor,segment_3,right,dense cored vesicles
+1323536,SN 1323537,,,sensory,episphere,left,
+1323363,SN1323364,,,sensory,episphere,left,
+1322922,NOSOMA_2,,,fragment,fragment,other,
+1322645,SNantimp 1322646,,,sensory,episphere,left,
+1322586,IN 1322587,,,interneuron,episphere,right,
+1321713,MNheadV_l1,MNheadV,Motoneuron,motor,episphere,left,
+1321672,INcross_r4,INcross,Interneuron,interneuron,episphere,right,
+1321665,INpro_r4,INpro,Interneuron,interneuron,episphere,right,orexin/allatotropin dense cored vesicles
+1321532,INdecuss_l 1321532,,,interneuron,episphere,left,
+1321475,INMC3_r,INMC3,Interneuron,interneuron,episphere,right,
+1321044,IN 1321045,,,interneuron,episphere,left,
+1320938,INUturnMB_l,INUturnMB,Interneuron,interneuron,episphere,left,dense cored vesicles
+1320921,INMBdescFMRF_l,INMBdescFMRF,Interneuron,interneuron,episphere,left,FMRFamide dense cored vesicles
+1320798,SN-DSO20,,,sensory,episphere,left,
+1319881,IN 1319882,,,interneuron,episphere,right,
+1319751,SNr 1319752,,,sensory,episphere,right,
+1319704,IN 1319705,,,interneuron,episphere,right,
+1319657,SN-DLSO1.0_1r,SN-DLSO1.0,Sensory neuron,sensory,episphere,right,dense cored vesicles
+1319649,SN-DLSO_r1,SN-DLSO1.2-3,Sensory neuron,sensory,episphere,right,dense cored vesicles
+1319384,SNnuch_r18,,,sensory,episphere,right,
+1319070,SNnuchBx_r,SNnuchBx,Sensory neuron,sensory,episphere,right,dense cored vesicles
+1318986,IN 1318987,,,interneuron,episphere,left,
+1318965,INhead 1318966,,,interneuron,episphere,left,
+1318929,antPUc_2l; SN,antPUc,Sensory neuron,sensory,episphere,left,
+1318919,antPUc_3l; SN,antPUc,Sensory neuron,sensory,episphere,left,
+1318602,INhead_l 1318603,,,interneuron,episphere,left,
+1318495,INpara_l1,INpara,Interneuron,interneuron,episphere,left,
+1318325,SNMB 1318326,,,sensory,episphere,left,
+1318311,SNMB1_l 1318312,,,sensory,episphere,left,
+1318236,INdecuss_l 1318237,,,interneuron,episphere,left,
+1318071,IN 1318072,,,interneuron,episphere,left,
+1317942,INcross_l2,INcross,Interneuron,interneuron,episphere,left,
+1317564,dsoPU3unp,dsoPU,Sensory neuron,sensory,episphere,right,
+1317375,INhead_l 1317376,,,interneuron,episphere,left,
+1317111,INNOS_dl,INNOS,Interneuron,interneuron,episphere,left,dense cored vesicles
+1316572,INbigloop_l2,INbigloop,Interneuron,interneuron,episphere,left,dense cored vesicles
+1316531,INMBtype1_l,,,interneuron,episphere,left,
+1316451,SNtorii_l,SNtorii,Sensory neuron,sensory,episphere,left,dense cored vesicles
+1316424,SNMB 1316425,,,sensory,episphere,right,
+1316332,INMBdev 1316333,,,interneuron,episphere,right,
+1316130,IN 1316131,,,interneuron,episphere,left,
+1316107,SNtorii_r,SNtorii,Sensory neuron,sensory,episphere,right,dense cored vesicles
+1316038,IN 1316039,,,interneuron,episphere,left,
+1315271,SN-DLSO_r 1315272,SN-DLSO1.2-3,Sensory neuron,sensory,episphere,right,dense cored vesicles
+1315028,MUSac-notA_sg3r1,MUSac-notA,muscle,effector,segment_3,right,
+1314929,INcomm_sg3l4,,,interneuron,segment_3,left,
+1314734,INlasso_r1,INlasso,Interneuron,interneuron,episphere,right,RGWamide dense cored vesicles
+1314620,MUSlongV_sg2l2,MUSlongV,muscle,effector,segment_2,left,
+1314425,INhook_l,INhook,Interneuron,interneuron,episphere,left,dense cored vesicles
+1314140,INcosplit_sg2r 1314140,,,interneuron,segment_2,right,
+1313607,INcosplitATO_sg1l1,,,other,segment_1,left,
+1313602,INcommATO_sg1r,,,interneuron,segment_1,right,
+1313540,fragment ATO 1313540,,,fragment,fragment,other,
+1313186,INcommasc_sg2l 1313187,,,interneuron,segment_2,left,
+1313126,INcomm-Upstairs_FVa_PDF_pygl1,INcomm-Upstairs,Interneuron,interneuron,pygidium,left,FVamide FMRFamide leucokinin dense cored vesicles
+1312731,chaeMech_sg1l2,chaeMech,Sensory neuron,sensory,segment_1,left,dense cored vesicles
+1312678,INCM_sg1l1,INCM,Interneuron,interneuron,segment_1,left,dense cored vesicles
+1312647,VentraltrunkPUunp-Glialike_sg2,VentraltrunkPUunp,Sensory neuron,sensory,segment_2,middle,
+1312586,INcommasc_sg1r 1312587,,,interneuron,segment_1,right,
+1312558,flat-glia_GliaCR_sg1l1,flat-glia,glia cell,effector,segment_1,left,
+1312505,MNsmile_sg1r1,MNsmile,Motoneuron,motor,segment_1,right,dense cored vesicles
+1312390,INsplit_sg3l,,,interneuron,segment_3,left,
+1312363,INcommdescFVa_sg2l,INcommdescFVa,Interneuron,interneuron,segment_2,left,FVamide dense cored vesicles
+1312289,INasc-pyg_r1,INasc-pyg,Interneuron,interneuron,pygidium,right,myoinhibitory peptide dense cored vesicles
+1312224,IN 1312225,,,interneuron,episphere,right,
+1312187,dsoPU1unp,dsoPU,Sensory neuron,sensory,episphere,right,
+1311897,INDLSO_r1,INDLSO,Interneuron,interneuron,episphere,right,dense cored vesicles
+1311787,INcomm_sg1r 1311788,,,other,segment_1,right,
+1311712,SN-HSG3_4r,,,sensory,episphere,right,
+1311697,INMB_r 1311698,,,interneuron,episphere,right,
+1311597,SNMB 1311598,,,sensory,episphere,right,
+1311558,SNMB ventral head 1311559,,,sensory,episphere,right,
+1311483,INZ_r2,INZ,Interneuron,interneuron,episphere,right,dense cored vesicles
+1311006,INW_l3,INW,Interneuron,interneuron,episphere,left,dense cored vesicles
+1310363,INsplitCR_sg1r1,INsplitCR,Interneuron,interneuron,segment_1,right,pigment dispersing factor leucokinin dense cored vesicles
+1310154,fragment 1310154,,,fragment,fragment,other,
+1310144,INVNC_sg1l 1310144,,,interneuron,segment_1,left,
+1310016,SN 1310017,,,sensory,episphere,left,
+1309228,SNnuch_r12 ,SNnuchPDF,Sensory neuron,sensory,episphere,right,pigment dispersing factor dense cored vesicles
+1309222,SNnuch_r4 ,,,sensory,episphere,right,
+1309032,INipsidesc_sg1l 1309033,,,interneuron,segment_1,left,
+1308877,INipsiasc_sg1l 1308878,,,interneuron,segment_1,left,
+1308618,MNring_sg1l1,MNring,Motoneuron,motor,segment_1,left,
+1308413,INsplitCR_sg1l4 ,INsplitCR,Interneuron,interneuron,segment_1,left,pigment dispersing factor leucokinin dense cored vesicles
+1308387,EC_V_sg0rr 1308388,EC,epidermis,other,segment_0,right,
+1308347,INsplit_sg1l 1308348,,,interneuron,segment_1,left,
+1308315,fragment 1308316,,,fragment,fragment,other,
+1308022,INcommdesc_sg1l1 1308022,,,interneuron,segment_1,left,
+1307754,neuron 1307755,,,fragment,fragment,other,
+1307745,INMBdecussdesc_l 1307746,,,interneuron,episphere,left,
+1307663,INbigloop_r1,INbigloop,Interneuron,interneuron,episphere,right,dense cored vesicles
+1307524,MNbow_sg2r1; proenk,MNbow,Motoneuron,motor,segment_2,right,proenkephalin dense cored vesicles
+1307459,n2-postsyn 1307460,,,other,segment_2,right,
+1307247,interparaPU1_sg1r,hCirrusPU,Sensory neuron,sensory,segment_1,right,
+1307230,interparaPUc1_sg1r,hCirrusPU,Sensory neuron,sensory,segment_1,right,
+1307040,MNperif_sg1r 1307041,,,motor,segment_1,right,
+1306906,IN r 1306907,,,interneuron,episphere,right,
+1306859,INcommdesc_sg1r 1306860,,,interneuron,segment_1,right,
+1306608,INcosplit_sg2l 1306608,,,interneuron,segment_2,left,
+1306584,INarc2_l,INarc2,Interneuron,interneuron,episphere,left,dense cored vesicles
+1306490,IN 1306491,,,interneuron,episphere,left,
+1306315,metatroch_vl_3,metatroch,multiciliated cell,effector,segment_0,left,
+1306268,SNnuch_r10,SNnuchPDF,Sensory neuron,sensory,episphere,right,pigment dispersing factor dense cored vesicles
+1306246,flat-glia_1306247,flat-glia,glia cell,effector,segment_0,left,
+1306155,SNnuch_r9,,,sensory,episphere,right,
+1306147,SNnuch_r3,,,sensory,episphere,right,
+1306131,SNnuch_r6  ,SNnuchPDF,Sensory neuron,sensory,episphere,right,pigment dispersing factor dense cored vesicles
+1306016,SNnuch_r7; fork,,,sensory,episphere,right,
+1305492,MNsmile_sg1l1,MNsmile,Motoneuron,motor,segment_1,left,dense cored vesicles
+1305461,INipsidesc_sg1l 1305462,,,interneuron,segment_1,left,
+1304990,INsplitPBant_sg1r,INsplitPBant,Interneuron,interneuron,segment_1,right,dense cored vesicles
+1304979,INhead_r 1304980,,,interneuron,episphere,right,
+1304968,INpreMN_1r,INpreMN,Interneuron,interneuron,episphere,right,dense cored vesicles
+1304924,INsplitPB_ATO_sg2r1,INsplitPB,Interneuron,interneuron,segment_2,right,FVamide orexin/allatotropin proenkephalin dense cored vesicles
+1304890,fragment 1304890,,,fragment,fragment,other,
+1304775,INlasso_r3,INlasso,Interneuron,interneuron,episphere,right,RGWamide dense cored vesicles
+1304654,INbiaxH_sg1l,INbiaxH,Interneuron,interneuron,segment_1,left,dense cored vesicles
+1304469,INpear_r1,INpear,Interneuron,interneuron,episphere,right,dense cored vesicles
+1303909,INlasso_l1,INlasso,Interneuron,interneuron,episphere,left,RGWamide dense cored vesicles
+1303655,INhead 1303656,,,interneuron,episphere,left,
+1303297,INMBdev 1303297,,,interneuron,episphere,left,
+1303153,IN 1303154,,,interneuron,episphere,right,
+1303054,covercell_2clock_ant,covercell,pigment cell,effector,episphere,left,
+1302663,SNMB 1302664,,,sensory,episphere,left,
+1302571,fragment 1302572,,,fragment,fragment,other,
+1302513,SNMB 1302514,,,sensory,episphere,left,
+1302345,IN 1302346-RGWa-post2,,,interneuron,segment_3,right,
+1302266,INdescRGWa_r,,,interneuron,episphere,right,
+1302247,INbiaxH_sg2l2,INbiaxH,Interneuron,interneuron,segment_2,left,dense cored vesicles
+1302189,cMNATO,cMNATO,Interneuron,interneuron,episphere,right,adrenergic dense cored vesicles
+1302082,INcross_l4,INcross,Interneuron,interneuron,episphere,left,
+1302040,INasc 1302041,,,interneuron,episphere,right,
+1302031,INpro_l4,INpro,Interneuron,interneuron,episphere,left,orexin/allatotropin dense cored vesicles
+1301967,IN 1301968,,,interneuron,episphere,left,
+1301923,INface_r,INface,Interneuron,interneuron,episphere,right,
+1301268,INpreSer_l,INpreSer,Interneuron,interneuron,episphere,left,dense cored vesicles
+1301261,flat-glia_1301262,flat-glia,glia cell,effector,segment_2,left,
+1301108,MN MIP?? 1301109,,,motor,segment_3,right,
+1300984,fragment ATO right 1298485 part2?,,,fragment,fragment,other,
+1300731,SNantlerPDF_l,SNantlerPDF,Sensory neuron,sensory,episphere,left,pigment dispersing factor dense cored vesicles
+1300035,INhead_l 1300036,,,interneuron,episphere,left,
+1299789,paratroch_II_vr_3,paratroch,multiciliated cell,effector,segment_2,right,
+1299586,INmidL_r2,INmidL,Interneuron,interneuron,episphere,right,dense cored vesicles
+1299490,INbush 1299491,,,interneuron,episphere,right,
+1299267,SNhorn_l ,SNhorn,Sensory neuron,sensory,episphere,left,
+1299058,INMBtype2_r1,INMBtype2,Interneuron,interneuron,episphere,right,dense cored vesicles
+1299051,IN 1299052,,,interneuron,episphere,left,
+1299041,SNMB 1299042,,,sensory,episphere,left,
+1298898,INfoot_l1,INfoot,Interneuron,interneuron,episphere,left,dense cored vesicles
+1298856,IN 1298857,,,interneuron,episphere,left,
+1298552,dsoPUc1unp,dsoPU,Sensory neuron,sensory,episphere,left,
+1298484,INcommascATO_sg3l2,,,interneuron,segment_3,left,
+1298426,Loop_l,Loop,Motoneuron,motor,segment_1,left,cholinergic dense cored vesicles
+1298402,paratroch_II_dl_2,paratroch,multiciliated cell,effector,segment_2,left,
+1298374,INipsi-bifu_l_ATO left 1298375,,,other,segment_1,left,
+1298294,ventralpostParaPUc1_sg2r,parapodPU,Sensory neuron,sensory,segment_3,right,
+1297501,INipsidesc_sg1l 1297502,,,interneuron,segment_1,left,
+1297489,MNhose_sg1r1,MNhose,Motoneuron,motor,segment_1,right,dense cored vesicles
+1296919,INVNC_sg1r 1296920,,,interneuron,segment_1,right,
+1296875,VNCcomm_sg1r 1296876,,,other,segment_1,right,
+1296676,MNVNC_sg1 1296677,,,motor,segment_1,left,
+1295953,INcommascATO_sg2l,,,interneuron,segment_2,left,
+1295823,MNVNC 1295824,,,motor,segment_1,right,
+1295794,fragment 1295795,,,fragment,fragment,other,
+1295517,MNbiramous_sg1l1,MNbiramous,Motoneuron,motor,segment_1,left,
+1295406,IN-biaxonal_ipsi_l_VNC 1295407,,,interneuron,segment_1,left,
+1295346,neuron 1295347,,,fragment,fragment,other,
+1295231,INcommdesc_sg2r 1295232,,,interneuron,segment_2,right,
+1295161,IN 1295162,,,interneuron,segment_1,right,
+1294986,Ser-tr1_l,Ser-tr1,Motoneuron,motor,segment_1,left,serotonergic orexin/allatotropin dense cored vesicles
+1294978,covercell_7clock_ant,covercell,pigment cell,effector,episphere,right,
+1294966,covercell_5clock,covercell,pigment cell,effector,episphere,left,
+1294947,akrotroch_r4,akrotroch,multiciliated cell,effector,episphere,right,
+1294765,fragment 1294766,,,fragment,fragment,other,
+1294413,SN-DLSO1.3_2r,SN-DLSO1.3,Sensory neuron,sensory,episphere,right,dense cored vesicles
+1294400,SN-DLSO1.3_1r,SN-DLSO1.3,Sensory neuron,sensory,episphere,right,dense cored vesicles
+1294206,IN 1294207,,,interneuron,episphere,left,
+1293934,fragment 1293935,,,fragment,fragment,other,
+1293815,INcomm_sg2r 1293816,,,interneuron,segment_2,right,
+1293518,INMBPDF_r1,INMBPDF,Interneuron,interneuron,episphere,right,pigment dispersing factor dense cored vesicles
+1293484,MNbiramous_sg3r1,MNbiramous,Motoneuron,motor,segment_3,right,
+1293404,SNMB 1293405,,,sensory,episphere,right,
+1293381,IN 1293382,,,interneuron,episphere,left,
+1293303,neuron 1293304,,,fragment,fragment,other,
+1293005,INdescLuqinPDF_r,INdescLuqinPDF,Interneuron,interneuron,episphere,right,pigment dispersing factor dense cored vesicles
+1292947,INpro_r7,INpro,Interneuron,interneuron,episphere,right,orexin/allatotropin dense cored vesicles
+1292932,INRGWa_dcr2,INRGWa,Interneuron,interneuron,episphere,right,RGWamide dense cored vesicles
+1292458,INNOS_vl,INNOS,Interneuron,interneuron,episphere,left,dense cored vesicles
+1292427,INRGWa_dcl2,INRGWa,Interneuron,interneuron,episphere,left,RGWamide dense cored vesicles
+1292352,INcommdesc_sg1l 1292353,,,interneuron,segment_1,left,
+1292228,SNasym_l,SNasym,Sensory neuron,sensory,episphere,left,dense cored vesicles
+1292186,SN-NS29_l,SN-NS29,Sensory neuron,sensory,episphere,left,dense cored vesicles
+1287449,INMBPDF_r2,INMBPDF,Interneuron,interneuron,episphere,right,pigment dispersing factor dense cored vesicles
+1287162,pygCirrusCR_2l,,,sensory,pygidium,left,
+1286825,INexsn_r,INexsn,Interneuron,interneuron,episphere,right,
+1286644,fragment 1286645,,,fragment,fragment,other,
+1286446,fragment 1286447,,,fragment,fragment,other,
+1286364,flat-glia_606591,flat-glia,glia cell,effector,segment_0,right,
+1285969,SN-DSO19,,,sensory,episphere,left,
+1285875,INpro_r6,INpro,Interneuron,interneuron,episphere,right,orexin/allatotropin dense cored vesicles
+1285842,SNMB ventral head r 1285843,,,sensory,episphere,right,
+1285768,SN-NS1_r,SN-NS1,Sensory neuron,sensory,episphere,right,dense cored vesicles
+1285696,SN-DLSO1.2_4rPDF-dcr3,SN0DLSO1.2-4,Sensory neuron,sensory,episphere,right,pigment dispersing factor dense cored vesicles
+1285393,INpreSer_r,INpreSer,Interneuron,interneuron,episphere,right,dense cored vesicles
+1285367,SN-NS15_r,SN-NS15,Sensory neuron,sensory,episphere,right,dense cored vesicles
+1285327,IN 1285328,,,interneuron,episphere,right,
+1285310,INpreMN_2r,INpreMN,Interneuron,interneuron,episphere,right,dense cored vesicles
+1285306,INhead_r 1285307,,,interneuron,episphere,right,
+1285301,INDLSO_r2,INDLSO,Interneuron,interneuron,episphere,right,dense cored vesicles
+1285267,IN 1285268,,,interneuron,episphere,right,
+1285075,INpear_l1,INpear,Interneuron,interneuron,episphere,left,dense cored vesicles
+1285069,MNant_r ,MNant,Motoneuron,motor,episphere,right,dense cored vesicles
+1284780,SNMB2_3l,SNMB2,Sensory neuron,sensory,episphere,left,dense cored vesicles
+1284704,SN-NS17_r,SN-NS17,Sensory neuron,sensory,episphere,right,dense cored vesicles
+1284610,INhook_r,INhook,Interneuron,interneuron,episphere,right,dense cored vesicles
+1284425,INcommasc_sg2r 1284426,,,other,segment_2,right,
+1283875,IN 1283876,,,interneuron,episphere,left,
+1283749,fragment ciliom 1283750,,,fragment,fragment,other,
+1283053,hPU1_r; SN,hPU,Sensory neuron,sensory,episphere,right,
+1283038,SN 1283039,,,sensory,episphere,right,
+1282998,covercell_2clock_post,covercell,pigment cell,effector,episphere,left,
+1282992,covercell_4clock_post,covercell,pigment cell,effector,episphere,left,
+1282984,covercell_7clock_post,covercell,pigment cell,effector,episphere,right,
+1282965,hCR1_r1; antCR_1r; SN,hCR,Sensory neuron,sensory,episphere,right,glutamatergic orexin/allatotropin dense cored vesicles
+1282806,Glia-pigmented_1282807,Glia-pigmented,glia cell,effector,episphere,left,
+1282544,fragment 1282545,,,fragment,fragment,other,
+1282428,SNMB2_1l,SNMB2,Sensory neuron,sensory,episphere,left,dense cored vesicles
+1281988,INhead_l 1321570,,,interneuron,episphere,left,
+1281939,SNlasso_l,SNlasso,Sensory neuron,sensory,episphere,left,dense cored vesicles
+1281886,SN-NS17_l,SN-NS17,Sensory neuron,sensory,episphere,left,dense cored vesicles
+1281473,INcommasc_sg2r 1281474,,,interneuron,segment_2,right,
+1281433,INcommasc_sg3l 1281433,,,interneuron,segment_3,left,
+1281424,INcomm-Upstairs_pygl3,INcomm-Upstairs,Interneuron,interneuron,pygidium,left,FVamide FMRFamide leucokinin dense cored vesicles
+1281333,dsoCR_4r,hCR,Sensory neuron,sensory,episphere,right,glutamatergic orexin/allatotropin dense cored vesicles
+1281169,hPBc1r,PB,Sensory neuron,sensory,episphere,right,dense cored vesicles
+1281060,dsoCR_3r,hCR,Sensory neuron,sensory,episphere,right,glutamatergic orexin/allatotropin dense cored vesicles
+1280930,MNperif_sg2l 1280931,,,motor,segment_2,left,
+1280537,INhead_r 1280538,,,interneuron,episphere,right,
+1280329,INiaStiff_sg1r,INiaStiff,Interneuron,interneuron,segment_1,right,dense cored vesicles
+1280134,SNFVa_sg2l1,SNFVa,Sensory neuron,sensory,segment_2,left,FVamide dense cored vesicles
+1280027,Loop_r,Loop,Motoneuron,motor,segment_1,right,cholinergic dense cored vesicles
+1279612,MUSobP-neuV_sg3r2,MUSobP-neuV,muscle,effector,segment_3,right,
+1279584,MUStrans_pygr4,MUStrans,muscle,effector,pygidium,right,
+1279563,pygCirrusCR2_r,ventralpygCR,Sensory neuron,sensory,pygidium,right,glutamatergic dense cored vesicles
+1279543,pygCirrusPU_c1r_Hair_cell pygidium 1279544,pygCirrusPU,Sensory neuron,sensory,pygidium,right,
+1279525,pygCirrusMSPUc2r pygidium 1279526,pygCirrusPU,Sensory neuron,sensory,pygidium,right,
+1279518,pygCirrusPBc1r,PB,Sensory neuron,sensory,pygidium,right,dense cored vesicles
+1279508,pygCirrusPU_c3r_SC pygidium 1279509,pygCirrusPU,Sensory neuron,sensory,pygidium,right,
+1279252,INsplit_sg3l 1279253,,,interneuron,segment_3,left,
+1279078,MNdecus-branch_sg3l,,,motor,segment_3,left,
+1279058,SHORTNOSOMAneuron 1279059,,,fragment,fragment,other,
+1278959,INcomm-Downarc_sg2r1,,,interneuron,segment_3,right,
+1278947,INsplit_sg3l 1278948,,,interneuron,segment_3,left,
+1278903,pygCirrusCR1l,ventralpygCR,Sensory neuron,sensory,pygidium,left,glutamatergic dense cored vesicles
+1278774,INcomm-Upstairs_pygl_immature,INcomm-Upstairs,Interneuron,interneuron,pygidium,left,FVamide FMRFamide leucokinin dense cored vesicles
+1278697,VentralpygCR3l,ventralpygCR,Sensory neuron,sensory,pygidium,left,glutamatergic dense cored vesicles
+1278688,VentralpygCR2_l,ventralpygCR,Sensory neuron,sensory,pygidium,left,glutamatergic dense cored vesicles
+1278649,vacuolar-cell-head_1,vacuolar-cell-head,pigment cell,effector,episphere,right,
+1278611,covercell_6clock_post,covercell,pigment cell,effector,fragment,right,
+1278598,pygCirrusPBcl4,PB,Sensory neuron,sensory,pygidium,left,dense cored vesicles
+1278565,sensory67;SN,,,sensory,episphere,left,
+1278418,INipsiasc_sg3r 1278419,,,interneuron,segment_3,right,
+1278185,pygCirrusPU_4r,pygCirrusPU,Sensory neuron,sensory,pygidium,right,
+1278038,SNFVa_sg3l1,SNFVa,Sensory neuron,sensory,segment_3,left,FVamide dense cored vesicles
+1277936,fragment 1277937,,,fragment,fragment,other,
+1277932,CiomRaphe_n3_sg1l,,,motor,segment_1,left,
+1277851,SNFVa_sg3r1,SNFVa,Sensory neuron,sensory,segment_3,right,FVamide dense cored vesicles
+1277759,cioMNcover_l2,cioMNcover,Motoneuron,motor,pygidium,left,dense cored vesicles
+1277733,Neuron 1277734,,,fragment,fragment,other,
+1277150,MUSlongV_sg0l3,MUSlongV,muscle,effector,segment_1,left,
+1276992,dorsalTeloPB1l,PB,Sensory neuron,sensory,segment_3,left,dense cored vesicles
+1276971,dorsalParaPB2_sg2l,PB,Sensory neuron,sensory,segment_2,left,dense cored vesicles
+1276909,SNhook_r,SNhook,Sensory neuron,sensory,episphere,right,
+1276831,MUSlongV_sg1l3,MUSlongV,muscle,effector,segment_1,left,
+1276717,INMBdev 1276718,,,interneuron,episphere,left,
+1276652,INZ_l2,INZ,Interneuron,interneuron,episphere,left,dense cored vesicles
+1276485,IN 1276486,,,interneuron,episphere,left,
+1276462,SN 1070398,,,sensory,episphere,left,
+1276147,INhead_l 1276148,,,interneuron,episphere,left,
+1276040,INfoot_l2,INfoot,Interneuron,interneuron,episphere,left,dense cored vesicles
+1275916,INhead_l 1275917,,,interneuron,episphere,left,
+1275907,SN-DSO8,SN-DSO,Sensory neuron,sensory,episphere,right,dense cored vesicles
+1275880,SN-DSO11,SN-DSO,Sensory neuron,sensory,episphere,left,dense cored vesicles
+1275865,SN-DSO6,SN-DSO,Sensory neuron,sensory,episphere,right,dense cored vesicles
+1275823,ventralCirrusPB1_pygr,PB,Sensory neuron,sensory,pygidium,right,dense cored vesicles
+1275801,INsplit_sg2l 1275802,,,interneuron,segment_2,left,
+1275768,IN r 1275769,,,interneuron,episphere,right,
+1275595,INasym_r,,,interneuron,episphere,right,
+1275591,INr 1275592,,,interneuron,episphere,right,
+1275444,IN 1275445,,,interneuron,episphere,right,
+1275388,IN 1275389,,,interneuron,episphere,left,
+1275367,INcomm-Upstairs_pygl2,INcomm-Upstairs,Interneuron,interneuron,pygidium,left,FVamide FMRFamide leucokinin dense cored vesicles
+1275357,ventralpygPB1l,PB,Sensory neuron,sensory,pygidium,left,dense cored vesicles
+1275243,INipsiasc_sg3l 1275244,,,interneuron,segment_3,left,
+1275230,INsplit_sg3l 1275230,,,interneuron,segment_3,left,
+1275135,SNPDF-pyg_r,SNPDF-pyg,Sensory neuron,sensory,pygidium,right,pigment dispersing factor dense cored vesicles
+1275053,VentralpygCR1_r,ventralpygCR,Sensory neuron,sensory,pygidium,left,glutamatergic dense cored vesicles
+1275026,VentralpygCR1_l,ventralpygCR,Sensory neuron,sensory,pygidium,left,glutamatergic dense cored vesicles
+1274820,INsplit_sg2l 1274821,,,interneuron,segment_2,left,
+1274799,Ser-tr1_r,Ser-tr1,Motoneuron,motor,segment_1,right,serotonergic orexin/allatotropin dense cored vesicles
+1274699,fragment 1274700,,,fragment,fragment,other,
+1274514,fragment 1274515,,,fragment,fragment,other,
+1274485,IN 1274486,,,interneuron,segment_3,left,
+1274440,INipsiasc_sg3l 1274440,,,interneuron,segment_3,left,
+1274342,fragment 1274343,,,fragment,fragment,other,
+1274302,ventralpostParaPUc2_sg2l1,parapodPU,Sensory neuron,sensory,segment_3,left,
+1274053,VentralpygCRunp,ventralpygCR,Sensory neuron,sensory,pygidium,left,glutamatergic dense cored vesicles
+1274024,pygidial-pigment-cell_274025,pygidial-pigment-cell,pigment cell,effector,pygidium,right,
+1273563,INhead_l 1273564,,,interneuron,episphere,left,
+1273554,INhead_l 1273555,,,interneuron,episphere,left,
+1273539,INhead_l 1273540,,,interneuron,episphere,left,
+1273359,INlasso_l3,INlasso,Interneuron,interneuron,episphere,left,RGWamide dense cored vesicles
+1273155,SN-DLSO3-PDF_l,SN-DLSO3-PDF,Sensory neuron,sensory,episphere,left,pigment dispersing factor dense cored vesicles
+1273131,INlasso-postSN_r1,INlasso-postSN,Interneuron,interneuron,episphere,right,dense cored vesicles
+1273022,SNlasso_r,SNlasso,Sensory neuron,sensory,episphere,right,dense cored vesicles
+1272941,antCR_4l; SN,hCR,Sensory neuron,sensory,episphere,left,glutamatergic orexin/allatotropin dense cored vesicles
+1272719,hCR3l; SN,hCR,Sensory neuron,sensory,episphere,left,glutamatergic orexin/allatotropin dense cored vesicles
+1272664,hCR3r; SN,hCR,Sensory neuron,sensory,episphere,right,glutamatergic orexin/allatotropin dense cored vesicles
+1272534,INhead_l 1272535,,,interneuron,episphere,left,
+1272523,INr 1272524,,,interneuron,episphere,right,
+1272459,INW_r1,INW,Interneuron,interneuron,episphere,right,dense cored vesicles
+1272344,neuron 1272345,,,fragment,fragment,other,
+1272016,flat-glia_1272017,flat-glia,glia cell,effector,episphere,right,
+1271928,SN 1271929,,,sensory,episphere,left,
+1271920,IN 1271921,,,interneuron,episphere,right,
+1271884,IN 1271885,,,interneuron,episphere,right,
+1271860,IN 1271861,,,interneuron,episphere,right,
+1271778,SNblunt_r,SNblunt,Sensory neuron,sensory,episphere,right,dense cored vesicles
+1271737,IN_l 1271738,,,interneuron,episphere,left,
+1271721,INDLSO_l1,INDLSO,Interneuron,interneuron,episphere,left,dense cored vesicles
+1270523,SN-HSG3_6r; sensory64;SN,,,sensory,episphere,right,
+1265951,INR1_l1,INR1,Interneuron,interneuron,episphere,left,dense cored vesicles
+1265745,IN 1265746,,,interneuron,episphere,left,
+1264498,INdecussn2_l 1264499,,,interneuron,episphere,left,
+1264486,SNnuchNS_r1,SNnuchNS,Sensory neuron,sensory,episphere,right,dense cored vesicles
+1263275,IN 1263276,,,interneuron,episphere,left,
+1261995,INheadPDF_l 1261996,,,interneuron,episphere,left,
+1258527,IN 1258528,,,interneuron,episphere,left,
+1250520,INcommasc_sg2l 1250521,,,interneuron,segment_2,left,
+1249546,MNring_sg2l2,MNring,Motoneuron,motor,segment_2,left,
+1244844,fragment 1244845,,,fragment,fragment,other,
+1244182,MNring_sg3r3,MNring,Motoneuron,motor,segment_3,right,
+1243776,MNipsi_sg2l 1243777,,,other,segment_2,left,
+1242615,fragment MN 1244337,,,fragment,fragment,other,
+1241266,MNring_sg3r2,MNring,Motoneuron,motor,segment_3,right,
+1239327,MNcrab_sg3l1,MNcrab,Motoneuron,motor,segment_3,left,
+1238488,MUSlongV_sg1l7,MUSlongV,muscle,effector,segment_1,left,
+1237284,fragment MN neuroacicular 1237284,,,fragment,fragment,other,
+1230301,MUSac-neuAV_sg2r1,MUSac-neuAV,muscle,effector,segment_2,right,
+1224630,INMBtype7_l1,INMBtype7,Interneuron,interneuron,episphere,left,
+1224344,metatroch_vl_4,metatroch,multiciliated cell,effector,segment_0,left,
+1216549,MNacicX_sg3lr,MNacicX,Motoneuron,motor,segment_3,right,dense cored vesicles
+1215017,INbigloop_r2,INbigloop,Interneuron,interneuron,episphere,right,dense cored vesicles
+1214973,SNnuch_l4,SNnuchPDF,Sensory neuron,sensory,episphere,left,pigment dispersing factor dense cored vesicles
+1212800,SNMIP-vc_r,SNMIP-vc,Sensory neuron,sensory,episphere,left,myoinhibitory peptide dense cored vesicles
+1211899,SNnuchBx_l,SNnuchBx,Sensory neuron,sensory,episphere,left,dense cored vesicles
+12115,PRC_al1,PRC,Sensory neuron,sensory,episphere,left,glutamatergic
+1209702,SNMB 1209703,,,sensory,episphere,right,
+1204752,MUSll_sg0r4,MUSll,muscle,effector,segment_0,right,
+1204589,metatroch_vl_2,metatroch,multiciliated cell,effector,segment_0,left,
+1204562,akrotroch_l2,akrotroch,multiciliated cell,effector,episphere,left,
+1204373,metatroch_vr_4,metatroch,multiciliated cell,effector,segment_0,right,
+1204176,SNstiff_sg0r2,SNstiff,Sensory neuron,sensory,segment_0,right,dense cored vesicles
+1203965,metatroch_vr_1,metatroch,multiciliated cell,effector,segment_0,right,
+119436,INCrossbow_r,INCrossbow,Interneuron,interneuron,episphere,right,dense cored vesicles
+1185175,INMBPDF_l2; INvc_l6,INMBPDF,Interneuron,interneuron,episphere,left,pigment dispersing factor dense cored vesicles
+1185115,INlasso_r4,INlasso,Interneuron,interneuron,episphere,right,RGWamide dense cored vesicles
+1181940,MNspider-ant_sg3r1,MNspider-ant,Motoneuron,motor,segment_3,right,orexin/allatotropin dense cored vesicles
+118101,MS3_r,MS3,Sensory neuron,sensory,episphere,right,cholinergic
+1178663,VentralpygCR2_r,ventralpygCR,Sensory neuron,sensory,pygidium,right,glutamatergic dense cored vesicles
+1178653,INipsiasc-short_sg3r 1178654,,,interneuron,segment_3,right,
+117385,INCrossbow_l,INCrossbow,Interneuron,interneuron,episphere,left,dense cored vesicles
+1173400,VNC IN 1173401,,,interneuron,segment_3,right,
+1173303,INcommasc_sg1r 1173304,,,interneuron,segment_1,right,
+1172421,neuron 1172422,,,fragment,fragment,other,
+1172402,IN 1172403,,,interneuron,segment_3,right,
+1172329,piece 1172330-T,,,fragment,fragment,other,
+1166446,pygCirrusPU_2r post-r 1166447,pygCirrusPU,Sensory neuron,sensory,pygidium,right,
+1166368,INsplit_sg3r 1166369,,,interneuron,segment_3,right,
+1166300,MC3cover_r,MC3cover,Motoneuron,motor,segment_1,right,dense cored vesicles
+1163030,SN-DLSO1.3_2l,SN-DLSO1.3,Sensory neuron,sensory,episphere,left,dense cored vesicles
+1161034,SN-DLSO1.1_3l_116l,SN-DLSO1.1,Sensory neuron,sensory,episphere,left,
+1160628,SN-DLSO3_3r,SN-DLSO3,Sensory neuron,sensory,episphere,right,dense cored vesicles
+1159301,SN-DLSO3_5r1,,,sensory,episphere,right,
+1158821,SN-DLSO3_5r2,,,sensory,episphere,right,
+1157465,INhead_l 1157465,,,interneuron,episphere,left,
+1156554,SN-NS18_l,SN-NS18,Sensory neuron,sensory,episphere,left,dense cored vesicles
+1156418,SN-DLSO1.3_4l_DLSOl11,SN-DLSO1.3,Sensory neuron,sensory,episphere,left,dense cored vesicles
+1156145,SN-DLSO_l6,SN-DLSO1.2-3,Sensory neuron,sensory,episphere,left,dense cored vesicles
+1155695,SN-DLSO1.4_1l,SN-DLSO1.2-3,Sensory neuron,sensory,episphere,left,dense cored vesicles
+1155295,SN 1155296,,,sensory,episphere,left,
+115486,MS3_l,MS3,Sensory neuron,sensory,episphere,left,cholinergic
+1150049,ciliatedGland_r1,ciliatedGland,gland cell,effector,segment_1,right,
+1145279,MUSac-neuAV_sg1r2,MUSac-neuAV,muscle,effector,segment_1,right,
+113999,Ser-h1_l,Ser-h1,Motoneuron,motor,episphere,left,serotonergic dense cored vesicles
+1137595,MUSac-neuPV_sg1r2,MUSac-neuPV,muscle,effector,segment_1,right,
+1137108,MUSac-neuPV_sg1r1,MUSac-neuPV,muscle,effector,segment_1,right,
+1136703,MUSac-neuAV_sg1r1,MUSac-neuAV,muscle,effector,segment_1,right,
+1135395,MNpostv_sg3r,MNpostv,Motoneuron,motor,segment_3,right,dense cored vesicles
+1133028,Neuron 1133029,,,fragment,fragment,other,
+1130360,SN-DSO10,SN-DSO,Sensory neuron,sensory,episphere,left,dense cored vesicles
+1129677,IN MIP 1129678,,,interneuron,episphere,left,
+1129078,fragment 1129079,,,fragment,fragment,other,
+1126354,SNnuch_l11,SNnuchPDF,Sensory neuron,sensory,episphere,left,pigment dispersing factor dense cored vesicles
+1125044,SNnuch_l3,SNnuchPDF,Sensory neuron,sensory,episphere,left,pigment dispersing factor dense cored vesicles
+1123964,SN-DLSO_r 1123965,SN-DLSO1.2-3,Sensory neuron,sensory,episphere,right,dense cored vesicles
+1123072,SN-DLSO1.1_3r_116r,SN-DLSO1.1,Sensory neuron,sensory,episphere,right,
+1122238,SN 1122239,,,sensory,episphere,right,
+1120455,SN-DLSO_l8,SN-DLSO1.2-3,Sensory neuron,sensory,episphere,left,dense cored vesicles
+111948,INdecussM_PDF_r,INdecussM,Interneuron,interneuron,episphere,right,pigment dispersing factor dense cored vesicles
+1118465,SNnuch_l14 fork ,SNnuchPDF,Sensory neuron,sensory,episphere,left,pigment dispersing factor dense cored vesicles
+111828,IN PDF-left1 target 111829,,,interneuron,episphere,right,
+1117148,SN-HSG3_1r,,,sensory,episphere,right,
+111674,fragment_ab 111675,,,fragment,fragment,other,
+1116504,SN28r,,,sensory,episphere,right,
+1114055,metatroch_vr_2,metatroch,multiciliated cell,effector,segment_0,right,
+1113608,metatroch_vr_3,metatroch,multiciliated cell,effector,segment_0,right,
+11135,PRC_al7,PRC,Sensory neuron,sensory,episphere,left,glutamatergic
+1113404,SNnuch_l9,SNnuchPDF,Sensory neuron,sensory,episphere,left,pigment dispersing factor dense cored vesicles
+111231,INdecuss_r 111232,,,interneuron,episphere,right,
+1111918,pnb 1111919,,,other,episphere,right,
+110892,INiaStiff_sg1l,INiaStiff,Interneuron,interneuron,segment_1,left,dense cored vesicles
+1108642,SNnuch_l8 ,SNnuchPDF,Sensory neuron,sensory,episphere,left,pigment dispersing factor dense cored vesicles
+1104824,IN 1104825,,,interneuron,episphere,right,
+1103961,SNnuch_r2,SNnuchPDF,Sensory neuron,sensory,episphere,right,pigment dispersing factor dense cored vesicles
+1101784,SNnuch_l7 ,SNnuchPDF,Sensory neuron,sensory,episphere,left,pigment dispersing factor dense cored vesicles
+1092863,SN-DLSO_l4,SN-DLSO1.2-3,Sensory neuron,sensory,episphere,left,dense cored vesicles
+1092264,SN-DLSO1.0_1l,SN-DLSO1.0,Sensory neuron,sensory,episphere,left,dense cored vesicles
+1089948,SN-DLSO_l2,SN-DLSO1.2-3,Sensory neuron,sensory,episphere,left,dense cored vesicles
+108826,MN1_l,MN1,Motoneuron,motor,episphere,left,cholinergic dense cored vesicles
+1086656,IN 1086657-Reza,,,interneuron,episphere,left,
+1082470,INipsiasc_sg1l 1082471,,,interneuron,segment_1,left,
+108173,INproT2_r1; INpro_r4,INproT2,Interneuron,interneuron,episphere,right,dense cored vesicles
+1077309,SNPDF-dc_r1_DLSO1.1_4r,SNPDF-dc,Sensory neuron,sensory,episphere,right,pigment dispersing factor dense cored vesicles
+1077241,SNnuch_l2 ,SNnuchPDF,Sensory neuron,sensory,episphere,left,pigment dispersing factor dense cored vesicles
+1076839,akrotroch_l1,akrotroch,multiciliated cell,effector,episphere,left,
+1075760,SNnuch_r13 ,SNnuchPDF,Sensory neuron,sensory,episphere,right,pigment dispersing factor dense cored vesicles
+1075718,SNPDF-dc_l1_DLSO1.1_4l,SNPDF-dc,Sensory neuron,sensory,episphere,left,pigment dispersing factor dense cored vesicles
+1074256,SNnuch_l13 ant ,SNnuchPDF,Sensory neuron,sensory,episphere,left,pigment dispersing factor dense cored vesicles
+1072496,SNantlerPDF_r,SNantlerPDF,Sensory neuron,sensory,episphere,right,pigment dispersing factor dense cored vesicles
+1070612,SNnuch_r8 ant ,SNnuchPDF,Sensory neuron,sensory,episphere,right,pigment dispersing factor dense cored vesicles
+1069423,SNnuch_l6 ,SNnuchPDF,Sensory neuron,sensory,episphere,left,pigment dispersing factor dense cored vesicles
+106879,INdesc_l 106879,,,interneuron,episphere,left,
+1068584,SNnuch_r1 ,SNnuchPDF,Sensory neuron,sensory,episphere,right,pigment dispersing factor dense cored vesicles
+1068035,fragment 1068036,,,fragment,fragment,other,
+1065178,SNnuch_l12 ant ,SNnuchPDF,Sensory neuron,sensory,episphere,left,pigment dispersing factor dense cored vesicles
+1065166,SNbicil_l,SNbicil,Sensory neuron,sensory,episphere,left,dense cored vesicles
+1065083,INr 1065084,,,interneuron,episphere,right,
+1065030,INcommascFV_sg2r,INcommascFV,Interneuron,interneuron,segment_2,right,FVamide pigment dispersing factor dense cored vesicles
+1064990,INfoot_r1,INfoot,Interneuron,interneuron,episphere,right,dense cored vesicles
+1057387,MUSlongV_sg2l9,MUSlongV,muscle,effector,segment_2,left,
+1054945,INpreMN_1l,INpreMN,Interneuron,interneuron,episphere,left,dense cored vesicles
+1053949,RGWa_incomplete-sigold,,,other,episphere,left,
+10536,PRC_al5,PRC,Sensory neuron,sensory,episphere,left,glutamatergic
+1052127,MNperif_sg3r 1052127,,,motor,segment_3,right,
+1051929,MUSac-neuAV_sg3r2,MUSac-neuAV,muscle,effector,segment_3,right,
+1051916,MUSac-neuPV_sg3r1,MUSac-neuPV,muscle,effector,segment_3,right,
+1051076,MUSac-neuPV_sg2r2,MUSac-neuPV,muscle,effector,segment_2,right,
+1050287,IN 1050288,,,interneuron,segment_3,left,
+1050266,fragment 1050267,,,fragment,fragment,other,
+1048573,VNC 1048574,,,interneuron,segment_3,left,
+1035809,MNVNC_sg3l 10335809,,,motor,segment_3,left,
+1032061,MUSac-neuPV_sg2r1,MUSac-neuPV,muscle,effector,segment_2,right,
+1029097,MUSchae-neuAVt_sg2l1,MUSchae-neuAVt,muscle,effector,segment_2,left,
+1028750,MUSac-neuPV_sg2l1,MUSac-neuPV,muscle,effector,segment_2,left,
+1028395,MUSlongV_sg3r6,MUSlongV,muscle,effector,segment_3,right,
+1027978,MUSac-neuPV_sg2l3,MUSac-neuPV,muscle,effector,segment_2,left,
+1027959,MUSlongV_sg3l6,MUSlongV,muscle,effector,segment_3,left,
+1027923,MUSlongV_sg3l4,MUSlongV,muscle,effector,segment_3,left,
+1027917,MUSlongV_sg3l3,MUSlongV,muscle,effector,segment_3,left,
+1027911,MUSlongV_sg2l3,MUSlongV,muscle,effector,segment_2,left,
+1026962,MNcrab_sg3r1,MNcrab,Motoneuron,motor,segment_3,right,
+1026501,MNring_sg3r1,MNring,Motoneuron,motor,segment_3,right,
+1024095,IN 1024096,,,interneuron,episphere,left,
+1023901,pnb 1234567,,,other,segment_3,left,
+1022473,fragment MN 1022473,,,fragment,fragment,other,
+1018325,INcommdesc_sg1l 1018326,,,interneuron,segment_1,left,
+1018303,INcommasc_sg1r 1018304,,,interneuron,segment_1,right,
+1016678,INMB_r 149323,,,interneuron,episphere,right,
+1016172,MNax_sg1l1,,,motor,segment_1,left,
+101233,prototroch_4clock_A,prototroch,multiciliated cell,effector,episphere,left,
+1000272,INipsidesc_sg1r 1000273,,,interneuron,segment_1,right,

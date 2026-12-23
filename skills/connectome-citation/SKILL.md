@@ -23,7 +23,7 @@ Every connectome result rests on a dataset, usually some predictions, and a meth
 | Influence | `bates2026banc`, and the [ConnectomeInfluenceCalculator](https://github.com/DrugowitschLab/ConnectomeInfluenceCalculator) by name |
 | NBLAST | `costa2016nblast` |
 | NeuronBridge | `clements2024neuronbridge` |
-| *C. elegans*, larva, *Platynereis*, MICrONS | `cook2019celegans`, `winding2023larva`, `veraszto2025platynereis`, `microns2025` |
+| *C. elegans*, larva, *Platynereis*, MICrONS | `cook2019celegans`, `winding2023larva`, `veraszto2025platynereis` (tables: `veraszto2025platynereiscode`), `microns2025` |
 
 Software (navis, the natverse, pandas) is cited by name and version.
 

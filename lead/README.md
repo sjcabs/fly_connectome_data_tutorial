@@ -14,7 +14,7 @@ is a full run with every table and plot, readable on GitHub.
 | | Break | 5 |
 | 4 | Predictions: transmitters and dense core vesicles | 13 |
 | 5 | Influence | 16 |
-| 6 | Another animal: *C. elegans* | 10 |
+| 6 | Other animals: *C. elegans* and the segmented worm *Platynereis* | 13 |
 | 7 | Paint DCVs in a cell body, train a detector on your painting, run it on other cell bodies; wrap-up | 20 |
 
 The selection is made in two lines:
