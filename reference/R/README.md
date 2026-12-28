@@ -30,6 +30,7 @@ This directory contains R markdown tutorials for analyzing Drosophila connectome
 2. **[02_neuron_morphology.Rmd](02_neuron_morphology.Rmd)** - 3D neuron visualization and morphological analysis
 3. **[03_connectivity_analyses.Rmd](03_connectivity_analyses.Rmd)** - Network analysis and connectivity patterns
 4. **[04_indirect_connectivity.Rmd](04_indirect_connectivity.Rmd)** - Influence scores and multi-hop connectivity
+8. **[08_eye_maps.Rmd](08_eye_maps.Rmd)** - Optic lobe columns and eye maps (FAFB, maleCNS)
 
 ## Getting Started
 
