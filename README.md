@@ -420,6 +420,18 @@ These are the chapters of the reference tutorial. In 2027 the two-hour session i
 - Extension 1: Olfactory channel influence on pC1 neurons (BANC vs maleCNS)
 - Extension 2: Abdominal neuromere sensory-effector influence patterns
 
+### Tutorial 08: Eye Maps of the Optic Lobe (20 minutes)
+**[R version](reference/R/08_eye_maps.Rmd) | [Python version](reference/python/fly_connectome_08_eye_maps.ipynb)**
+
+**Core Tutorial:**
+- Retinotopic columns and their hexagonal coordinates in FAFB and maleCNS
+- Drawing a correct eye map, and checking it tiles and is the right way round
+- Eye maps of columnar neurons in both datasets
+
+**Extensions:**
+- How many columns each optic lobe cell type spans
+- The footprint of a multi-columnar type (Dm4)
+
 ---
 
 ## Getting Started

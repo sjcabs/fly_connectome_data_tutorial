@@ -1,0 +1,474 @@
+---
+title: "Tutorial 08: Eye maps of the optic lobe"
+author: "Alexander Bates"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    code_folding: show
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE, fig.width = 9, fig.height = 6)
+
+# Data location
+data_path <- "gs://lee-lab_brain-and-nerve-cord-fly-connectome/compiled_data"
+tutorial_data <- "../data"
+malecns <- "malecns_09"  # switch to the v1.0 release when it is in the bucket
+
+# Image output directory
+img_dir <- "images/tutorial_08"
+if (!dir.exists(img_dir)) dir.create(img_dir, recursive = TRUE)
+
+save_plot <- function(plot_obj, name, width = 9, height = 6) {
+  ggsave(file.path(img_dir, paste0(name, ".png")), plot_obj,
+         width = width, height = height, dpi = 300, bg = "white")
+}
+
+# This chapter needs only these packages, not the full setup/packages.R
+library(arrow)
+library(tidyverse)
+library(patchwork)
+source("setup/functions.R")  # for cache_gcs_file()
+```
+
+## Setup
+
+This chapter runs in the reference environment, which is defined by `reference/pixi.toml`
+and its lockfile. All data are read from a public Google Cloud Storage bucket, plus one small
+table that ships with the tutorial (`reference/data/fafb_783_optic_column_counts.parquet`).
+No login is needed.
+
+## Introduction
+
+The fly eye has about 800 ommatidia on each side. Each ommatidium looks at one point in
+space, and its photoreceptors feed one **column** that runs through the lamina, medulla,
+lobula and lobula plate. Neighbouring columns look at neighbouring points. So the optic lobe
+is a map of visual space, laid out as a hexagonal lattice.
+
+Columnar neurons come one (or a few) per column: L1, Mi1, Tm1, T4 and so on. For these cells,
+"which column" is "where in the visual field". Plot any value per column on that lattice and
+you have an **eye map**.
+
+Other optic lobe neurons span many columns: the distal medulla (Dm), proximal medulla (Pm)
+and serpentine medulla (Sm) amacrine-like cells, the Tm types with wide arbors, and the large
+tangential cells. Their **footprint** on the eye map shows how much visual space they pool.
+
+In this chapter we:
+
+1. Turn column coordinates into a correct hexagonal lattice, and check it.
+2. Check which way round each dataset's map is.
+3. Draw eye maps of columnar neurons in maleCNS and FAFB.
+4. Measure how many columns each optic lobe cell type spans, and draw the footprint of a
+   multi-columnar type.
+
+### Where the columns come from
+
+| Dataset | Column per neuron | Source |
+|---|---|---|
+| maleCNS | `optic_lobe_hex_1`, `optic_lobe_hex_2` in the metadata, for 15 columnar types | neuPrint `assignedOlHex1/2`, from [Nern et al. 2025](https://doi.org/10.1038/s41586-025-08746-0) |
+| FAFB | per synapse: `optic_columnid` in the synapse table, for every optic lobe synapse | FlyWire column ids and eye coordinates `(p, q)` from [Matsliah et al. 2024](https://doi.org/10.1038/s41586-024-07981-1); each synapse assigned to the column of its nearest columnar-neuron synapses |
+| BANC | none yet | |
+
+The FAFB synapse table is 2 GB, so the tutorial ships a reduction of it: synapse counts per
+neuron, column and neuropil (built by `dev/build_optic_columns.py`).
+
+**The lobula is provisional.** The FAFB columns are anchored in the lobula only by Tm3 and
+Tm21, so lobula synapses are placed less reliably than medulla or lobula plate ones. We use
+medulla synapses wherever we can.
+
+# Core tutorial
+
+## Load data
+
+Three tables:
+
+1. The **metadata** for FAFB, maleCNS and BANC.
+2. The **FAFB column list**: every column's id, eye and `(p, q)` coordinates.
+3. The **FAFB column counts**: synapses per neuron per column.
+
+```{r load_data}
+read_meta <- function(dataset, cols) {
+  path <- cache_gcs_file(file.path(data_path, dataset, paste0(dataset, "_meta.feather")))
+  read_feather(path, col_select = all_of(cols)) %>%
+    mutate(id = as.character(.data[[paste0(dataset, "_id")]]))
+}
+
+keep <- c("super_class", "cell_class", "cell_type", "side")
+fafb_meta <- read_meta("fafb_783", c("fafb_783_id", keep))
+mcns_meta <- read_meta(malecns, c(paste0(malecns, "_id"), keep, "optic_lobe_hex_1", "optic_lobe_hex_2"))
+
+fafb_columns <- read_csv(cache_gcs_file(file.path(data_path, "fafb_783", "fafb_783_cell_dcv_column_summary.csv")),
+                         show_col_types = FALSE) %>%
+  select(optic_columnid, hemisphere, p, q)
+
+column_counts <- read_parquet(file.path(tutorial_data, "fafb_783_optic_column_counts.parquet")) %>%
+  mutate(across(c(hemisphere, neuropil), as.character),
+         optic_columnid = paste(hemisphere, column_id, sep = "_"))
+
+cat("FAFB:", nrow(fafb_columns), "columns (", sum(fafb_columns$hemisphere == "left"), "left,",
+    sum(fafb_columns$hemisphere == "right"), "right)\n")
+cat("FAFB:", n_distinct(column_counts$fafb_783_id), "neurons with optic lobe synapses in a column\n")
+head(fafb_columns)
+```
+
+Column ids repeat between eyes: `left_5` and `right_5` are different columns. Always keep the
+eye in the key.
+
+## From (p, q) to hexagons
+
+The eye coordinates `(p, q)` are two axes of a hexagonal lattice. To draw the lattice we
+convert them to **cube coordinates** `(r, s, q)`, which satisfy `q + r + s = 0`, then to x and
+y for flat-topped hexagons. Feeding `p` and `q` straight in as x and y gives a sheared lattice
+that looks plausible and is wrong.
+
+The geometry follows Birte Zuidinga's eye-map notebook, with hexagon code by Zina Stefanidi.
+
+```{r hex_functions}
+# Eye coordinates (p, q) -> centres of flat-topped hexagons.
+# mirror = TRUE flips the map left to right (see "Which way round?").
+hex_xy <- function(p, q, mirror = FALSE) {
+  r <- -p
+  s <- q
+  q_cube <- -s - r
+  stopifnot(all(r + s + q_cube == 0))
+  x <- 1.5 * q_cube
+  y <- -sqrt(3) * (r + q_cube / 2)
+  if (mirror) x <- -x
+  tibble(x = x, y = y)
+}
+
+# Draw every column of one eye; colour by `value` (a column of `lattice`).
+# Columns with no value are grey, so missing data never looks like zero.
+draw_eye <- function(lattice, value = NULL, mirror = FALSE, front = NULL,
+                     limits = NULL, title = NULL, fill_label = NULL) {
+  lattice <- lattice %>% mutate(.col = row_number(), .value = if (is.null(value)) NA_real_ else .data[[value]])
+  centres <- bind_cols(lattice, hex_xy(lattice$p, lattice$q, mirror))
+  angles <- seq(0, 300, by = 60) * pi / 180  # flat-topped hexagon, radius 1
+  verts <- centres %>%
+    crossing(a = angles) %>%
+    mutate(vx = x + cos(a), vy = y + sin(a))
+  g <- ggplot(verts, aes(vx, vy, group = .col, fill = .value)) +
+    geom_polygon(colour = "white", linewidth = 0.1) +
+    scale_fill_viridis_c(option = "magma", na.value = "grey85", limits = limits, name = fill_label) +
+    coord_equal() +
+    theme_void() +
+    labs(title = title) +
+    theme(plot.title = element_text(size = 10, hjust = 0.5))
+  if (!is.null(front)) {
+    tip <- if (front == "left") min(centres$x) + 1 else max(centres$x) - 1
+    y0 <- min(centres$y) - 3
+    g <- g +
+      annotate("segment", x = mean(centres$x), xend = tip, y = y0, yend = y0,
+               arrow = arrow(length = unit(0.15, "cm"))) +
+      annotate("text", x = mean(centres$x), y = y0 - 1.2, label = "anterior", size = 2.8,
+               hjust = if (front == "left") 1 else 0)
+  }
+  g
+}
+```
+
+Before trusting a lattice, check two things:
+
+- **It tiles.** Every hexagon's nearest neighbour sits exactly `√3` away. Any spread means the
+  geometry is wrong.
+- **It is about as full as an eye.** A full hexagonal lattice of radius `k` holds
+  `1 + 3k(k + 1)` columns. Real eyes fill about 70 to 80% of the smallest one that encloses
+  them; far less means columns are missing.
+
+```{r check_lattice}
+check_lattice <- function(lattice, label) {
+  xy <- hex_xy(lattice$p, lattice$q)
+  d <- as.matrix(dist(xy))
+  diag(d) <- Inf
+  tiles <- isTRUE(all.equal(apply(d, 1, min), rep(sqrt(3), nrow(xy))))
+  r <- -lattice$p; s <- lattice$q; q_cube <- -s - r
+  centre <- round(c(mean(r), mean(s), mean(q_cube)))
+  extent <- max((abs(r - centre[1]) + abs(s - centre[2]) + abs(q_cube - centre[3])) / 2)
+  full <- 1 + 3 * extent * (extent + 1)
+  cat(sprintf("%s: %d columns, tiles: %s, radius %d, %.0f%% full\n",
+              label, nrow(lattice), tiles, extent, 100 * nrow(lattice) / full))
+}
+
+for (eye in c("left", "right")) check_lattice(filter(fafb_columns, hemisphere == eye), paste("FAFB", eye))
+```
+
+## Which way round?
+
+A lattice that tiles can still be mirrored. Each dataset defines its own `(p, q)`, so we check
+the orientation against cells whose place in the visual field is known:
+
+- **Mi1_DRA** cells serve the dorsal rim area, at the top edge of the eye.
+- **HSN** and **HSS** lobula plate tangential cells cover the dorsal and ventral visual field.
+- **VS1** to **VS6** tile the visual field from front to back (VS1 frontal).
+
+Their synapses carry columns too. Plot each type's input-weighted centre on the unmirrored
+FAFB map.
+
+```{r orientation_fafb}
+counts_xy <- column_counts %>%
+  inner_join(select(fafb_columns, optic_columnid, p, q), by = "optic_columnid") %>%
+  inner_join(select(fafb_meta, id, cell_type, side), by = c("fafb_783_id" = "id")) %>%
+  filter(side == hemisphere) %>%
+  bind_cols(hex_xy(.$p, .$q))
+
+anchors <- tribble(
+  ~cell_type, ~neuropil,
+  "Mi1_DRA", "ME", "HSN", "LOP", "HSS", "LOP", "VS1", "LOP", "VS6", "LOP"
+)
+counts_xy %>%
+  semi_join(anchors, by = c("cell_type", "neuropil")) %>%
+  group_by(cell_type, eye = hemisphere) %>%
+  summarise(x = weighted.mean(x, n_post), y = weighted.mean(y, n_post),
+            input_synapses = sum(n_post), .groups = "drop") %>%
+  mutate(across(c(x, y), ~ round(.x, 1)))
+```
+
+Mi1_DRA sits at the top (large `y`) and HSN above HSS: up is dorsal. VS1 sits left of VS6 in
+both eyes: **FAFB, as delivered, puts the front of the visual field on the left in both
+eyes.**
+
+maleCNS has no columns for these cells (its VS cells are not even split into VS1 to VS6), so
+we check it against FAFB with neurons matched one to one across datasets, once we have FAFB
+columns per neuron (below). **maleCNS, as delivered, puts the front on the right.**
+
+We draw every eye as seen from outside the head: dorsal up, anterior towards the front of the
+fly. So the left eye has anterior on the left, the right eye on the right, and the two eyes
+mirror each other. These flags do that:
+
+```{r mirror_flags}
+mirror_flag <- c(FAFB_left = FALSE, FAFB_right = TRUE, maleCNS_left = TRUE, maleCNS_right = FALSE)
+```
+
+## Eye maps of columnar neurons
+
+### maleCNS
+
+The maleCNS metadata gives a column to each neuron of 15 columnar types. The values are
+stored as text, so convert them to numbers first.
+
+```{r malecns_columns}
+mcns_col <- mcns_meta %>%
+  filter(!is.na(optic_lobe_hex_1)) %>%
+  mutate(p = as.integer(optic_lobe_hex_1), q = as.integer(optic_lobe_hex_2), hemisphere = side)
+
+cat(nrow(mcns_col), "maleCNS neurons with a column\n")
+count(mcns_col, cell_type, hemisphere) %>% pivot_wider(names_from = hemisphere, values_from = n, values_fill = 0)
+```
+
+Each type has about one cell per column. L3, C2 and Tm4 have columns only in the right eye, so
+the left eye carries 12 types and the right 15.
+
+```{r malecns_lattice}
+mcns_lattice <- distinct(mcns_col, hemisphere, p, q)
+for (eye in c("left", "right")) check_lattice(filter(mcns_lattice, hemisphere == eye), paste("maleCNS", eye))
+```
+
+### FAFB
+
+FAFB columns live on synapses, not neurons. A columnar neuron's column is the one that holds
+most of its medulla synapses (its **modal column**). We also keep the share of its medulla
+synapses in that column: near 1 for a clean columnar cell.
+
+```{r fafb_columns}
+columnar_types <- sort(unique(mcns_col$cell_type))
+
+me <- column_counts %>%
+  filter(neuropil == "ME") %>%
+  group_by(fafb_783_id, optic_columnid) %>%
+  summarise(n = sum(n_pre + n_post), .groups = "drop_last") %>%
+  mutate(share = n / sum(n)) %>%
+  ungroup()
+
+modal <- me %>% group_by(fafb_783_id) %>% slice_max(n, n = 1, with_ties = FALSE) %>% ungroup()
+
+fafb_col <- fafb_meta %>%
+  filter(cell_type %in% columnar_types) %>%
+  inner_join(modal, by = c("id" = "fafb_783_id")) %>%
+  inner_join(fafb_columns, by = "optic_columnid")
+
+cat(nrow(fafb_col), "of", sum(fafb_meta$cell_type %in% columnar_types),
+    "FAFB neurons of the same 15 types placed in a column\n")
+cat("median share of medulla synapses in the modal column:", round(median(fafb_col$share), 2), "\n")
+cat("neurons whose column is in the other eye:", sum(fafb_col$side != fafb_col$hemisphere), "\n")
+```
+
+### Is maleCNS the mirror of FAFB?
+
+The BANC metadata matches some of its neurons to individual FAFB and maleCNS neurons. A BANC
+neuron with both matches links one FAFB cell to one maleCNS cell. If both datasets drew the
+eye the same way round, matched cells would sit at the same place on both maps.
+
+```{r mirror_check}
+banc <- read_meta("banc_888", c("banc_888_id", "cell_type", "fafb_match", "malecns_match"))
+pairs <- banc %>%
+  filter(!is.na(fafb_match), !is.na(malecns_match)) %>%
+  mutate(across(c(fafb_match, malecns_match), as.character)) %>%
+  inner_join(select(fafb_col, id, hemisphere, p, q), by = c("fafb_match" = "id")) %>%
+  inner_join(select(mcns_col, id, hemisphere, p, q), by = c("malecns_match" = "id"),
+             suffix = c("_fafb", "_mcns")) %>%
+  filter(hemisphere_fafb == hemisphere_mcns)
+cat(nrow(pairs), "matched columnar neurons\n")
+
+f_xy <- hex_xy(pairs$p_fafb, pairs$q_fafb)
+m_xy <- hex_xy(pairs$p_mcns, pairs$q_mcns)
+cat(sprintf("up-down:    r = %+.2f\n", cor(f_xy$y, m_xy$y)))
+cat(sprintf("left-right: r = %+.2f\n", cor(f_xy$x, m_xy$x)))
+```
+
+Up-down agrees and left-right is reversed: as delivered, maleCNS is the mirror image of FAFB.
+The `mirror_flag` values above undo this.
+
+### Both datasets side by side
+
+Count columnar neurons per column and draw every column of each eye.
+
+```{r eyemap_columnar, fig.width = 9, fig.height = 9}
+panels <- list(
+  list(name = "FAFB", version = "v783", cells = fafb_col, lattice = fafb_columns),
+  list(name = "maleCNS", version = paste0("v", substr(malecns, 9, 9), ".", substr(malecns, 10, 10)),
+       cells = mcns_col, lattice = mcns_lattice)
+)
+plots <- list()
+for (pn in panels) {
+  for (eye in c("left", "right")) {
+    per_col <- pn$cells %>% filter(hemisphere == eye) %>% count(p, q, name = "neurons")
+    lat <- pn$lattice %>% filter(hemisphere == eye) %>% left_join(per_col, by = c("p", "q"))
+    n_types <- n_distinct(pn$cells$cell_type[pn$cells$hemisphere == eye])
+    plots[[length(plots) + 1]] <- draw_eye(
+      lat, "neurons", mirror = mirror_flag[[paste(pn$name, eye, sep = "_")]], front = eye,
+      limits = c(0, 16), fill_label = "columnar\nneurons\nper column",
+      title = sprintf("%s %s, %s eye\n%d columns, %d columnar types", pn$name, pn$version, eye, nrow(lat), n_types))
+  }
+}
+p_columnar <- wrap_plots(plots, ncol = 2) + plot_layout(guides = "collect")
+save_plot(p_columnar, "eyemap_columnar_neurons", width = 9, height = 9)
+p_columnar
+```
+
+What to look for:
+
+- **The outline is an eye**: roughly round, and the two eyes mirror each other. FAFB has
+  about 790 columns per eye, maleCNS about 885.
+- **maleCNS is flat**: about one cell of each type per column, because each cell was given a
+  column in neuPrint.
+- **FAFB is patchy**: the modal column is a guess from synapse positions. Dark columns at the
+  rim and the streak in the right eye are columns where neighbours took the cells. A
+  column-by-column assignment per neuron (FlyWire Codex `column_assignment`) would be cleaner.
+
+Neither map says anything about biology yet. It is a check that our coordinates and our
+lattice are right. Now we can map something real.
+
+## Beyond one column
+
+### How many columns does a cell span?
+
+Take each neuron's medulla synapses, turn them into a share per column, and compute the
+**effective number of columns**: `exp(entropy)` of that share. A neuron spread evenly over `n`
+columns scores `n`; a neuron in one column scores 1.
+
+```{r effective_columns}
+eff <- me %>%
+  group_by(fafb_783_id) %>%
+  summarise(effective_columns = exp(-sum(share * log(share))), .groups = "drop") %>%
+  inner_join(fafb_meta, by = c("fafb_783_id" = "id")) %>%
+  filter(super_class == "optic_lobe_intrinsic", !is.na(cell_type))
+
+by_type <- eff %>%
+  group_by(cell_type) %>%
+  summarise(neurons = n(), effective_columns = median(effective_columns)) %>%
+  filter(neurons >= 20) %>%
+  arrange(effective_columns)
+cat(nrow(by_type), "intrinsic optic lobe types with at least 20 neurons\n")
+bind_rows(head(by_type, 8), tail(by_type, 8))
+```
+
+```{r effective_columns_plot, fig.height = 3.5}
+families <- c(L = "^L\\d", Mi = "^Mi", Tm = "^Tm\\d", TmY = "^TmY", Dm = "^Dm", Pm = "^Pm", Sm = "^Sm")
+fam_df <- map_dfr(names(families), function(f) {
+  by_type %>% filter(str_detect(cell_type, families[[f]])) %>% mutate(family = f)
+}) %>% mutate(family = factor(family, levels = names(families)))
+
+p_eff <- ggplot(fam_df, aes(effective_columns, family, colour = family)) +
+  geom_jitter(height = 0.2, width = 0, size = 1.5, show.legend = FALSE) +
+  scale_x_log10() +
+  labs(x = "effective number of medulla columns (median per type)", y = NULL,
+       title = "FAFB intrinsic optic lobe types") +
+  theme_minimal()
+save_plot(p_eff, "effective_columns_by_family", width = 8, height = 3.5)
+p_eff
+```
+
+Lamina monopolar (L) and Mi cells sit near 1. The Tm cells span a few columns. Dm, Pm and Sm
+cells span tens to hundreds: they pool across the visual field.
+
+### The footprint of one multi-columnar type
+
+Dm4 cells span about 20 columns each. Draw one cell's footprint, then the whole type: for each
+column, how many Dm4 cells put at least 5% of their medulla synapses there.
+
+```{r footprint, fig.width = 10, fig.height = 5}
+cell_type_choice <- "Dm4"
+eye <- "right"
+
+lat <- filter(fafb_columns, hemisphere == eye)
+ids <- fafb_meta$id[fafb_meta$cell_type %in% cell_type_choice & fafb_meta$side %in% eye]
+type_me <- me %>% filter(fafb_783_id %in% ids, startsWith(optic_columnid, eye))
+
+biggest <- type_me %>% count(fafb_783_id, wt = n) %>% slice_max(n, n = 1) %>% pull(fafb_783_id)
+one <- type_me %>% filter(fafb_783_id == biggest) %>% transmute(optic_columnid, pct = 100 * share)
+coverage <- type_me %>% filter(share >= 0.05) %>% count(optic_columnid, name = "cells")
+
+lat <- lat %>% left_join(one, by = "optic_columnid") %>% left_join(coverage, by = "optic_columnid")
+mir <- mirror_flag[[paste("FAFB", eye, sep = "_")]]
+p_fp <- draw_eye(lat, "pct", mirror = mir, front = eye, limits = c(0, NA), fill_label = "% of\nsynapses",
+                 title = sprintf("one %s cell: %% of its medulla synapses", cell_type_choice)) +
+  draw_eye(lat, "cells", mirror = mir, front = eye, limits = c(0, NA), fill_label = paste(cell_type_choice, "\ncells"),
+           title = sprintf("all %d %s cells (%s eye): cells per column", length(ids), cell_type_choice, eye))
+save_plot(p_fp, paste0("eyemap_", cell_type_choice, "_footprint"), width = 10, height = 5)
+p_fp
+```
+
+One Dm4 covers a patch of about 20 columns. Together the type tiles the eye with little
+overlap: most columns get one Dm4, almost none get two. Grey columns are columns that no Dm4
+reaches with 5% of its synapses; lower the threshold and the gaps fill.
+
+## Things that go wrong
+
+- **Plotting only the columns that carry data.** The outline of the eye changes from plot to
+  plot and empty columns vanish. Always draw the full lattice and leave missing columns grey.
+- **Dividing by a reconstruction-derived denominator.** For example, synapses per column
+  divided by the number of defining synapses in that column. Rim columns are reconstructed
+  less fully, so the ratio paints a bright rim that looks like a biological gradient. Divide
+  by cells, not by reconstruction.
+- **Pooling cell types.** Different families can carry gradients of opposite sign, which
+  cancel in a pooled map. Show per-type maps next to any pooled one.
+- **Mirrored maps.** A lattice can tile perfectly and still be the wrong way round. Check the
+  orientation against cells with a known position in the visual field before comparing
+  datasets or eyes.
+- **Trusting the lobula.** See the introduction. Say which neuropil a result rests on.
+- **The columnar types are the frame, not the population.** In FAFB the 31 types with columns
+  are about half of optic lobe neurons. Most wide-field and modulatory cells have no column of
+  their own, only a footprint.
+
+# Exercises
+
+1. **Another type.** Change `cell_type_choice` to `Dm3p`, `Dm12` or `Tm5a`. How large is one
+   cell's footprint, and how many cells cover each column?
+2. **Input and output.** Repeat the footprint using only `n_pre` (output synapses), then only
+   `n_post` (inputs). Do any types collect from a wider area than they send to?
+3. **Left against right.** For one type, compare the number of cells per column in the two
+   eyes. Is coverage symmetric?
+4. **Lobula plate.** T4 and T5 cells have their dendrites in the medulla and lobula,
+   respectively, and their axons in the lobula plate. Use `neuropil == "LOP"` to draw the
+   lobula plate footprint of `T4a` cells.
+5. **maleCNS v1.0.** When `malecns_10` is in the bucket, change `malecns` and rerun the maleCNS
+   sections. Do the counts per column change?
+
+# References
+
+- Matsliah A et al. (2024) Neuronal parts list and wiring diagram for a visual system. *Nature* 634:166–180. [doi:10.1038/s41586-024-07981-1](https://doi.org/10.1038/s41586-024-07981-1)
+- Nern A et al. (2025) Connectome-driven neural inventory of a complete visual system. *Nature* 641:1225–1237. [doi:10.1038/s41586-025-08746-0](https://doi.org/10.1038/s41586-025-08746-0)
+- Dorkenwald S et al. (2024) Neuronal wiring diagram of an adult brain. *Nature* 634:124–138. [doi:10.1038/s41586-024-07558-y](https://doi.org/10.1038/s41586-024-07558-y)
+- Hexagonal coordinates: [Red Blob Games, Hexagonal Grids](https://www.redblobgames.com/grids/hexagons/)

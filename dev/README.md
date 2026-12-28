@@ -19,6 +19,8 @@ Files here:
   between `# SOLUTION` and `# END SOLUTION` are blanked in the student version.
 - `make_notebooks.py`: writes `lead/tutorial.ipynb` and
   `lead/tutorial_solutions.ipynb` from that source (`--run` executes it first).
+- `build_optic_columns.py`: builds `reference/data/fafb_783_optic_column_counts.parquet`
+  (FAFB synapses per neuron per visual column) for reference chapter 08.
 - `build_bundle.py`: builds the data bundle (skeletons, synapses and
   predictions for the presets) from the public bucket and Harvard Dataverse.
 

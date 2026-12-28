@@ -30,6 +30,7 @@ This directory contains Python Jupyter notebooks for analyzing Drosophila connec
 2. **[fly_connectome_02_neuron_morphology.ipynb](fly_connectome_02_neuron_morphology.ipynb)** - 3D neuron visualization and morphological analysis
 3. **[fly_connectome_03_connectivity_analyses.ipynb](fly_connectome_03_connectivity_analyses.ipynb)** - Network analysis and connectivity patterns
 4. **[fly_connectome_04_indirect_connectivity.ipynb](fly_connectome_04_indirect_connectivity.ipynb)** - Influence scores and multi-hop connectivity
+8. **[fly_connectome_08_eye_maps.ipynb](fly_connectome_08_eye_maps.ipynb)** - Optic lobe columns and eye maps (FAFB, maleCNS)
 
 ## Getting Started
 
