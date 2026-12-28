@@ -59,7 +59,7 @@ gs://lee-lab_brain-and-nerve-cord-fly-connectome/
 
 | Column | Description |
 |--------|-------------|
-| `banc_888_id` | Root ID at the v888 materialization (recommended primary key). Synonymous with `root_id` in bancr. |
+| `banc_888_id` | Root ID at the v888 materialization (recommended primary key). Use this, not `root_id`: the file's `root_id` comes from the live annotation table and differs for about 16,000 neurons. |
 | `supervoxel_id` | A supervoxel of the neuron; small, uneditable chunked-graph unit. Used for resolving annotations to the current root. |
 | `root_626`, `root_850`, `root_888` | Root IDs at three CAVE materialization snapshots (kept for joining preprint-era and interim-era resources). |
 | `nucleus_id` | Nucleus identifier from the BANC nucleus segmentation. |
