@@ -62,3 +62,6 @@ data = "python -m workshoplib.data"
 
 [feature.test.tasks]
 test = "pytest -q tests"
+
+[feature.detect.tasks]
+data-detect = "python -c 'from workshoplib.detect import fetch_ground_truth; fetch_ground_truth()'"
